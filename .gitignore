@@ -4,6 +4,13 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Dependencies & Next.js build
+node_modules/
+.next/
+out/
+next-env.d.ts
+
 # Environment & Temp
+.env*.local
 *.tmp
 *.log
