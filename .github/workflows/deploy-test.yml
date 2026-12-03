@@ -16,8 +16,8 @@ jobs:
       - name: Deploy test branch via SSH
         uses: appleboy/ssh-action@v1.2.0
         with:
-          host: ${{ secrets.HOST }}
-          username: ${{ secrets.USERNAME }}
+          host: ${{ secrets.HOST || vars.HOST }}
+          username: ${{ secrets.USERNAME || vars.USERNAME }}
           key: ${{ secrets.SSH_KEY }}
           script: |
             mkdir -p /var/www/stellarox-test
