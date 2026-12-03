@@ -108,7 +108,7 @@ export function ServiceCatalogue({ onOpenModal }: ServiceCatalogueProps) {
               <div className="services-more-row">
                 <button
                   type="button"
-                  className="btn btn-outline btn-pill"
+                  className="btn btn-outline"
                   onClick={() => setShowAll((prev) => !prev)}
                 >
                   <span>

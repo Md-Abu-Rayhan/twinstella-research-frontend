@@ -23,7 +23,7 @@ export function PricingPackages({ onOpenModal }: PricingPackagesProps) {
 
         <div className="pricing-tiers-grid">
           {PACKAGES.map((pkg, idx) => (
-            <Reveal key={pkg.num} delay={idx * 55} style={{ display: 'flex' }}>
+            <Reveal key={pkg.num} delay={idx * 45} style={{ display: 'flex' }}>
               <div
                 className={`pricing-tier-card${pkg.recommended ? ' flagship' : ''}`}
                 style={{ width: '100%' }}
@@ -57,7 +57,7 @@ export function PricingPackages({ onOpenModal }: PricingPackagesProps) {
 
                 <button
                   type="button"
-                  className={`btn btn-pill ${pkg.recommended ? 'forest-mint-btn' : 'btn-primary'} open-modal-trigger`}
+                  className={`btn ${pkg.recommended ? 'forest-mint-btn' : 'btn-primary'} open-modal-trigger`}
                   style={{ width: '100%' }}
                   onClick={() => onOpenModal(pkg.serviceKey)}
                 >

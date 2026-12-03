@@ -274,7 +274,7 @@ export function TechnicalSuite({ onOpenModal }: TechnicalSuiteProps) {
               </p>
               <button
                 type="button"
-                className="btn btn-primary btn-pill open-modal-trigger"
+                className="btn btn-primary open-modal-trigger"
                 onClick={() => onOpenModal('experiments')}
               >
                 <span>Consult on Your Dataset &amp; Experiments</span>

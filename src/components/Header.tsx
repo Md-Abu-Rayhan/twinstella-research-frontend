@@ -8,18 +8,17 @@ interface HeaderProps {
 
 export function TopNoticeBar() {
   return (
-    <div className="top-ticker-bar">
+    <div className="top-utility-bar">
       <div className="container">
-        <div className="top-ticker-inner">
-          <span className="ticker-left">
-            <span className="ticker-dot" aria-hidden="true" />
-            Stellarox Research · Advisory, Experimentation &amp; Manuscript Governance
+        <div className="top-utility-inner">
+          <span className="utility-brand-note">
+            Stellarox Research — Advisory, Experimentation &amp; Manuscript Governance
           </span>
-          <span className="ticker-right">
+          <span className="utility-contact-links">
             <a href="https://wa.me/8801877601112" target="_blank" rel="noopener noreferrer">
-              WhatsApp: +880 1877-601112
+              +880 1877-601112
             </a>
-            <span className="ticker-sep">/</span>
+            <span className="utility-sep" aria-hidden="true">/</span>
             <a href="mailto:contact@stellarox.com">contact@stellarox.com</a>
           </span>
         </div>
@@ -39,7 +38,7 @@ export function Header({ onOpenModal }: HeaderProps) {
     let rafId = 0;
     const updateScroll = () => {
       const y = window.scrollY;
-      setScrolled(y > 24);
+      setScrolled(y > 20);
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
       setScrollProgress(maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0);
       rafId = 0;
@@ -87,25 +86,25 @@ export function Header({ onOpenModal }: HeaderProps) {
 
           <nav
             ref={navRef}
-            className={`nav-pill-rail${mobileOpen ? ' mobile-open' : ''}`}
+            className={`nav-links-row${mobileOpen ? ' mobile-open' : ''}`}
             aria-label="Main Navigation"
           >
-            <a href="#about" className="nav-pill-item" onClick={closeMobile}>
+            <a href="#about" className="nav-link" onClick={closeMobile}>
               About
             </a>
-            <a href="#pricing" className="nav-pill-item" onClick={closeMobile}>
+            <a href="#pricing" className="nav-link" onClick={closeMobile}>
               Packages
             </a>
-            <a href="#services" className="nav-pill-item" onClick={closeMobile}>
+            <a href="#services" className="nav-link" onClick={closeMobile}>
               Services
             </a>
-            <a href="#domains" className="nav-pill-item" onClick={closeMobile}>
+            <a href="#domains" className="nav-link" onClick={closeMobile}>
               Domains
             </a>
-            <a href="#ethics" className="nav-pill-item" onClick={closeMobile}>
+            <a href="#ethics" className="nav-link" onClick={closeMobile}>
               Ethics
             </a>
-            <a href="#contact" className="nav-pill-item" onClick={closeMobile}>
+            <a href="#contact" className="nav-link" onClick={closeMobile}>
               Contact
             </a>
           </nav>
@@ -115,7 +114,7 @@ export function Header({ onOpenModal }: HeaderProps) {
               href="https://wa.me/8801877601112"
               target="_blank"
               rel="noopener noreferrer"
-              className="header-wa-icon"
+              className="header-wa-btn"
               aria-label="WhatsApp Consultation"
               title="Direct WhatsApp Consultation"
             >
@@ -123,11 +122,10 @@ export function Header({ onOpenModal }: HeaderProps) {
             </a>
             <button
               type="button"
-              className="btn btn-primary btn-pill open-modal-trigger"
+              className="btn btn-primary btn-sm open-modal-trigger"
               onClick={() => onOpenModal('manuscript')}
             >
               <span>Submit Project</span>
-              <i className="fa-solid fa-arrow-up-right-from-square" style={{ fontSize: '0.75rem' }} />
             </button>
             <button
               ref={toggleRef}

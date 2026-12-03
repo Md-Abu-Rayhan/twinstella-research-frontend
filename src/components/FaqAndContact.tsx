@@ -122,7 +122,7 @@ export function ContactSection({ onShowToast }: ContactSectionProps) {
                 href="https://wa.me/8801877601112"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-whatsapp btn-pill"
+                className="btn btn-whatsapp"
               >
                 <i className="fa-brands fa-whatsapp" />
                 <span>Open Direct WhatsApp Consultation</span>
@@ -378,7 +378,7 @@ export function ContactSection({ onShowToast }: ContactSectionProps) {
                 <div className="input-full">
                   <button
                     type="submit"
-                    className="btn btn-primary btn-pill"
+                    className="btn btn-primary"
                     style={{ width: '100%' }}
                   >
                     <span>Submit Academic Inquiry</span>

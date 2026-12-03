@@ -258,10 +258,10 @@ export function ProjectModal({
                   <div
                     id="modal-filename"
                     style={{
-                      marginTop: '0.4rem',
+                      marginTop: '8px',
                       fontSize: '0.8125rem',
-                      color: 'var(--brand-blue)',
-                      fontWeight: 600,
+                      color: 'var(--accent)',
+                      fontWeight: 500,
                     }}
                   >
                     {fileName}

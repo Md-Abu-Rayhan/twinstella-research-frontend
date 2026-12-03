@@ -79,7 +79,7 @@ export function AboutSection() {
           <div className="about-sticky-col">
             <span className="section-eyebrow">About Stellarox</span>
             <h2 className="about-display-title">Research. Intelligence. AI.</h2>
-            <p className="about-tagline">Turning Knowledge Into Progress.</p>
+            <p className="about-tagline">Turning Knowledge Into Progress</p>
 
             <div className="vm-toggle-card">
               <div className="vm-tab-bar" role="tablist" aria-label="Vision and Mission">
@@ -216,7 +216,7 @@ export function WhyStellaroxSection() {
             <p className="forest-why-sub">
               Every project combines subject-matter rigor, documented technical workflows, and full confidentiality for researchers worldwide.
             </p>
-            <a href="#contact" className="btn forest-mint-btn btn-pill">
+            <a href="#contact" className="btn forest-mint-btn">
               <span>Start Inquiry</span>
               <i className="fa-solid fa-arrow-right" />
             </a>
