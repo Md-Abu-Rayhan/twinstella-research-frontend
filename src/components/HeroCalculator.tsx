@@ -19,6 +19,8 @@ interface HeroSlide {
   secondaryHref?: string;
   imageUrl?: string;
   imageAlt?: string;
+  scopeNote: string;
+  scopeBullets: string[];
 }
 
 const HERO_SLIDES: HeroSlide[] = [
@@ -34,6 +36,12 @@ const HERO_SLIDES: HeroSlide[] = [
     secondaryLabel: 'Request Written Scope',
     imageUrl: '/assets/images/stellarox_hero_visual.jpg',
     imageAlt: 'Clear optical glass prism resting upright on two matte off-white scientific notebooks',
+    scopeNote: 'Four structured engagement tiers ($199–$2,500+)',
+    scopeBullets: [
+      'AI Research Foundation & Topic Gap Scoping',
+      'ML Experiment Support with Reproducible Code',
+      'AI/ML Manuscript Editing & Formatting Readiness',
+    ],
   },
   {
     id: 'experiments',
@@ -45,6 +53,12 @@ const HERO_SLIDES: HeroSlide[] = [
     ctaLabel: 'Browse 31 Services',
     ctaHref: '#services',
     secondaryLabel: 'Consult on Dataset',
+    scopeNote: 'Deterministic pipelines & documented scripts',
+    scopeBullets: [
+      'Seed-fixed multi-fold cross-validation runs',
+      'Baseline comparisons & ablation benchmarking',
+      'Publication-ready tables, confusion matrices & ROC charts',
+    ],
   },
   {
     id: 'publication',
@@ -57,6 +71,12 @@ const HERO_SLIDES: HeroSlide[] = [
     modalService: 'manuscript',
     secondaryLabel: 'View Packages',
     secondaryHref: '#pricing',
+    scopeNote: 'Author-owned manuscript refinement under NDA',
+    scopeBullets: [
+      'Technical academic editing ($0.07–$0.12/word)',
+      'IEEE / Springer / Elsevier LaTeX & BibTeX alignment',
+      'Structured point-by-point reviewer rebuttal support',
+    ],
   },
   {
     id: 'ethics',
@@ -68,26 +88,30 @@ const HERO_SLIDES: HeroSlide[] = [
     ctaLabel: 'Read Ethics & Scope',
     ctaHref: '#ethics',
     secondaryLabel: 'Submit Safely',
+    scopeNote: 'Zero fabrication · Zero external AI training',
+    scopeBullets: [
+      '100% Client intellectual property retention',
+      'Written scope, cost & milestones before onboarding',
+      'Full alignment with COPE & international standards',
+    ],
   },
 ];
 
-function DarkHeroArtifact({ slide }: { slide: HeroSlide }) {
+function StageVisual({ slide }: { slide: HeroSlide }) {
   if (slide.imageUrl) {
     return (
-      <div className="hero-frame-card">
-        <div className="hero-frame-mat">
-          <img
-            src={slide.imageUrl}
-            alt={slide.imageAlt || slide.title}
-            width={1200}
-            height={800}
-            loading="eager"
-            fetchPriority="high"
-          />
-        </div>
-        <div className="hero-frame-caption">
-          <span className="hero-frame-label">4 Structured Tiers · $199–$2,500+ USD</span>
-          <span className="hero-frame-tag">Milestone Scoped</span>
+      <div className="stage-photo-wrap">
+        <img
+          src={slide.imageUrl}
+          alt={slide.imageAlt || slide.title}
+          width={1200}
+          height={800}
+          loading="eager"
+          fetchPriority="high"
+        />
+        <div className="stage-photo-caption">
+          <span className="stage-caption-mono">4 Structured Tiers · $199–$2,500+ USD</span>
+          <span className="stage-caption-badge">Milestone Scoped</span>
         </div>
       </div>
     );
@@ -95,39 +119,39 @@ function DarkHeroArtifact({ slide }: { slide: HeroSlide }) {
 
   if (slide.id === 'experiments') {
     return (
-      <div className="obs-artifact-card">
-        <div className="obs-artifact-head">
+      <div className="stage-telemetry-panel">
+        <div className="stage-panel-head">
           <span>Validation F1 Trajectory</span>
-          <span className="obs-mono-badge">Seed 42 · 5-Fold CV</span>
+          <span className="stage-badge-mint">Seed 42 · 5-Fold CV</span>
         </div>
-        <div className="obs-chart-area">
+        <div className="stage-chart-box">
           <svg
             viewBox="0 0 360 155"
-            className="obs-svg"
+            className="stage-svg"
             role="img"
             aria-label="Validation F1 trajectory comparing Proposed Dual-Stream, Ablation, and ResNet-50 baseline"
           >
-            <line x1="34" y1="20" x2="344" y2="20" stroke="rgba(255,255,255,0.08)" strokeDasharray="3 3" />
-            <line x1="34" y1="55" x2="344" y2="55" stroke="rgba(255,255,255,0.08)" strokeDasharray="3 3" />
-            <line x1="34" y1="90" x2="344" y2="90" stroke="rgba(255,255,255,0.08)" strokeDasharray="3 3" />
-            <line x1="34" y1="125" x2="344" y2="125" stroke="rgba(255,255,255,0.16)" />
+            <line x1="34" y1="20" x2="344" y2="20" stroke="#d5e0db" strokeDasharray="3 3" />
+            <line x1="34" y1="55" x2="344" y2="55" stroke="#d5e0db" strokeDasharray="3 3" />
+            <line x1="34" y1="90" x2="344" y2="90" stroke="#d5e0db" strokeDasharray="3 3" />
+            <line x1="34" y1="125" x2="344" y2="125" stroke="#9eb3aa" />
 
-            <text x="4" y="24" className="obs-svg-axis">95%</text>
-            <text x="4" y="59" className="obs-svg-axis">90%</text>
-            <text x="4" y="94" className="obs-svg-axis">85%</text>
-            <text x="4" y="129" className="obs-svg-axis">80%</text>
+            <text x="4" y="24" className="stage-svg-axis">95%</text>
+            <text x="4" y="59" className="stage-svg-axis">90%</text>
+            <text x="4" y="94" className="stage-svg-axis">85%</text>
+            <text x="4" y="129" className="stage-svg-axis">80%</text>
 
             <path
               d="M 38 118 C 95 104, 155 86, 220 74 C 275 66, 310 64, 340 62"
               fill="none"
-              stroke="#64748b"
+              stroke="#94a39e"
               strokeWidth="1.75"
               className="svg-curve-draw"
             />
             <path
               d="M 38 112 C 95 92, 160 68, 225 54 C 280 46, 312 44, 340 42"
               fill="none"
-              stroke="#94a3b8"
+              stroke="#52756b"
               strokeWidth="1.75"
               strokeDasharray="4 3"
               className="svg-curve-fade"
@@ -135,25 +159,25 @@ function DarkHeroArtifact({ slide }: { slide: HeroSlide }) {
             <path
               d="M 38 106 C 92 78, 155 46, 220 32 C 275 24, 312 22, 340 21"
               fill="none"
-              stroke="#22d3ee"
+              stroke="#0a362c"
               strokeWidth="2.5"
               className="svg-curve-draw svg-curve-2"
             />
-            <circle cx="340" cy="21" r="4" fill="#22d3ee" className="svg-dot-pop" />
+            <circle cx="340" cy="21" r="4.5" fill="#c27803" />
           </svg>
         </div>
-        <div className="obs-ledger-list">
-          <div className="obs-ledger-row is-accent">
+        <div className="stage-ledger-rows">
+          <div className="stage-ledger-row is-primary">
             <span>Proposed Dual-Stream</span>
-            <span className="obs-mono">94.6% F1 · p &lt; 0.01</span>
+            <span className="stage-mono-val">94.6% F1 · p &lt; 0.01</span>
           </div>
-          <div className="obs-ledger-row">
+          <div className="stage-ledger-row">
             <span>Ablation (No Attention)</span>
-            <span className="obs-mono">91.1% F1</span>
+            <span className="stage-mono-val">91.1% F1</span>
           </div>
-          <div className="obs-ledger-row">
+          <div className="stage-ledger-row">
             <span>Baseline (ResNet-50)</span>
-            <span className="obs-mono">88.4% F1</span>
+            <span className="stage-mono-val">88.4% F1</span>
           </div>
         </div>
       </div>
@@ -162,12 +186,12 @@ function DarkHeroArtifact({ slide }: { slide: HeroSlide }) {
 
   if (slide.id === 'publication') {
     return (
-      <div className="obs-paper-card">
-        <div className="obs-paper-head">
+      <div className="stage-telemetry-panel">
+        <div className="stage-panel-head">
           <span>Manuscript Redline Specimen</span>
-          <span className="obs-paper-tag">IEEE Format</span>
+          <span className="stage-badge-mint">IEEE Format</span>
         </div>
-        <div className="obs-paper-body">
+        <div className="stage-redline-sheet">
           <p>
             The proposed architecture{' '}
             <span className="redline-del">got much better accuracy than others</span>{' '}
@@ -177,18 +201,18 @@ function DarkHeroArtifact({ slide }: { slide: HeroSlide }) {
             across three cross-validation splits under identical compute budgets.
           </p>
         </div>
-        <div className="obs-paper-rows">
-          <div className="obs-paper-row">
+        <div className="stage-ledger-rows">
+          <div className="stage-ledger-row is-primary">
             <span>Technical Language Edit</span>
-            <span className="obs-mono-dark">$0.07–$0.12/word</span>
+            <span className="stage-mono-val">$0.07–$0.12/word</span>
           </div>
-          <div className="obs-paper-row">
+          <div className="stage-ledger-row">
             <span>LaTeX &amp; BibTeX Alignment</span>
-            <span className="obs-mono-dark">Verified</span>
+            <span className="stage-mono-val">Verified</span>
           </div>
-          <div className="obs-paper-row is-blue">
+          <div className="stage-ledger-row">
             <span>Reviewer Response Matrix</span>
-            <span className="obs-mono-dark">1 Revision Round</span>
+            <span className="stage-mono-val">1 Revision Round</span>
           </div>
         </div>
       </div>
@@ -196,27 +220,27 @@ function DarkHeroArtifact({ slide }: { slide: HeroSlide }) {
   }
 
   return (
-    <div className="obs-artifact-card">
-      <div className="obs-artifact-head">
+    <div className="stage-telemetry-panel">
+      <div className="stage-panel-head">
         <span>Governance &amp; Confidentiality SLA</span>
-        <span className="obs-mono-badge">NDA Active</span>
+        <span className="stage-badge-mint">NDA Active</span>
       </div>
-      <div className="obs-ledger-list">
-        <div className="obs-ledger-row is-accent">
+      <div className="stage-ledger-rows">
+        <div className="stage-ledger-row is-primary">
           <span>Client Intellectual Property</span>
-          <span className="obs-mono">100% Retained</span>
+          <span className="stage-mono-val">100% Retained</span>
         </div>
-        <div className="obs-ledger-row">
+        <div className="stage-ledger-row">
           <span>External AI Model Training</span>
-          <span className="obs-mono">Disabled</span>
+          <span className="stage-mono-val">Prohibited</span>
         </div>
-        <div className="obs-ledger-row">
+        <div className="stage-ledger-row">
           <span>Fabrication or Falsification</span>
-          <span className="obs-mono">Zero Tolerance</span>
+          <span className="stage-mono-val">Zero Tolerance</span>
         </div>
-        <div className="obs-ledger-row">
+        <div className="stage-ledger-row">
           <span>Scope, Timeline &amp; Cost</span>
-          <span className="obs-mono">Written Agreement</span>
+          <span className="stage-mono-val">Written Agreement</span>
         </div>
       </div>
     </div>
@@ -235,83 +259,69 @@ export function HeroCalculator({ onOpenModal }: HeroCalculatorProps) {
     return () => clearInterval(timer);
   }, [paused]);
 
-  const goPrev = () => {
-    setActiveIdx((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
-  };
-
-  const goNext = () => {
-    setActiveIdx((prev) => (prev + 1) % HERO_SLIDES.length);
-  };
-
   const current = HERO_SLIDES[activeIdx];
   const HeadingTag = activeIdx === 0 ? 'h1' : 'h2';
 
   return (
     <section
-      className="obs-hero-wrapper"
+      className="broadsheet-hero"
       id="hero"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
       <div className="container">
-        <div className="obs-hero-grid" key={current.id}>
-          <div className="obs-hero-copy">
-            <p className="obs-hero-eyebrow">{current.eyebrow}</p>
-            <HeadingTag className="obs-hero-title">{current.title}</HeadingTag>
-            <p className="obs-hero-sub">{current.subtitle}</p>
+        <div className="broadsheet-header-center" key={`head-${current.id}`}>
+          <span className="broadsheet-eyebrow">{current.eyebrow}</span>
+          <HeadingTag className="broadsheet-title">{current.title}</HeadingTag>
+          <p className="broadsheet-subtitle">{current.subtitle}</p>
 
-            <div className="obs-hero-actions">
-              {current.modalService && onOpenModal ? (
-                <button
-                  type="button"
-                  className="btn obs-btn-light hero-btn-lg"
-                  onClick={() => onOpenModal(current.modalService)}
-                >
-                  <span>{current.ctaLabel}</span>
-                </button>
-              ) : (
-                <a href={current.ctaHref || '#pricing'} className="btn obs-btn-light hero-btn-lg">
-                  <span>{current.ctaLabel}</span>
-                </a>
-              )}
+          <div className="broadsheet-cta-row">
+            {current.modalService && onOpenModal ? (
+              <button
+                type="button"
+                className="btn btn-primary btn-pill hero-btn-lg"
+                onClick={() => onOpenModal(current.modalService)}
+              >
+                <span>{current.ctaLabel}</span>
+              </button>
+            ) : (
+              <a href={current.ctaHref || '#pricing'} className="btn btn-primary btn-pill hero-btn-lg">
+                <span>{current.ctaLabel}</span>
+              </a>
+            )}
 
-              {current.secondaryHref ? (
-                <a href={current.secondaryHref} className="btn obs-btn-ghost hero-btn-lg">
-                  <span>{current.secondaryLabel}</span>
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  className="btn obs-btn-ghost hero-btn-lg"
-                  onClick={() => onOpenModal?.('manuscript')}
-                >
-                  <span>{current.secondaryLabel}</span>
-                </button>
-              )}
-            </div>
-          </div>
-
-          <div className="obs-hero-visual">
-            <DarkHeroArtifact slide={current} />
+            {current.secondaryHref ? (
+              <a href={current.secondaryHref} className="btn btn-outline btn-pill hero-btn-lg">
+                <span>{current.secondaryLabel}</span>
+              </a>
+            ) : (
+              <button
+                type="button"
+                className="btn btn-outline btn-pill hero-btn-lg"
+                onClick={() => onOpenModal?.('manuscript')}
+              >
+                <span>{current.secondaryLabel}</span>
+              </button>
+            )}
           </div>
         </div>
 
-        <div className="obs-controls-row">
-          <div className="obs-slide-tabs" role="tablist" aria-label="Featured capabilities">
+        <div className="hero-switcher-bar">
+          <div className="hero-segmented-tabs" role="tablist" aria-label="Featured capabilities">
             {HERO_SLIDES.map((s, idx) => (
               <button
                 key={s.id}
                 type="button"
                 role="tab"
                 aria-selected={idx === activeIdx}
-                className={`obs-slide-tab${idx === activeIdx ? ' active' : ''}`}
+                className={`hero-seg-btn${idx === activeIdx ? ' active' : ''}`}
                 onClick={() => setActiveIdx(idx)}
               >
-                <span className="obs-tab-num">0{idx + 1}</span>
+                <span className="seg-num">0{idx + 1}</span>
                 <span>{s.code}</span>
                 {idx === activeIdx && (
                   <span
-                    className={`obs-tab-progress${paused ? ' is-paused' : ''}`}
+                    className={`seg-progress${paused ? ' is-paused' : ''}`}
                     key={`prog-${s.id}-${activeIdx}`}
                     aria-hidden="true"
                   />
@@ -319,43 +329,45 @@ export function HeroCalculator({ onOpenModal }: HeroCalculatorProps) {
               </button>
             ))}
           </div>
-
-          <div className="obs-arrows">
-            <button
-              type="button"
-              aria-label="Previous slide"
-              className="obs-arrow-btn"
-              onClick={goPrev}
-            >
-              <i className="fa-solid fa-chevron-left" />
-            </button>
-            <button
-              type="button"
-              aria-label="Next slide"
-              className="obs-arrow-btn"
-              onClick={goNext}
-            >
-              <i className="fa-solid fa-chevron-right" />
-            </button>
-          </div>
         </div>
 
-        <div className="obs-hero-dock">
-          <div className="obs-dock-cell">
-            <span className="obs-dock-val">04</span>
-            <span className="obs-dock-lbl">International Packages ($199–$2,500+)</span>
+        <div className="stage-deck-frame" key={`deck-${current.id}`}>
+          <div className="stage-deck-left">
+            <StageVisual slide={current} />
           </div>
-          <div className="obs-dock-cell">
-            <span className="obs-dock-val">31</span>
-            <span className="obs-dock-lbl">Scoped AI/ML Research Services</span>
-          </div>
-          <div className="obs-dock-cell">
-            <span className="obs-dock-val">05</span>
-            <span className="obs-dock-lbl">Science &amp; Computing Disciplines</span>
-          </div>
-          <div className="obs-dock-cell">
-            <span className="obs-dock-val">100%</span>
-            <span className="obs-dock-lbl">Strict NDA &amp; COPE Confidentiality</span>
+
+          <div className="stage-deck-sidebar">
+            <div>
+              <span className="stage-sidebar-tag">Capability Briefing</span>
+              <h3 className="stage-sidebar-heading">{current.scopeNote}</h3>
+              <ul className="stage-scope-list">
+                {current.scopeBullets.map((item) => (
+                  <li key={item}>
+                    <i className="fa-solid fa-check" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="stage-proof-grid">
+              <div className="stage-proof-cell">
+                <span className="proof-val">04</span>
+                <span className="proof-lbl">Packages ($199+)</span>
+              </div>
+              <div className="stage-proof-cell">
+                <span className="proof-val">31</span>
+                <span className="proof-lbl">AI/ML Services</span>
+              </div>
+              <div className="stage-proof-cell">
+                <span className="proof-val">05</span>
+                <span className="proof-lbl">Disciplines</span>
+              </div>
+              <div className="stage-proof-cell">
+                <span className="proof-val">100%</span>
+                <span className="proof-lbl">NDA &amp; COPE</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>

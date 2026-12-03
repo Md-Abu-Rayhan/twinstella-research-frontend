@@ -7,18 +7,15 @@ export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="section-wrapper mineral-bg" id="faq">
+    <section className="section-wrapper mint-surface" id="faq">
       <div className="container">
-        <div className="faq-split">
-          <div className="faq-split-lead">
+        <div className="faq-centered-wrap">
+          <div className="faq-centered-head">
             <span className="section-eyebrow">Clarifications</span>
-            <h2 className="faq-split-title">Frequently Asked Questions</h2>
-            <p className="faq-split-desc">
+            <h2 className="section-headline">Frequently Asked Questions</h2>
+            <p className="section-description">
               Common inquiries regarding our confidentiality protocols, technical scopes, compute billing, and pricing policies.
             </p>
-            <a href="#contact" className="btn btn-outline">
-              <span>Ask a Specific Question</span>
-            </a>
           </div>
 
           <div className="faq-stack">
@@ -35,7 +32,10 @@ export function FaqSection() {
                     aria-expanded={isOpen}
                     onClick={() => setOpenIndex(isOpen ? null : idx)}
                   >
-                    <h3>{faq.question}</h3>
+                    <div className="faq-q-wrap">
+                      <span className="faq-q-num">Q0{idx + 1}</span>
+                      <h3>{faq.question}</h3>
+                    </div>
                     <span className="faq-toggle-plus" aria-hidden="true">
                       <span className="plus-bar plus-h" />
                       <span className="plus-bar plus-v" />
@@ -106,10 +106,86 @@ export function ContactSection({ onShowToast }: ContactSectionProps) {
   };
 
   return (
-    <section className="section-wrapper alt-bg" id="contact">
+    <section className="section-wrapper ivory-bg" id="contact">
       <div className="container">
-        <div className="contact-split-swapped">
-          <div className="contact-form-panel">
+        <div className="contact-unified-shell">
+          <div className="contact-banner-top">
+            <div className="contact-banner-head">
+              <div>
+                <span className="forest-eyebrow">Office &amp; Consultations</span>
+                <h2 className="contact-banner-title">Stellarox Research Desk</h2>
+                <p className="contact-banner-sub">
+                  Reach out directly to discuss manuscript scope, technical experimentation, or international research collaboration.
+                </p>
+              </div>
+              <a
+                href="https://wa.me/8801877601112"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-whatsapp btn-pill"
+              >
+                <i className="fa-brands fa-whatsapp" />
+                <span>Open Direct WhatsApp Consultation</span>
+              </a>
+            </div>
+
+            <div className="contact-channels-strip">
+              <div className="channel-cell">
+                <i className="fa-solid fa-location-dot" />
+                <div>
+                  <h4>Office Address</h4>
+                  <p>House 3, Road 4/6, Block B, Section 12, Mirpur, Dhaka, Bangladesh</p>
+                </div>
+              </div>
+
+              <div className="channel-cell">
+                <i className="fa-solid fa-phone" />
+                <div>
+                  <h4>Direct Phone / WhatsApp</h4>
+                  <p>
+                    <a href="tel:01877601112">+880 1877-601112</a>
+                  </p>
+                </div>
+              </div>
+
+              <div className="channel-cell">
+                <i className="fa-solid fa-envelope" />
+                <div>
+                  <h4>Official Email</h4>
+                  <p>
+                    <a href="mailto:contact@stellarox.com">contact@stellarox.com</a>
+                  </p>
+                </div>
+              </div>
+
+              <div className="channel-cell">
+                <i className="fa-solid fa-clock" />
+                <div>
+                  <h4>Official Domain &amp; Desk</h4>
+                  <p>
+                    <a href="https://www.stellarox.com" target="_blank" rel="noopener noreferrer">
+                      stellarox.com
+                    </a>{' '}
+                    · 24/7 Advisor Review
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="contact-assurance-strip">
+              <span>
+                <i className="fa-solid fa-shield-halved" /> 100% Strict NDA &amp; Confidentiality
+              </span>
+              <span>
+                <i className="fa-solid fa-file-contract" /> Written Scope, Timeline &amp; Fixed Quote
+              </span>
+              <span>
+                <i className="fa-solid fa-user-graduate" /> Direct Domain Advisor Assignment
+              </span>
+            </div>
+          </div>
+
+          <div className="contact-form-sheet">
             <h3 className="contact-form-title">Send a Research Inquiry</h3>
             <p className="contact-form-sub">
               Share your project details for a written scope assessment and consultation.
@@ -302,7 +378,7 @@ export function ContactSection({ onShowToast }: ContactSectionProps) {
                 <div className="input-full">
                   <button
                     type="submit"
-                    className="btn btn-primary"
+                    className="btn btn-primary btn-pill"
                     style={{ width: '100%' }}
                   >
                     <span>Submit Academic Inquiry</span>
@@ -310,103 +386,6 @@ export function ContactSection({ onShowToast }: ContactSectionProps) {
                 </div>
               </div>
             </form>
-          </div>
-
-          <div className="contact-office-card">
-            <div>
-              <span className="obs-eyebrow-cyan" style={{ display: 'block', marginBottom: '8px' }}>
-                Office &amp; Consultations
-              </span>
-              <h3 className="office-info-title">Stellarox Research</h3>
-              <p className="office-info-sub">
-                Reach out directly to discuss manuscript scope, technical experimentation, or international research collaboration.
-              </p>
-
-              <div className="office-address-list">
-                <div className="address-line-item">
-                  <i className="fa-solid fa-location-dot address-icon" />
-                  <div className="address-data">
-                    <h4>Office Address</h4>
-                    <p>House 3, Road 4/6, Block B, Section 12, Mirpur, Dhaka, Bangladesh</p>
-                  </div>
-                </div>
-
-                <div className="address-line-item">
-                  <i className="fa-solid fa-phone address-icon" />
-                  <div className="address-data">
-                    <h4>Direct Phone / WhatsApp</h4>
-                    <p>
-                      <a href="tel:01877601112">+880 1877-601112</a>
-                    </p>
-                  </div>
-                </div>
-
-                <div className="address-line-item">
-                  <i className="fa-solid fa-envelope address-icon" />
-                  <div className="address-data">
-                    <h4>Official Email</h4>
-                    <p>
-                      <a href="mailto:contact@stellarox.com">contact@stellarox.com</a>
-                    </p>
-                  </div>
-                </div>
-
-                <div className="address-line-item">
-                  <i className="fa-solid fa-globe address-icon" />
-                  <div className="address-data">
-                    <h4>Official Domain</h4>
-                    <p>
-                      <a
-                        href="https://www.stellarox.com"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        stellarox.com
-                      </a>
-                    </p>
-                  </div>
-                </div>
-
-                <div className="address-line-item">
-                  <i className="fa-solid fa-clock address-icon" />
-                  <div className="address-data">
-                    <h4>Consultation Desk</h4>
-                    <p>Direct review via email or WhatsApp</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="office-assurance-box">
-                <h4>What Happens Next</h4>
-                <ul>
-                  <li>
-                    <i className="fa-solid fa-shield-halved" />
-                    <span>100% Strict NDA &amp; Confidentiality</span>
-                  </li>
-                  <li>
-                    <i className="fa-solid fa-file-contract" />
-                    <span>Written Scope, Timeline &amp; Fixed Quote</span>
-                  </li>
-                  <li>
-                    <i className="fa-solid fa-user-graduate" />
-                    <span>Direct Domain Advisor Assignment</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <div style={{ marginTop: '24px' }}>
-              <a
-                href="https://wa.me/8801877601112"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-whatsapp"
-                style={{ width: '100%' }}
-              >
-                <i className="fa-brands fa-whatsapp" />
-                <span>Open Direct WhatsApp Consultation</span>
-              </a>
-            </div>
           </div>
         </div>
       </div>
@@ -490,30 +469,12 @@ export function Footer() {
           <div>
             <h4 className="footer-col-title">Dhaka Office</h4>
             <div className="footer-links-col">
-              <p
-                style={{
-                  fontSize: '0.8125rem',
-                  color: 'var(--text-inverse-muted)',
-                  lineHeight: 1.5,
-                }}
-              >
+              <p className="footer-office-note">
                 House 3, Road 4/6, Block B, Section 12, Mirpur, Dhaka, Bangladesh
               </p>
-              <p
-                style={{
-                  fontSize: '0.8125rem',
-                  color: 'var(--text-inverse-muted)',
-                  marginTop: '6px',
-                }}
-              >
-                Phone: +880 1877-601112
-              </p>
-              <p style={{ fontSize: '0.8125rem', color: 'var(--text-inverse-muted)' }}>
-                Email: contact@stellarox.com
-              </p>
-              <p style={{ fontSize: '0.8125rem', color: 'var(--text-inverse-muted)' }}>
-                Hours: Always Open / 24-7
-              </p>
+              <p className="footer-office-note">Phone: +880 1877-601112</p>
+              <p className="footer-office-note">Email: contact@stellarox.com</p>
+              <p className="footer-office-note">Hours: Always Open / 24-7</p>
             </div>
           </div>
         </div>

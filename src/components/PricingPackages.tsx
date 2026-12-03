@@ -9,10 +9,10 @@ interface PricingPackagesProps {
 
 export function PricingPackages({ onOpenModal }: PricingPackagesProps) {
   return (
-    <section className="section-wrapper mineral-bg" id="pricing">
+    <section className="section-wrapper ivory-bg" id="pricing">
       <div className="container">
         <Reveal>
-          <div className="section-meta-header">
+          <div className="section-meta-header is-centered">
             <span className="section-eyebrow">Structured Engagement Tiers</span>
             <h2 className="section-headline">International Research Packages</h2>
             <p className="section-description">
@@ -23,17 +23,13 @@ export function PricingPackages({ onOpenModal }: PricingPackagesProps) {
 
         <div className="pricing-tiers-grid">
           {PACKAGES.map((pkg, idx) => (
-            <Reveal
-              key={pkg.num}
-              delay={idx * 55}
-              style={{ display: 'flex' }}
-            >
+            <Reveal key={pkg.num} delay={idx * 55} style={{ display: 'flex' }}>
               <div
                 className={`pricing-tier-card${pkg.recommended ? ' flagship' : ''}`}
                 style={{ width: '100%' }}
               >
                 <div className="tier-package-head">
-                  <div className="tier-package-num">{pkg.num}</div>
+                  <span className="tier-package-num">{pkg.num}</span>
                   {pkg.badge && <span className="tier-recommend-badge">{pkg.badge}</span>}
                 </div>
                 <h3 className="tier-title">{pkg.title}</h3>
@@ -61,7 +57,7 @@ export function PricingPackages({ onOpenModal }: PricingPackagesProps) {
 
                 <button
                   type="button"
-                  className={`btn ${pkg.recommended ? 'obs-btn-light' : 'btn-primary'} open-modal-trigger`}
+                  className={`btn btn-pill ${pkg.recommended ? 'forest-mint-btn' : 'btn-primary'} open-modal-trigger`}
                   style={{ width: '100%' }}
                   onClick={() => onOpenModal(pkg.serviceKey)}
                 >
