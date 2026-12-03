@@ -39,20 +39,21 @@ const DISCIPLINES = [
 
 export function AboutSection() {
   return (
-    <section className="about-section" id="about">
+    <section className="bento-about-section" id="about">
       <div className="container">
-        {/* Top Editorial Split */}
-        <div className="about-hero-split">
-          <Reveal className="about-lead-col">
-            <span className="section-tag">About Stellarox</span>
-            <h2 className="about-main-title">Research. Intelligence. AI.</h2>
-            <p className="about-tagline">Turning Knowledge Into Progress.</p>
+        <div className="bento-top-row">
+          <Reveal className="bento-manifesto-card">
+            <div>
+              <span className="bento-eyebrow">About Stellarox</span>
+              <h2 className="bento-main-title">Research. Intelligence. AI.</h2>
+              <p className="bento-tagline">Turning Knowledge Into Progress.</p>
+            </div>
 
-            <div className="about-disciplines">
-              <span className="about-disciplines-label">Cross-Disciplinary Focus</span>
-              <div className="about-discipline-pills">
+            <div className="bento-disciplines">
+              <span className="bento-disc-label">Cross-Disciplinary Focus</span>
+              <div className="bento-disc-chips">
                 {DISCIPLINES.map((d) => (
-                  <span key={d} className="about-discipline-pill">
+                  <span key={d} className="bento-disc-chip">
                     {d}
                   </span>
                 ))}
@@ -60,8 +61,8 @@ export function AboutSection() {
             </div>
           </Reveal>
 
-          <Reveal className="about-narrative-col" delay={80}>
-            <p className="about-lead-p">
+          <Reveal className="bento-story-panel" delay={60}>
+            <p className="bento-lead-p">
               Stellarox is a research-driven technology company focused on advancing scientific research, developing intelligent solutions, and exploring the potential of artificial intelligence to solve real-world challenges.
             </p>
             <p>
@@ -70,17 +71,16 @@ export function AboutSection() {
             <p>
               Our work begins with research. Through scientific consulting, research methodology, statistical analysis, machine learning, and technical expertise, we help address challenges across healthcare, agriculture, finance, social sciences, and computer science.
             </p>
-            <blockquote className="about-pivot-quote">
+            <blockquote className="bento-pivot-callout">
               <strong>But our vision extends beyond research support.</strong> We believe the future belongs to those who can connect scientific knowledge with intelligent technology. That belief drives our ambition to develop practical AI solutions, build useful software, and create technologies that make complex tasks simpler, more accessible, and more effective.
             </blockquote>
           </Reveal>
         </div>
 
-        {/* Vision & Mission */}
-        <div className="about-vm-grid">
-          <Reveal className="about-vm-card about-vm-dark">
-            <div className="about-vm-top">
-              <span className="about-vm-kicker">Our Vision</span>
+        <div className="bento-vm-row">
+          <Reveal className="bento-vm-tile bento-vm-accent">
+            <div className="bento-vm-head">
+              <h3>Our Vision</h3>
               <i className="fa-solid fa-eye" />
             </div>
             <p>
@@ -88,9 +88,9 @@ export function AboutSection() {
             </p>
           </Reveal>
 
-          <Reveal className="about-vm-card about-vm-light" delay={80}>
-            <div className="about-vm-top">
-              <span className="about-vm-kicker">Our Mission</span>
+          <Reveal className="bento-vm-tile bento-vm-dark" delay={60}>
+            <div className="bento-vm-head">
+              <h3>Our Mission</h3>
               <i className="fa-solid fa-bullseye" />
             </div>
             <p>
@@ -99,34 +99,30 @@ export function AboutSection() {
           </Reveal>
         </div>
 
-        {/* What Drives Us */}
-        <div className="about-drivers-wrap">
-          <div className="about-section-label">
+        <div className="bento-matrix-section">
+          <div className="bento-matrix-header">
             <h3>What Drives Us</h3>
             <span>Core principles guiding our research and engineering</span>
           </div>
 
-          <div className="about-drivers-grid">
-            {DRIVERS.map((item, idx) => (
-              <Reveal key={item.title} className="about-driver-card" delay={idx * 60}>
-                <div className="about-driver-head">
-                  <span className="about-driver-num">{item.num}</span>
-                  <div className="about-icon-badge">
-                    <i className={item.icon} />
-                  </div>
+          <div className="bento-drivers-matrix">
+            {DRIVERS.map((item) => (
+              <div key={item.title} className="bento-matrix-cell">
+                <div className="bento-matrix-top">
+                  <span className="bento-matrix-num">[{item.num}]</span>
+                  <i className={item.icon} />
                 </div>
                 <h4>{item.title}</h4>
                 <p>{item.text}</p>
-              </Reveal>
+              </div>
             ))}
           </div>
         </div>
 
-        {/* Approach & Looking Ahead */}
-        <div className="about-bottom-split">
-          <Reveal className="about-panel">
-            <div className="about-panel-head">
-              <div className="about-icon-badge">
+        <div className="bento-bottom-row">
+          <Reveal className="bento-panel">
+            <div className="bento-panel-head">
+              <div className="bento-icon-box">
                 <i className="fa-solid fa-diagram-project" />
               </div>
               <h3>Our Approach</h3>
@@ -142,9 +138,9 @@ export function AboutSection() {
             </p>
           </Reveal>
 
-          <Reveal className="about-panel about-panel-future" delay={80}>
-            <div className="about-panel-head">
-              <div className="about-icon-badge">
+          <Reveal className="bento-panel" delay={60}>
+            <div className="bento-panel-head">
+              <div className="bento-icon-box">
                 <i className="fa-solid fa-rocket" />
               </div>
               <h3>Looking Ahead</h3>
@@ -155,7 +151,7 @@ export function AboutSection() {
             <p>
               From supporting scientific discovery to developing intelligent systems and our own technology solutions, we are committed to exploring what becomes possible when research meets innovation.
             </p>
-            <div className="about-signature">
+            <div className="bento-closing-bar">
               <strong>Stellarox — Research. Intelligence. AI.</strong>
               <span>Building knowledge. Advancing intelligence. Creating possibilities.</span>
             </div>
@@ -199,25 +195,38 @@ const WHY_POINTS = [
 
 export function WhyStellaroxSection() {
   return (
-    <section className="why-section" id="why-stellarox">
+    <section className="why-bento-section" id="why-stellarox">
       <div className="container">
-        <div className="why-split">
-          <Reveal className="why-lead">
-            <span className="section-tag">Why Stellarox</span>
-            <h2 className="why-title">
+        <div className="why-bento-split">
+          <div className="why-bento-lead">
+            <span className="section-eyebrow">Why Stellarox</span>
+            <h2 className="why-bento-title">
               A Research Partner Built Around Expertise and Integrity
             </h2>
-          </Reveal>
+            <p className="why-bento-sub">
+              Every project combines subject-matter rigor, documented technical workflows, and full confidentiality for researchers worldwide.
+            </p>
+          </div>
 
-          <div className="why-ledger">
+          <div className="why-bento-grid">
             {WHY_POINTS.map((item, idx) => (
-              <Reveal key={item.text} className="why-ledger-row" delay={idx * 40}>
-                <span className="why-ledger-num">0{idx + 1}</span>
-                <div className="why-ledger-icon">
-                  <i className={item.icon} />
+              <div
+                key={item.text}
+                className={`why-bento-tile${idx === WHY_POINTS.length - 1 ? ' is-wide' : ''}`}
+              >
+                <span className="why-tile-num">0{idx + 1}</span>
+                <div className="why-tile-content">
+                  <div className="why-tile-icon">
+                    <i className={item.icon} />
+                  </div>
+                  <span className="why-tile-text">{item.text}</span>
                 </div>
-                <span className="why-ledger-text">{item.text}</span>
-              </Reveal>
+                {idx === WHY_POINTS.length - 1 && (
+                  <a href="#contact" className="why-tile-link">
+                    Start Inquiry <i className="fa-solid fa-arrow-right" />
+                  </a>
+                )}
+              </div>
             ))}
           </div>
         </div>

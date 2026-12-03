@@ -60,11 +60,12 @@ export function ServiceCatalogue({ onOpenModal }: ServiceCatalogueProps) {
               data-category={svc.category}
               style={{
                 animationDelay: `${Math.min(idx, 8) * 35}ms`,
-                ...(svc.cardBorderBlue ? { borderColor: 'var(--brand-blue)' } : {}),
               }}
             >
               <div className="card-top-row">
-                <span className="card-tag">{svc.tag}</span>
+                <span className="card-tag">
+                  {String(idx + 1).padStart(2, '0')} · {svc.tag}
+                </span>
                 <i className={`${svc.icon} card-icon-glyph`} />
               </div>
               <h3 className="card-title">{svc.title}</h3>
@@ -72,7 +73,7 @@ export function ServiceCatalogue({ onOpenModal }: ServiceCatalogueProps) {
               <div className="card-deliverables">
                 {svc.deliverables.map((del) => (
                   <div key={del} className="deliverable-line">
-                    <i className="fa-solid fa-check" /> {del}
+                    <i className="fa-solid fa-check" /> <span>{del}</span>
                   </div>
                 ))}
               </div>
@@ -91,7 +92,7 @@ export function ServiceCatalogue({ onOpenModal }: ServiceCatalogueProps) {
         </div>
 
         {filter === 'all' && filteredServices.length > 6 && (
-          <div style={{ textAlign: 'center', marginTop: '2rem' }}>
+          <div style={{ textAlign: 'center', marginTop: '32px' }}>
             <button
               type="button"
               className="btn btn-outline"

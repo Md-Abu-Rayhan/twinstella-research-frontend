@@ -1,0 +1,48 @@
+# CI/CD Pipeline for http://test.stellarox.com/ (test branch)
+name: Deploy Test Environment
+
+on:
+  push:
+    branches:
+      - test
+
+jobs:
+  deploy-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Deploy test branch via SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          key: ${{ secrets.SSH_KEY }}
+          script: |
+            mkdir -p /var/www/stellarox-test
+            cd /var/www/stellarox-test
+
+            if [ ! -d ".git" ]; then
+              git init
+              git remote add origin https://github.com/Md-Abu-Rayhan/twinstella-research-frontend.git
+            fi
+
+            git fetch origin test
+            git checkout -B test origin/test
+            git reset --hard origin/test
+
+            if [ ! -d "src/app" ] && [ ! -d "app" ]; then
+              echo "Error: src/app or app directory not found"
+              ls -la
+              exit 1
+            fi
+
+            npm install
+
+            pm2 stop stellarox-test || true
+
+            npm run build
+
+            pm2 restart stellarox-test || pm2 start ecosystem.test.config.js
+            pm2 save

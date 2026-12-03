@@ -84,8 +84,8 @@ export function Header({ onOpenModal }: HeaderProps) {
             <a href="#domains" className="nav-item" onClick={closeMobile}>
               Domains
             </a>
-            <a href="#faq" className="nav-item" onClick={closeMobile}>
-              FAQ
+            <a href="#ethics" className="nav-item" onClick={closeMobile}>
+              Ethics
             </a>
             <a href="#contact" className="nav-item" onClick={closeMobile}>
               Contact
@@ -99,6 +99,7 @@ export function Header({ onOpenModal }: HeaderProps) {
               onClick={() => onOpenModal('manuscript')}
             >
               <span>Submit Project</span>
+              <i className="fa-solid fa-arrow-up-right-from-square" style={{ fontSize: '0.75rem' }} />
             </button>
             <button
               ref={toggleRef}

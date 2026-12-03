@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { AI_DOMAINS, ETHICS_ITEMS } from '@/data/catalog';
 import { Reveal } from '@/components/Reveal';
 
@@ -7,30 +8,30 @@ export function ComplianceStrip() {
   return (
     <section className="compliance-strip">
       <div className="container">
-        <p className="compliance-header">
-          Formatting &amp; Author Standards Compliant With Global Publishers &amp; Indexers
-        </p>
-        <div className="compliance-publishers-row">
-          <div className="pub-item">
-            <span>IEEE</span> Xplore
-          </div>
-          <div className="pub-item">
-            <span>Springer</span> Nature
-          </div>
-          <div className="pub-item">
-            <span>Elsevier</span> ScienceDirect
-          </div>
-          <div className="pub-item">
-            <span>ACM</span> Digital Library
-          </div>
-          <div className="pub-item">
-            <span>Scopus</span> Database
-          </div>
-          <div className="pub-item">
-            <span>Web of</span> Science
-          </div>
-          <div className="pub-item">
-            <span>PubMed</span> / MEDLINE
+        <div className="compliance-rail">
+          <span className="compliance-label">Formatted for Global Publishers</span>
+          <div className="compliance-publishers-row">
+            <div className="pub-item">
+              <span>IEEE</span> Xplore
+            </div>
+            <div className="pub-item">
+              <span>Springer</span> Nature
+            </div>
+            <div className="pub-item">
+              <span>Elsevier</span> ScienceDirect
+            </div>
+            <div className="pub-item">
+              <span>ACM</span> Digital Library
+            </div>
+            <div className="pub-item">
+              <span>Scopus</span> Index
+            </div>
+            <div className="pub-item">
+              <span>Web of</span> Science
+            </div>
+            <div className="pub-item">
+              <span>PubMed</span> / MEDLINE
+            </div>
           </div>
         </div>
       </div>
@@ -39,37 +40,12 @@ export function ComplianceStrip() {
 }
 
 export function MetricsStrip() {
-  return (
-    <section className="metrics-strip">
-      <div className="container">
-        <div className="metrics-flex">
-          <div className="metric-cell">
-            <div className="metric-figure">04</div>
-            <div className="metric-name">International Engagement Packages ($199–$2,500+)</div>
-          </div>
-          <div className="metric-cell">
-            <div className="metric-figure">31</div>
-            <div className="metric-name">Scoped AI/ML Research &amp; Editorial Services</div>
-          </div>
-          <div className="metric-cell">
-            <div className="metric-figure">05</div>
-            <div className="metric-name">Core Disciplines Across Science &amp; Computing</div>
-          </div>
-          <div className="metric-cell">
-            <div className="metric-figure">
-              100<span className="plus-sym">%</span>
-            </div>
-            <div className="metric-name">Strict NDA &amp; COPE-Aligned Confidentiality</div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+  return null;
 }
 
 export function AiDomains() {
   return (
-    <section className="section-wrapper" id="domains">
+    <section className="section-wrapper mineral-bg" id="domains">
       <div className="container">
         <Reveal>
           <div className="section-meta-header">
@@ -81,16 +57,17 @@ export function AiDomains() {
           </div>
         </Reveal>
 
-        <div className="ai-domains-grid">
+        <div className="domains-matrix-frame">
           {AI_DOMAINS.map((domain, idx) => (
-            <Reveal key={domain.title} delay={(idx % 4) * 55} style={{ display: 'flex' }}>
-              <div className="ai-domain-card" style={{ width: '100%' }}>
+            <div key={domain.title} className="domains-matrix-cell">
+              <div className="domains-cell-head">
                 <i className={`${domain.icon} domain-icon`} />
-                <h3 className="domain-title">{domain.title}</h3>
-                <p className="domain-desc">{domain.description}</p>
-                <span className="domain-quote-tag">Custom Scoped Quote</span>
+                <span className="domains-cell-num">0{idx + 1}</span>
               </div>
-            </Reveal>
+              <h3 className="domain-title">{domain.title}</h3>
+              <p className="domain-desc">{domain.description}</p>
+              <span className="domain-quote-tag">Custom Scoped Quote</span>
+            </div>
           ))}
         </div>
       </div>
@@ -100,65 +77,99 @@ export function AiDomains() {
 
 export function EthicsSection() {
   return (
-    <section className="section-wrapper alt-bg" id="ethics">
+    <section className="obs-ethics-section" id="ethics">
       <div className="container">
-        <div className="ethics-split">
-          <div className="ethics-lead-col">
-            <span className="section-eyebrow">Integrity &amp; Standards</span>
-            <h2 className="ethics-split-title">
+        <div className="obs-ethics-header">
+          <div>
+            <span className="obs-eyebrow-cyan">Integrity &amp; Standards</span>
+            <h2 className="obs-ethics-title">
               Service Boundaries &amp; Publication Ethics
             </h2>
-            <p className="ethics-split-desc">
-              Stellarox operates strictly under international academic integrity standards. We support authors in presenting their own research — we do not engage in dishonest academic practices.
-            </p>
+          </div>
+          <p className="obs-ethics-sub">
+            Stellarox operates strictly under international academic integrity standards. We support authors in presenting their own research — we do not engage in dishonest academic practices.
+          </p>
+        </div>
 
-            <div className="ethics-covenant-card">
-              <div className="ethics-covenant-head">
-                <i className="fa-solid fa-shield-halved" />
-                <span>Institutional Safeguards</span>
-              </div>
-              <ul className="ethics-covenant-list">
-                <li>
-                  <i className="fa-solid fa-check" />
-                  <span>COPE-aligned advisory boundaries</span>
-                </li>
-                <li>
-                  <i className="fa-solid fa-check" />
-                  <span>Signed NDA prior to manuscript or dataset access</span>
-                </li>
-                <li>
-                  <i className="fa-solid fa-check" />
-                  <span>Zero external AI training on client materials</span>
-                </li>
-              </ul>
+        <div className="obs-ethics-grid">
+          <div className="obs-safeguards-card">
+            <div className="obs-safeguard-top">
+              <i className="fa-solid fa-shield-halved" />
+              <span>Institutional Safeguards</span>
             </div>
+            <p className="obs-safeguard-desc">
+              Every manuscript, dataset, and codebase stays protected under written governance before onboarding.
+            </p>
+            <ul className="obs-safeguard-list">
+              <li>
+                <i className="fa-solid fa-check" />
+                <span>COPE-aligned advisory boundaries</span>
+              </li>
+              <li>
+                <i className="fa-solid fa-check" />
+                <span>Signed NDA prior to file access</span>
+              </li>
+              <li>
+                <i className="fa-solid fa-check" />
+                <span>Zero external AI training on client files</span>
+              </li>
+            </ul>
           </div>
 
-          <div className="ethics-ledger">
-            {ETHICS_ITEMS.map((item, idx) => (
-              <Reveal key={item.title} delay={idx * 40} className="ethics-ledger-row">
-                <div className="ethics-ledger-num">0{idx + 1}</div>
-                <div className="ethics-ledger-icon-box">
-                  <i className={item.icon} />
-                </div>
-                <div className="ethics-ledger-body">
-                  <h3 className="ethics-card-title">{item.title}</h3>
-                  <p className="ethics-card-text">{item.text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          {ETHICS_ITEMS.map((item, idx) => (
+            <Reveal key={item.title} delay={idx * 40} className="obs-ethics-tile">
+              <div className="obs-ethics-tile-top">
+                <span className="obs-ethics-num">0{idx + 1}</span>
+                <i className={item.icon} />
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
   );
 }
 
+const DELIVERABLE_STAGES = [
+  {
+    step: '01',
+    title: 'Dataset Exploration & Integrity',
+    summary:
+      'Missing value imputation, imbalance mitigation, leakage checks, and documented exploratory analysis.',
+    artifact: 'eda_report.ipynb · schema_checks.py · leakage_audit.md',
+  },
+  {
+    step: '02',
+    title: 'Architecture Implementation & Tuning',
+    summary:
+      'Scoped neural-network/classical model implementation with systematic hyperparameter optimization.',
+    artifact: 'train_pipeline.py · config.yaml · deterministic_seeds.json',
+  },
+  {
+    step: '03',
+    title: 'Baseline Benchmarking & Statistics',
+    summary:
+      'Multi-metric comparative tables, ablation evaluations, statistical significance (p-values), and confusion matrices.',
+    artifact: 'ablation_table.csv · wilcoxon_stats.tex · roc_curves.pdf',
+  },
+  {
+    step: '04',
+    title: 'Reproducible Code & Method Writing',
+    summary:
+      'Clean Jupyter notebooks, virtual environment configurations, and publication-ready experimental methodology write-up.',
+    artifact: 'requirements.txt · methods_draft.tex · reproducibility_log.md',
+  },
+];
+
 interface TechnicalSuiteProps {
   onOpenModal: (serviceKey?: string, words?: string) => void;
 }
 
 export function TechnicalSuite({ onOpenModal }: TechnicalSuiteProps) {
+  const [activeStage, setActiveStage] = useState(0);
+
   const chips = [
     'PyTorch',
     'TensorFlow / Keras',
@@ -172,13 +183,17 @@ export function TechnicalSuite({ onOpenModal }: TechnicalSuiteProps) {
     'CUDA GPU Computing',
   ];
 
+  const currentStage = DELIVERABLE_STAGES[activeStage];
+
   return (
-    <section className="section-wrapper" id="statistics">
+    <section className="section-wrapper alt-bg" id="statistics">
       <div className="container">
         <div className="stats-suite-grid">
           <div>
             <span className="section-eyebrow">Technical Capabilities</span>
-            <h2 className="section-headline">AI &amp; Statistical Modeling Suite</h2>
+            <h2 className="section-headline" style={{ textAlign: 'left' }}>
+              AI &amp; Statistical Modeling Suite
+            </h2>
             <p className="section-description">
               Unassailable research requires defensible, reproducible technical workflows. Our specialists implement and evaluate models across standard frameworks and statistical packages.
             </p>
@@ -191,7 +206,7 @@ export function TechnicalSuite({ onOpenModal }: TechnicalSuiteProps) {
               ))}
             </div>
 
-            <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '2rem' }}>
+            <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '24px' }}>
               We deliver reproducible scripts, seed fixation, requirements specifications, and APA/IEEE formatted comparison tables ready to insert directly into your manuscript results section.
             </p>
 
@@ -204,47 +219,32 @@ export function TechnicalSuite({ onOpenModal }: TechnicalSuiteProps) {
             </button>
           </div>
 
-          <div className="stats-workflow-panel">
-            <h3 className="stats-workflow-heading">Experimental Deliverables</h3>
-
-            <div className="stats-step-row">
-              <div className="step-bullet">1</div>
-              <div className="step-details">
-                <h4>Dataset Exploration &amp; Integrity</h4>
-                <p>
-                  Missing value imputation, imbalance mitigation, leakage checks, and documented exploratory analysis.
-                </p>
-              </div>
+          <div className="workbench-panel">
+            <div className="workbench-head">
+              <span>Experimental Deliverables</span>
+              <span className="workbench-sub">Select stage to inspect output</span>
             </div>
 
-            <div className="stats-step-row">
-              <div className="step-bullet">2</div>
-              <div className="step-details">
-                <h4>Architecture Implementation &amp; Tuning</h4>
-                <p>
-                  Scoped neural-network/classical model implementation with systematic hyperparameter optimization.
-                </p>
-              </div>
+            <div className="workbench-stages">
+              {DELIVERABLE_STAGES.map((st, idx) => (
+                <button
+                  key={st.step}
+                  type="button"
+                  className={`workbench-step-btn${idx === activeStage ? ' active' : ''}`}
+                  onClick={() => setActiveStage(idx)}
+                >
+                  <span className="workbench-step-num">{st.step}</span>
+                  <div className="workbench-step-info">
+                    <strong>{st.title}</strong>
+                    <p>{st.summary}</p>
+                  </div>
+                </button>
+              ))}
             </div>
 
-            <div className="stats-step-row">
-              <div className="step-bullet">3</div>
-              <div className="step-details">
-                <h4>Baseline Benchmarking &amp; Statistics</h4>
-                <p>
-                  Multi-metric comparative tables, ablation evaluations, statistical significance (p-values), and confusion matrices.
-                </p>
-              </div>
-            </div>
-
-            <div className="stats-step-row">
-              <div className="step-bullet">4</div>
-              <div className="step-details">
-                <h4>Reproducible Code &amp; Method Writing</h4>
-                <p>
-                  Clean Jupyter notebooks, virtual environment configurations, and publication-ready experimental methodology write-up.
-                </p>
-              </div>
+            <div className="workbench-output-bar">
+              <span className="workbench-out-label">Deliverables:</span>
+              <code>{currentStage.artifact}</code>
             </div>
           </div>
         </div>
@@ -254,8 +254,31 @@ export function TechnicalSuite({ onOpenModal }: TechnicalSuiteProps) {
 }
 
 export function WorkflowSection() {
+  const steps = [
+    {
+      num: '01',
+      title: 'Submit Draft / Brief',
+      desc: 'Upload your manuscript draft, experimental notes, or dataset under our strict non-disclosure agreement.',
+    },
+    {
+      num: '02',
+      title: 'Specialist Matching & Scope',
+      desc: 'Your work is assigned to an AI/ML subject-matter specialist who provides a written feasibility scope and quotation.',
+    },
+    {
+      num: '03',
+      title: 'Technical Execution & Review',
+      desc: 'Substantive technical editing, experimental verification, and venue guideline formatting executed across defined milestones.',
+    },
+    {
+      num: '04',
+      title: 'Delivery & Rebuttal Support',
+      desc: 'Receive tracked changes, clean files, reproducibility notes, and continued guidance during reviewer responses.',
+    },
+  ];
+
   return (
-    <section className="section-wrapper alt-bg" id="how-it-works">
+    <section className="section-wrapper mineral-bg" id="how-it-works">
       <div className="container">
         <Reveal>
           <div className="section-meta-header">
@@ -267,46 +290,17 @@ export function WorkflowSection() {
           </div>
         </Reveal>
 
-        <div className="steps-timeline-grid">
-          <Reveal delay={0} style={{ display: 'flex' }}>
-            <div className="timeline-step-card" style={{ width: '100%' }}>
-              <div className="timeline-num">01</div>
-              <h3>Submit Draft / Brief</h3>
-              <p>
-                Upload your manuscript draft, experimental notes, or dataset under our strict non-disclosure agreement.
-              </p>
+        <div className="workflow-track-grid">
+          {steps.map((s) => (
+            <div key={s.num} className="workflow-track-node">
+              <div className="workflow-node-head">
+                <span className="workflow-node-num">{s.num}</span>
+                <span className="workflow-node-line" aria-hidden="true" />
+              </div>
+              <h3>{s.title}</h3>
+              <p>{s.desc}</p>
             </div>
-          </Reveal>
-
-          <Reveal delay={65} style={{ display: 'flex' }}>
-            <div className="timeline-step-card" style={{ width: '100%' }}>
-              <div className="timeline-num">02</div>
-              <h3>Specialist Matching &amp; Scope</h3>
-              <p>
-                Your work is assigned to an AI/ML subject-matter specialist who provides a written feasibility scope and quotation.
-              </p>
-            </div>
-          </Reveal>
-
-          <Reveal delay={130} style={{ display: 'flex' }}>
-            <div className="timeline-step-card" style={{ width: '100%' }}>
-              <div className="timeline-num">03</div>
-              <h3>Technical Execution &amp; Review</h3>
-              <p>
-                Substantive technical editing, experimental verification, and venue guideline formatting executed across defined milestones.
-              </p>
-            </div>
-          </Reveal>
-
-          <Reveal delay={195} style={{ display: 'flex' }}>
-            <div className="timeline-step-card" style={{ width: '100%' }}>
-              <div className="timeline-num">04</div>
-              <h3>Delivery &amp; Rebuttal Support</h3>
-              <p>
-                Receive tracked changes, clean files, reproducibility notes, and continued guidance during reviewer responses.
-              </p>
-            </div>
-          </Reveal>
+          ))}
         </div>
       </div>
     </section>

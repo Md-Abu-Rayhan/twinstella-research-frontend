@@ -7,41 +7,49 @@ export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="section-wrapper" id="faq">
+    <section className="section-wrapper mineral-bg" id="faq">
       <div className="container">
-        <div className="section-meta-header">
-          <span className="section-eyebrow">Clarifications</span>
-          <h2 className="section-headline">Frequently Asked Questions</h2>
-          <p className="section-description">
-            Common inquiries regarding our confidentiality protocols, technical scopes, and pricing policies.
-          </p>
-        </div>
+        <div className="faq-split">
+          <div className="faq-split-lead">
+            <span className="section-eyebrow">Clarifications</span>
+            <h2 className="faq-split-title">Frequently Asked Questions</h2>
+            <p className="faq-split-desc">
+              Common inquiries regarding our confidentiality protocols, technical scopes, compute billing, and pricing policies.
+            </p>
+            <a href="#contact" className="btn btn-outline">
+              <span>Ask a Specific Question</span>
+            </a>
+          </div>
 
-        <div className="faq-stack">
-          {FAQS.map((faq, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <div
-                key={faq.question}
-                className={`faq-row-item${isOpen ? ' open' : ''}`}
-              >
-                <button
-                  type="button"
-                  className="faq-trigger"
-                  aria-expanded={isOpen}
-                  onClick={() => setOpenIndex(isOpen ? null : idx)}
+          <div className="faq-stack">
+            {FAQS.map((faq, idx) => {
+              const isOpen = openIndex === idx;
+              return (
+                <div
+                  key={faq.question}
+                  className={`faq-row-item${isOpen ? ' open' : ''}`}
                 >
-                  <h3>{faq.question}</h3>
-                  <i className="fa-solid fa-chevron-down faq-arrow" />
-                </button>
-                <div className="faq-content-body">
-                  <div className="faq-content-inner">
-                    <p>{faq.answer}</p>
+                  <button
+                    type="button"
+                    className="faq-trigger"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenIndex(isOpen ? null : idx)}
+                  >
+                    <h3>{faq.question}</h3>
+                    <span className="faq-toggle-plus" aria-hidden="true">
+                      <span className="plus-bar plus-h" />
+                      <span className="plus-bar plus-v" />
+                    </span>
+                  </button>
+                  <div className="faq-content-body">
+                    <div className="faq-content-inner">
+                      <p>{faq.answer}</p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
@@ -100,124 +108,10 @@ export function ContactSection({ onShowToast }: ContactSectionProps) {
   return (
     <section className="section-wrapper alt-bg" id="contact">
       <div className="container">
-        <div className="contact-split-grid">
-          <div className="contact-office-card">
-            <div>
-              <span className="section-eyebrow" style={{ color: '#38bdf8' }}>
-                Office &amp; Consultations
-              </span>
-              <h3 className="office-info-title">Stellarox Research</h3>
-              <p className="office-info-sub">
-                Reach out directly to discuss manuscript scope, technical experimentation, or international research collaboration.
-              </p>
-
-              <div className="office-address-list">
-                <div className="address-line-item">
-                  <i className="fa-solid fa-location-dot address-icon" />
-                  <div className="address-data">
-                    <h4>Office Address</h4>
-                    <p>House 3, Road 4/6, Block B, Section 12, Mirpur, Dhaka, Bangladesh</p>
-                  </div>
-                </div>
-
-                <div className="address-line-item">
-                  <i className="fa-solid fa-phone address-icon" />
-                  <div className="address-data">
-                    <h4>Direct Phone / WhatsApp</h4>
-                    <p>
-                      <a href="tel:01877601112">+880 1877-601112</a>
-                    </p>
-                  </div>
-                </div>
-
-                <div className="address-line-item">
-                  <i className="fa-solid fa-envelope address-icon" />
-                  <div className="address-data">
-                    <h4>Official Email</h4>
-                    <p>
-                      <a href="mailto:contact@stellarox.com">
-                        contact@stellarox.com
-                      </a>
-                    </p>
-                  </div>
-                </div>
-
-                <div className="address-line-item">
-                  <i className="fa-solid fa-globe address-icon" />
-                  <div className="address-data">
-                    <h4>Official Domain</h4>
-                    <p>
-                      <a
-                        href="https://www.stellarox.com"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        stellarox.com
-                      </a>
-                    </p>
-                  </div>
-                </div>
-
-                <div className="address-line-item">
-                  <i className="fa-solid fa-clock address-icon" />
-                  <div className="address-data">
-                    <h4>Consultation Desk</h4>
-                    <p>Direct review via email or WhatsApp</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="office-assurance-box">
-                <h4>What Happens Next</h4>
-                <ul>
-                  <li>
-                    <i className="fa-solid fa-shield-halved" />
-                    <span>100% Strict NDA &amp; Confidentiality</span>
-                  </li>
-                  <li>
-                    <i className="fa-solid fa-file-contract" />
-                    <span>Written Scope, Timeline &amp; Fixed Quote</span>
-                  </li>
-                  <li>
-                    <i className="fa-solid fa-user-graduate" />
-                    <span>Direct Domain Advisor Assignment</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <div style={{ marginTop: '2rem' }}>
-              <a
-                href="https://wa.me/8801877601112"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-whatsapp"
-                style={{ width: '100%' }}
-              >
-                <i className="fa-brands fa-whatsapp" />
-                <span>Open Direct WhatsApp Consultation</span>
-              </a>
-            </div>
-          </div>
-
+        <div className="contact-split-swapped">
           <div className="contact-form-panel">
-            <h3
-              style={{
-                fontSize: '1.35rem',
-                fontWeight: 700,
-                color: 'var(--text-primary)',
-                marginBottom: '0.35rem',
-              }}
-            >
-              Send a Research Inquiry
-            </h3>
-            <p
-              style={{
-                fontSize: '0.875rem',
-                color: 'var(--text-muted)',
-                marginBottom: '1.5rem',
-              }}
-            >
+            <h3 className="contact-form-title">Send a Research Inquiry</h3>
+            <p className="contact-form-sub">
               Share your project details for a written scope assessment and consultation.
             </p>
 
@@ -417,6 +311,103 @@ export function ContactSection({ onShowToast }: ContactSectionProps) {
               </div>
             </form>
           </div>
+
+          <div className="contact-office-card">
+            <div>
+              <span className="obs-eyebrow-cyan" style={{ display: 'block', marginBottom: '8px' }}>
+                Office &amp; Consultations
+              </span>
+              <h3 className="office-info-title">Stellarox Research</h3>
+              <p className="office-info-sub">
+                Reach out directly to discuss manuscript scope, technical experimentation, or international research collaboration.
+              </p>
+
+              <div className="office-address-list">
+                <div className="address-line-item">
+                  <i className="fa-solid fa-location-dot address-icon" />
+                  <div className="address-data">
+                    <h4>Office Address</h4>
+                    <p>House 3, Road 4/6, Block B, Section 12, Mirpur, Dhaka, Bangladesh</p>
+                  </div>
+                </div>
+
+                <div className="address-line-item">
+                  <i className="fa-solid fa-phone address-icon" />
+                  <div className="address-data">
+                    <h4>Direct Phone / WhatsApp</h4>
+                    <p>
+                      <a href="tel:01877601112">+880 1877-601112</a>
+                    </p>
+                  </div>
+                </div>
+
+                <div className="address-line-item">
+                  <i className="fa-solid fa-envelope address-icon" />
+                  <div className="address-data">
+                    <h4>Official Email</h4>
+                    <p>
+                      <a href="mailto:contact@stellarox.com">contact@stellarox.com</a>
+                    </p>
+                  </div>
+                </div>
+
+                <div className="address-line-item">
+                  <i className="fa-solid fa-globe address-icon" />
+                  <div className="address-data">
+                    <h4>Official Domain</h4>
+                    <p>
+                      <a
+                        href="https://www.stellarox.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        stellarox.com
+                      </a>
+                    </p>
+                  </div>
+                </div>
+
+                <div className="address-line-item">
+                  <i className="fa-solid fa-clock address-icon" />
+                  <div className="address-data">
+                    <h4>Consultation Desk</h4>
+                    <p>Direct review via email or WhatsApp</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="office-assurance-box">
+                <h4>What Happens Next</h4>
+                <ul>
+                  <li>
+                    <i className="fa-solid fa-shield-halved" />
+                    <span>100% Strict NDA &amp; Confidentiality</span>
+                  </li>
+                  <li>
+                    <i className="fa-solid fa-file-contract" />
+                    <span>Written Scope, Timeline &amp; Fixed Quote</span>
+                  </li>
+                  <li>
+                    <i className="fa-solid fa-user-graduate" />
+                    <span>Direct Domain Advisor Assignment</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div style={{ marginTop: '24px' }}>
+              <a
+                href="https://wa.me/8801877601112"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-whatsapp"
+                style={{ width: '100%' }}
+              >
+                <i className="fa-brands fa-whatsapp" />
+                <span>Open Direct WhatsApp Consultation</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -512,7 +503,7 @@ export function Footer() {
                 style={{
                   fontSize: '0.8125rem',
                   color: 'var(--text-inverse-muted)',
-                  marginTop: '0.4rem',
+                  marginTop: '6px',
                 }}
               >
                 Phone: +880 1877-601112
