@@ -1,8 +1,8 @@
 'use client';
 
 import { useCallback, useRef, useState } from 'react';
-import { TopNoticeBar, Header } from '@/components/Header';
-import { HeroCalculator } from '@/components/HeroCalculator';
+import { Header } from '@/components/Header';
+import { Hero } from '@/components/Hero';
 import {
   ComplianceStrip,
   MetricsStrip,
@@ -16,6 +16,7 @@ import { AboutSection, WhyStellaroxSection } from '@/components/AboutSection';
 import { ServiceCatalogue } from '@/components/ServiceCatalogue';
 import { FaqSection, ContactSection, Footer } from '@/components/FaqAndContact';
 import { ProjectModal, FloatingWhatsapp, ToastBar } from '@/components/ProjectModal';
+import { useScrollReveal } from '@/components/useScrollReveal';
 
 export default function HomePage() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -23,6 +24,8 @@ export default function HomePage() {
   const [modalWords, setModalWords] = useState('3500');
   const [toastMsg, setToastMsg] = useState('');
   const [toastVisible, setToastVisible] = useState(false);
+
+  useScrollReveal();
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const handleOpenModal = useCallback((serviceKey = 'manuscript', words?: string) => {
@@ -31,22 +34,26 @@ export default function HomePage() {
     setModalOpen(true);
   }, []);
 
+  const handleCloseModal = useCallback(() => setModalOpen(false), []);
+
   const handleShowToast = useCallback((message: string) => {
     setToastMsg(message);
     setToastVisible(true);
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
     toastTimerRef.current = setTimeout(() => {
       setToastVisible(false);
-    }, 4000);
+    }, 5000);
   }, []);
 
   return (
     <>
-      <TopNoticeBar />
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <Header onOpenModal={handleOpenModal} />
 
-      <main>
-        <HeroCalculator onOpenModal={handleOpenModal} />
+      <main id="main">
+        <Hero onOpenModal={handleOpenModal} />
         <ComplianceStrip />
         <MetricsStrip />
         <AboutSection />
@@ -67,7 +74,7 @@ export default function HomePage() {
         isOpen={modalOpen}
         initialService={modalService}
         initialWords={modalWords}
-        onClose={() => setModalOpen(false)}
+        onClose={handleCloseModal}
         onShowToast={handleShowToast}
       />
 

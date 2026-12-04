@@ -15,11 +15,11 @@ export interface PackageTier {
 
 export const PACKAGES: PackageTier[] = [
   {
-    num: 'Package 01',
-    title: 'AI Research Foundation',
+    num: 'Package 1',
+    title: 'AI research foundation',
     target: 'Early-stage AI/ML idea; needs a stronger research plan',
     priceStart: '$199',
-    priceEnd: '– $299 USD',
+    priceEnd: 'to $299 USD',
     bdtNote: 'Approx. ৳26,900 BDT',
     inclusions: [
       'One research topic refinement session or written review',
@@ -31,14 +31,14 @@ export const PACKAGES: PackageTier[] = [
     exclusions:
       'Does not include a full systematic review, full proposal writing, data collection or a guarantee that a topic is novel.',
     serviceKey: 'foundation',
-    ctaLabel: 'Request Package 1',
+    ctaLabel: 'Request package 1',
   },
   {
-    num: 'Package 02',
-    title: 'ML Experiment Support',
+    num: 'Package 2',
+    title: 'ML experiment support',
     target: 'Researchers planning, evaluating or interpreting ML experiments',
     priceStart: '$499',
-    priceEnd: '– $899 USD',
+    priceEnd: 'to $899 USD',
     bdtNote: 'Approx. ৳67,400 BDT',
     inclusions: [
       'Dataset assessment within an agreed size and format',
@@ -50,14 +50,14 @@ export const PACKAGES: PackageTier[] = [
     exclusions:
       'Coding/implementation, large-scale tuning, GPU costs and additional models are separately scoped unless explicitly listed in quote.',
     serviceKey: 'experiments',
-    ctaLabel: 'Request Package 2',
+    ctaLabel: 'Request package 2',
   },
   {
-    num: 'Package 03',
-    title: 'AI/ML Manuscript Readiness',
+    num: 'Package 3',
+    title: 'AI/ML manuscript readiness',
     target: 'Authors with completed research preparing for submission',
     priceStart: '$399',
-    priceEnd: '– $699 USD',
+    priceEnd: 'to $699 USD',
     bdtNote: 'Approx. ৳53,900 BDT',
     inclusions: [
       "Technical & structural review of author's manuscript",
@@ -69,14 +69,14 @@ export const PACKAGES: PackageTier[] = [
     exclusions:
       'Does not include new experiments, fabricated results, journal acceptance or submission on behalf of author.',
     serviceKey: 'manuscript',
-    ctaLabel: 'Request Package 3',
+    ctaLabel: 'Request package 3',
   },
   {
-    num: 'Package 04',
-    title: 'AI Research Collaboration',
+    num: 'Package 4',
+    title: 'AI research collaboration',
     target: 'Multi-stage technical engagement with research groups',
     priceStart: '$1,000',
-    priceEnd: '– $2,500+ USD',
+    priceEnd: 'to $2,500+ USD',
     bdtNote: 'Approx. ৳135,000 BDT',
     inclusions: [
       'Research planning and methodology consultation',
@@ -88,9 +88,8 @@ export const PACKAGES: PackageTier[] = [
     exclusions:
       'Custom proposal required. Roles, intellectual property, data access, compute costs & authorship agreed in writing.',
     serviceKey: 'collaboration',
-    ctaLabel: 'Select Collaboration',
+    ctaLabel: 'Request a proposal',
     recommended: true,
-    badge: 'Most Popular for IEEE / Scopus',
   },
 ];
 
@@ -98,12 +97,6 @@ export type ServiceCategory = 'development' | 'experiments' | 'manuscript' | 'pu
 
 export interface ServiceItem {
   category: ServiceCategory;
-  tag: string;
-  tagHighlight?: 'blue' | 'amber';
-  icon: string;
-  iconColor?: string;
-  cardBorderBlue?: boolean;
-  priorityCard?: boolean;
   title: string;
   description: string;
   deliverables: string[];
@@ -115,9 +108,7 @@ export const SERVICES: ServiceItem[] = [
   // Category A: AI/ML Research Development
   {
     category: 'development',
-    tag: 'Development',
-    icon: 'fa-solid fa-lightbulb',
-    title: 'Research Topic Development',
+    title: 'Research topic development',
     description:
       'Refining an initial research idea into a focused, methodologically feasible, and high-impact AI/ML research topic.',
     deliverables: [
@@ -125,14 +116,12 @@ export const SERVICES: ServiceItem[] = [
       'Topic boundary & objective framing',
       'Academic novelty alignment',
     ],
-    price: '$100–$200 USD',
+    price: '$100–$200',
     serviceKey: 'foundation',
   },
   {
     category: 'development',
-    tag: 'Development',
-    icon: 'fa-solid fa-magnifying-glass-chart',
-    title: 'Research Gap Identification',
+    title: 'Research gap identification',
     description:
       'Structured assessment of relevant state-of-the-art literature to identify unaddressed technical gaps and research opportunities.',
     deliverables: [
@@ -140,14 +129,12 @@ export const SERVICES: ServiceItem[] = [
       'SOTA benchmark examination',
       'Gap justification document',
     ],
-    price: '$100–$250 USD',
+    price: '$100–$250',
     serviceKey: 'foundation',
   },
   {
     category: 'development',
-    tag: 'Development',
-    icon: 'fa-solid fa-clipboard-question',
-    title: 'Research Questions & Objectives',
+    title: 'Research questions and objectives',
     description:
       'Review and rigorous refinement of research questions, empirical aims, and testable scientific hypotheses.',
     deliverables: [
@@ -155,14 +142,12 @@ export const SERVICES: ServiceItem[] = [
       'Hypothesis testability validation',
       'Objective-to-methodology mapping',
     ],
-    price: '$75–$175 USD',
+    price: '$75–$175',
     serviceKey: 'foundation',
   },
   {
     category: 'development',
-    tag: 'Development',
-    icon: 'fa-solid fa-book-open',
-    title: 'Literature Review Support',
+    title: 'Literature review support',
     description:
       'Search strategy, source organization, evidence mapping, and critical synthesis guidance across IEEE, Scopus, and WoS.',
     deliverables: [
@@ -170,14 +155,12 @@ export const SERVICES: ServiceItem[] = [
       'Thematic critical synthesis matrix',
       'Recommended source categorization',
     ],
-    price: '$150–$400 USD',
+    price: '$150–$400',
     serviceKey: 'foundation',
   },
   {
     category: 'development',
-    tag: 'Development',
-    icon: 'fa-solid fa-ruler-combined',
-    title: 'Methodology Design Consultation',
+    title: 'Methodology design consultation',
     description:
       'Expert advice on study design, dataset selection, algorithmic workflows, baselines, and rigorous evaluation protocols.',
     deliverables: [
@@ -185,14 +168,12 @@ export const SERVICES: ServiceItem[] = [
       'Baseline selection & fair comparison',
       'Cross-validation & split protocols',
     ],
-    price: '$150–$350 USD',
+    price: '$150–$350',
     serviceKey: 'foundation',
   },
   {
     category: 'development',
-    tag: 'Development',
-    icon: 'fa-solid fa-medal',
-    title: 'Novelty & Contribution Assessment',
+    title: 'Novelty and contribution assessment',
     description:
       'Evidence-based assessment of claimed scientific contribution against recent related work to ensure defense before peer reviewers.',
     deliverables: [
@@ -200,16 +181,14 @@ export const SERVICES: ServiceItem[] = [
       'Contribution statement strengthening',
       'Critical review of novelty claims',
     ],
-    price: '$150–$300 USD',
+    price: '$150–$300',
     serviceKey: 'foundation',
   },
 
   // Category B: ML Experiments & Technical Support
   {
     category: 'experiments',
-    tag: 'ML Experiments',
-    icon: 'fa-solid fa-database',
-    title: 'Dataset Exploration & Assessment',
+    title: 'Dataset exploration and assessment',
     description:
       'Data quality, structure, suitability, limitations, and exploratory data analysis (EDA) report for machine learning.',
     deliverables: [
@@ -217,14 +196,12 @@ export const SERVICES: ServiceItem[] = [
       'Class imbalance & leakage assessment',
       'Documented data quality report',
     ],
-    price: '$100–$250 USD',
+    price: '$100–$250',
     serviceKey: 'data-prep',
   },
   {
     category: 'experiments',
-    tag: 'ML Experiments',
-    icon: 'fa-solid fa-filter',
-    title: 'Data Preprocessing Support',
+    title: 'Data preprocessing support',
     description:
       'Documented cleaning, normalization, tokenization, encoding, and preprocessing workflow within an agreed dataset scope.',
     deliverables: [
@@ -232,14 +209,12 @@ export const SERVICES: ServiceItem[] = [
       'Scaling, encoding & transformation',
       'Clear methodological write-up',
     ],
-    price: '$150–$350 USD',
+    price: '$150–$350',
     serviceKey: 'data-prep',
   },
   {
     category: 'experiments',
-    tag: 'ML Experiments',
-    icon: 'fa-solid fa-diagram-project',
-    title: 'Feature Engineering Consultation',
+    title: 'Feature engineering consultation',
     description:
       'Feature extraction strategy, dimensionality reduction (PCA/t-SNE), leakage risks, and documented technical recommendations.',
     deliverables: [
@@ -247,14 +222,12 @@ export const SERVICES: ServiceItem[] = [
       'Information gain & SHAP importance',
       'Data leakage mitigation report',
     ],
-    price: '$150–$300 USD',
+    price: '$150–$300',
     serviceKey: 'experiments',
   },
   {
     category: 'experiments',
-    tag: 'ML Experiments',
-    icon: 'fa-solid fa-network-wired',
-    title: 'Model Selection Consultation',
+    title: 'Model selection consultation',
     description:
       'Rigorous comparison of candidate algorithms, inductive biases, and architectural suitability against the research problem.',
     deliverables: [
@@ -262,14 +235,12 @@ export const SERVICES: ServiceItem[] = [
       'Compute vs accuracy trade-off analysis',
       'Architectural justification for paper',
     ],
-    price: '$100–$250 USD',
+    price: '$100–$250',
     serviceKey: 'experiments',
   },
   {
     category: 'experiments',
-    tag: 'Implementation',
-    icon: 'fa-solid fa-code',
-    title: 'ML Model Implementation Support',
+    title: 'ML model implementation support',
     description:
       'Scoped implementation of classical machine learning algorithms, ensemble pipelines (XGBoost, LightGBM, Random Forest), and execution guides.',
     deliverables: [
@@ -277,14 +248,12 @@ export const SERVICES: ServiceItem[] = [
       'Clean, reproducible Jupyter notebook',
       'Step-by-step execution documentation',
     ],
-    price: '$250–$700 USD',
+    price: '$250–$700',
     serviceKey: 'model-impl',
   },
   {
     category: 'experiments',
-    tag: 'Implementation',
-    icon: 'fa-solid fa-brain',
-    title: 'Deep Learning Implementation',
+    title: 'Deep learning implementation',
     description:
       'Scoped neural-network implementation (CNN, LSTM, Transformers, GNN) and experiment setup in PyTorch or TensorFlow.',
     deliverables: [
@@ -292,14 +261,12 @@ export const SERVICES: ServiceItem[] = [
       'Training, validation & test loops',
       'Checkpointing & loss tracking scripts',
     ],
-    price: '$350–$900 USD',
+    price: '$350–$900',
     serviceKey: 'model-impl',
   },
   {
     category: 'experiments',
-    tag: 'ML Experiments',
-    icon: 'fa-solid fa-sliders',
-    title: 'Model Optimization & Tuning',
+    title: 'Model optimization and tuning',
     description:
       'Hyperparameter optimization (Optuna, Bayesian, Grid search), learning rate scheduling, regularization, and configuration summary.',
     deliverables: [
@@ -307,14 +274,12 @@ export const SERVICES: ServiceItem[] = [
       'Overfitting & regularization tuning',
       'Optimal hyperparameter table',
     ],
-    price: '$200–$500 USD',
+    price: '$200–$500',
     serviceKey: 'experiments',
   },
   {
     category: 'experiments',
-    tag: 'ML Experiments',
-    icon: 'fa-solid fa-chart-line',
-    title: 'Comparative Model Evaluation',
+    title: 'Comparative model evaluation',
     description:
       'Baseline comparisons, multi-metric benchmarking (Accuracy, F1, AUC, BLEU, ROUGE), confusion matrices, and error analysis.',
     deliverables: [
@@ -322,14 +287,12 @@ export const SERVICES: ServiceItem[] = [
       'Statistical significance tests (t-test/ANOVA)',
       'Quantitative failure & error analysis',
     ],
-    price: '$200–$500 USD',
+    price: '$200–$500',
     serviceKey: 'experiments',
   },
   {
     category: 'experiments',
-    tag: 'Technical Audit',
-    icon: 'fa-solid fa-shield-virus',
-    title: 'Reproducibility & Code Review',
+    title: 'Reproducibility and code review',
     description:
       'Review of experimental code, environment definitions, seed management, and documentation to eliminate reproducibility gaps.',
     deliverables: [
@@ -337,16 +300,14 @@ export const SERVICES: ServiceItem[] = [
       'Seed control & deterministic checks',
       'Code refactoring for public release',
     ],
-    price: '$150–$400 USD',
+    price: '$150–$400',
     serviceKey: 'experiments',
   },
 
   // Category C: Manuscript Support
   {
     category: 'manuscript',
-    tag: 'Manuscript',
-    icon: 'fa-solid fa-list-ol',
-    title: 'Paper Outline Development',
+    title: 'Paper outline development',
     description:
       "Section-by-section outline and logical narrative blueprint structured around the author's experimental findings.",
     deliverables: [
@@ -354,14 +315,12 @@ export const SERVICES: ServiceItem[] = [
       'Section-by-section target arguments',
       'Target word-budget allocation',
     ],
-    price: '$100–$200 USD',
+    price: '$100–$200',
     serviceKey: 'manuscript',
   },
   {
     category: 'manuscript',
-    tag: 'Manuscript',
-    icon: 'fa-solid fa-magnifying-glass-chart',
-    title: 'Structure & Technical Review',
+    title: 'Structure and technical review',
     description:
       'In-depth review of coherence, technical consistency, claims-to-evidence ratio, and overarching scientific organization.',
     deliverables: [
@@ -369,14 +328,12 @@ export const SERVICES: ServiceItem[] = [
       'Technical consistency validation',
       'Structural reorganization notes',
     ],
-    price: '$100–$250 USD',
+    price: '$100–$250',
     serviceKey: 'manuscript',
   },
   {
     category: 'manuscript',
-    tag: 'Manuscript',
-    icon: 'fa-solid fa-square-root-variable',
-    title: 'Methodology Section Review',
+    title: 'Methodology section review',
     description:
       'Clarity and completeness review of mathematical formulation, algorithmic descriptions, datasets, and evaluation protocols.',
     deliverables: [
@@ -384,14 +341,12 @@ export const SERVICES: ServiceItem[] = [
       'Pseudocode & algorithm audit',
       'Data collection transparency check',
     ],
-    price: '$100–$250 USD',
+    price: '$100–$250',
     serviceKey: 'manuscript',
   },
   {
     category: 'manuscript',
-    tag: 'Manuscript',
-    icon: 'fa-solid fa-chart-column',
-    title: 'Results & Discussion Review',
+    title: 'Results and discussion review',
     description:
       'Critical review of result interpretation, baseline comparisons, ablation studies, limitation framing, and scientific consistency.',
     deliverables: [
@@ -399,16 +354,12 @@ export const SERVICES: ServiceItem[] = [
       'Honest limitation disclosure guidance',
       'Scientific discussion strengthening',
     ],
-    price: '$150–$350 USD',
+    price: '$150–$350',
     serviceKey: 'manuscript',
   },
   {
     category: 'manuscript',
-    tag: 'Per-Word Rate',
-    tagHighlight: 'blue',
-    cardBorderBlue: true,
-    icon: 'fa-solid fa-spell-check',
-    title: 'Technical Academic Language Editing',
+    title: 'Technical academic language editing',
     description:
       'Rigorous line-by-line editorial review focusing on precision, clarity, English grammar, scientific terminology, and academic register.',
     deliverables: [
@@ -421,9 +372,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     category: 'manuscript',
-    tag: 'Manuscript',
-    icon: 'fa-solid fa-file-signature',
-    title: 'Complete Manuscript Editing',
+    title: 'Complete manuscript editing',
     description:
       'End-to-end language, structural, and presentation edit across all manuscript sections within an agreed target word limit.',
     deliverables: [
@@ -431,14 +380,12 @@ export const SERVICES: ServiceItem[] = [
       'Redline and clean document delivery',
       'Free post-revision question support',
     ],
-    price: '$300–$700 USD',
+    price: '$300–$700',
     serviceKey: 'manuscript',
   },
   {
     category: 'manuscript',
-    tag: 'Manuscript',
-    icon: 'fa-solid fa-chart-pie',
-    title: 'Figures, Tables & Equations',
+    title: 'Figures, tables and equations',
     description:
       'Vector graphics formatting, equation cleanup in LaTeX Math / Word, and typography improvements to author-provided assets.',
     deliverables: [
@@ -446,14 +393,12 @@ export const SERVICES: ServiceItem[] = [
       'IEEE / APA standard table formatting',
       'Numbered equation alignment',
     ],
-    price: '$75–$200 USD',
+    price: '$75–$200',
     serviceKey: 'manuscript',
   },
   {
     category: 'manuscript',
-    tag: 'Manuscript',
-    icon: 'fa-solid fa-bookmark',
-    title: 'Reference & Citation Formatting',
+    title: 'Reference and citation formatting',
     description:
       'Formatting bibliography and in-text citations to target journal or conference style (IEEE, APA, Springer, ACM, Harvard).',
     deliverables: [
@@ -461,16 +406,14 @@ export const SERVICES: ServiceItem[] = [
       'BibTeX / EndNote / Mendeley cleanup',
       'DOI verification & broken link fix',
     ],
-    price: '$40–$100 USD',
+    price: '$40–$100',
     serviceKey: 'manuscript',
   },
 
   // Category D: Publication Support
   {
     category: 'publication',
-    tag: 'Formatting',
-    icon: 'fa-solid fa-file-lines',
-    title: 'IEEE Paper Formatting',
+    title: 'IEEE paper formatting',
     description:
       'Formatting author manuscript against specified IEEE two-column Word or LaTeX conference/transaction templates and author rules.',
     deliverables: [
@@ -478,14 +421,12 @@ export const SERVICES: ServiceItem[] = [
       'IEEE citation & table typography',
       'Camera-ready PDF preparation',
     ],
-    price: '$50–$100 USD',
+    price: '$50–$100',
     serviceKey: 'venue-format',
   },
   {
     category: 'publication',
-    tag: 'Formatting',
-    icon: 'fa-solid fa-layer-group',
-    title: 'Springer Paper Formatting',
+    title: 'Springer paper formatting',
     description:
       'Formatting against specified Springer LNCS, CCIS, or journal guidelines with complete author metadata structure.',
     deliverables: [
@@ -493,14 +434,12 @@ export const SERVICES: ServiceItem[] = [
       'Metadata, ORCID & affiliation check',
       'Front-matter & reference compliance',
     ],
-    price: '$60–$120 USD',
+    price: '$60–$120',
     serviceKey: 'venue-format',
   },
   {
     category: 'publication',
-    tag: 'Formatting',
-    icon: 'fa-solid fa-book-bookmark',
-    title: 'Elsevier Paper Formatting',
+    title: 'Elsevier paper formatting',
     description:
       "Formatting against the selected Elsevier journal's Guide for Authors (Word/LaTeX), declaration of interest, and highlights.",
     deliverables: [
@@ -508,14 +447,12 @@ export const SERVICES: ServiceItem[] = [
       'Research highlights & abstract check',
       'Mandatory editorial statement setup',
     ],
-    price: '$60–$120 USD',
+    price: '$60–$120',
     serviceKey: 'venue-format',
   },
   {
     category: 'publication',
-    tag: 'Publication',
-    icon: 'fa-solid fa-chalkboard-user',
-    title: 'Conference Submission Prep',
+    title: 'Conference submission prep',
     description:
       'Comprehensive checklist, double-blind anonymization audit, page-limit check, and file preparation for a named conference.',
     deliverables: [
@@ -523,14 +460,12 @@ export const SERVICES: ServiceItem[] = [
       'Strict page-limit optimization',
       'Supplementary material packaging',
     ],
-    price: '$75–$150 USD',
+    price: '$75–$150',
     serviceKey: 'venue-format',
   },
   {
     category: 'publication',
-    tag: 'Publication',
-    icon: 'fa-solid fa-compass',
-    title: 'Journal Suitability Assessment',
+    title: 'Journal suitability assessment',
     description:
       'Scope and fit review analyzing manuscript topic against journal aims, recent publications, impact factors, and review speeds.',
     deliverables: [
@@ -538,14 +473,12 @@ export const SERVICES: ServiceItem[] = [
       'Editorial scope & acceptance trends',
       'Predatory journal avoidance review',
     ],
-    price: '$75–$150 USD',
+    price: '$75–$150',
     serviceKey: 'collaboration',
   },
   {
     category: 'publication',
-    tag: 'Publication',
-    icon: 'fa-solid fa-list-check',
-    title: 'Guideline Compliance Check',
+    title: 'Guideline compliance check',
     description:
       'Meticulous check of manuscript structure, file naming, word count limits, figures, references, and portal requirements.',
     deliverables: [
@@ -553,14 +486,12 @@ export const SERVICES: ServiceItem[] = [
       'High-risk non-compliance warnings',
       'Ready-to-upload files verification',
     ],
-    price: '$50–$100 USD',
+    price: '$50–$100',
     serviceKey: 'venue-format',
   },
   {
     category: 'publication',
-    tag: 'Rebuttal',
-    icon: 'fa-solid fa-reply-all',
-    title: 'Reviewer Response Consultation',
+    title: 'Reviewer response consultation',
     description:
       'Strategic guidance on organizing and phrasing diplomatic point-by-point rebuttal letters to journal peer review comments.',
     deliverables: [
@@ -568,17 +499,12 @@ export const SERVICES: ServiceItem[] = [
       'Academic tone & diplomacy polishing',
       'Manuscript revision cross-referencing',
     ],
-    price: '$100–$250 USD',
+    price: '$100–$250',
     serviceKey: 'reviewer-response',
   },
   {
     category: 'publication',
-    tag: 'Submission Ready',
-    tagHighlight: 'amber',
-    priorityCard: true,
-    icon: 'fa-solid fa-circle-check',
-    iconColor: 'var(--brand-green)',
-    title: 'Final Submission Readiness',
+    title: 'Final submission readiness',
     description:
       'Final comprehensive file, figure, metadata, cover letter, and ethical disclosure verification right before the author hits submit.',
     deliverables: [
@@ -586,99 +512,83 @@ export const SERVICES: ServiceItem[] = [
       'Manuscript bundle integrity check',
       'Final sign-off verification report',
     ],
-    price: '$50–$100 USD',
+    price: '$50–$100',
     serviceKey: 'venue-format',
   },
 ];
 
 export interface AiDomain {
-  icon: string;
   title: string;
   description: string;
 }
 
 export const AI_DOMAINS: AiDomain[] = [
   {
-    icon: 'fa-solid fa-language',
-    title: 'Natural Language Processing (NLP)',
+    title: 'Natural language processing (NLP)',
     description:
       'Transformer architectures, text classification, semantic search, sentiment analysis, NER, tokenization pipelines, and language evaluation metrics.',
   },
   {
-    icon: 'fa-solid fa-eye',
-    title: 'Computer Vision & Deep Learning',
+    title: 'Computer vision and deep learning',
     description:
       'Convolutional models, object detection (YOLO), image segmentation, medical imaging, feature maps, and vision Transformers (ViT).',
   },
   {
-    icon: 'fa-solid fa-wand-magic-sparkles',
-    title: 'Generative AI & LLM Systems',
+    title: 'Generative AI and LLM systems',
     description:
       'Prompt engineering methodology, fine-tuning protocols (LoRA/QLoRA), RAG pipelines, hallucination evaluation, and LLM benchmarking.',
   },
   {
-    icon: 'fa-solid fa-heart-pulse',
-    title: 'Healthcare & Clinical AI',
+    title: 'Healthcare and clinical AI',
     description:
       'Clinical predictive models, patient trajectory classification, biometric sensor analysis, and compliance with medical evaluation reporting standards.',
   },
   {
-    icon: 'fa-solid fa-wheat-awn',
-    title: 'Agricultural AI & Remote Sensing',
+    title: 'Agricultural AI and remote sensing',
     description:
       'Crop disease detection, satellite spectral index analysis, yield prediction, multi-spectral drone imagery modeling, and spatial analytics.',
   },
   {
-    icon: 'fa-solid fa-arrow-trend-up',
-    title: 'Financial AI & Risk Modeling',
+    title: 'Financial AI and risk modeling',
     description:
       'Financial time-series forecasting, credit risk modeling, fraud detection, volatility estimation, and high-frequency econometric series.',
   },
   {
-    icon: 'fa-solid fa-magnifying-glass-plus',
-    title: 'Explainable AI (XAI / SHAP / LIME)',
+    title: 'Explainable AI (XAI, SHAP, LIME)',
     description:
       'Model interpretability, SHAP value plots, LIME surrogate models, feature attribution maps, and transparent scientific reporting.',
   },
   {
-    icon: 'fa-solid fa-shield-halved',
-    title: 'Federated Learning & Privacy',
+    title: 'Federated learning and privacy',
     description:
       'Privacy-preserving distributed learning methodology, client aggregation algorithms (FedAvg), differential privacy, and decentralized simulation.',
   },
 ];
 
 export interface EthicsItem {
-  icon: string;
-  iconColor?: string;
   title: string;
   text: string;
 }
 
 export const ETHICS_ITEMS: EthicsItem[] = [
   {
-    icon: 'fa-solid fa-user-shield',
-    title: '100% Client IP & Authorship',
+    title: '100% client IP and authorship',
     text: 'The client/researcher retains full intellectual property and remains solely responsible for scientific claims. All code, datasets, and drafts are protected under strict NDA.',
   },
   {
-    icon: 'fa-solid fa-database',
-    title: 'Zero Data Fabrication',
+    title: 'No data fabrication',
     text: 'We never fabricate synthetic datasets to falsify results, invent experiments, or manipulate statistical metrics. Empirical evaluations are grounded strictly in real findings.',
   },
   {
-    icon: 'fa-solid fa-stamp',
-    title: 'No Predatory Guarantees',
+    title: 'No acceptance guarantees',
     text: 'We do not guarantee journal acceptance or indexing, as final publication decisions rest exclusively with independent journal editors and peer review referees.',
   },
   {
-    icon: 'fa-solid fa-microchip',
-    title: 'Transparent Compute Costs',
+    title: 'Compute costs disclosed up front',
     text: 'Cloud GPU compute (A100/H100), proprietary dataset access, and software licenses are separately disclosed and scoped prior to technical experimentation.',
   },
   {
-    icon: 'fa-solid fa-file-contract',
-    title: 'Written Milestone Scopes',
+    title: 'Written milestone scopes',
     text: 'Every quote clearly defines the research question, dataset boundaries, deliverables, timeline, revisions, and milestone triggers to protect both researcher and team.',
   },
 ];

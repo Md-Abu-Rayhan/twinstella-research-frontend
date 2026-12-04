@@ -1,110 +1,138 @@
 'use client';
 
-import { useState } from 'react';
-import { SERVICES, type ServiceCategory } from '@/data/catalog';
+import { Fragment, useState } from 'react';
+import { SERVICES, type ServiceCategory, type ServiceItem } from '@/data/catalog';
+import { Icon } from '@/components/Icon';
+import { Section } from '@/components/Section';
 
 interface ServiceCatalogueProps {
   onOpenModal: (serviceKey?: string, words?: string) => void;
 }
 
-const TABS: { key: 'all' | ServiceCategory; label: string }[] = [
-  { key: 'all', label: 'All Services (31)' },
-  { key: 'development', label: 'Research Development (6)' },
-  { key: 'experiments', label: 'ML Experiments & Code (9)' },
-  { key: 'manuscript', label: 'Manuscript Support (8)' },
-  { key: 'publication', label: 'Publication Support (8)' },
+type Filter = 'all' | ServiceCategory;
+
+// `short` is the label a phone shows, where two filters share a row.
+const CATEGORIES: { key: ServiceCategory; label: string; short: string }[] = [
+  { key: 'development', label: 'Research development', short: 'Development' },
+  { key: 'experiments', label: 'ML experiments and code', short: 'Experiments' },
+  { key: 'manuscript', label: 'Manuscript support', short: 'Manuscript' },
+  { key: 'publication', label: 'Publication support', short: 'Publication' },
 ];
 
+// Collapsed, the full list stops after the first category.
+const PREVIEW_COUNT = SERVICES.filter((svc) => svc.category === CATEGORIES[0].key).length;
+
+function ServiceRow({
+  svc,
+  onRequest,
+}: {
+  svc: ServiceItem;
+  onRequest: (serviceKey: string) => void;
+}) {
+  return (
+    <li className="svc-row">
+      <div className="svc-main">
+        <h3 className="svc-title">{svc.title}</h3>
+        <p className="svc-desc">{svc.description}</p>
+      </div>
+      <ul className="svc-del">
+        {svc.deliverables.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+      <p className="svc-fee">{svc.price}</p>
+      <div className="svc-act">
+        <button
+          type="button"
+          className="text-link"
+          aria-label={`Request a quote for ${svc.title}`}
+          onClick={() => onRequest(svc.serviceKey)}
+        >
+          Request quote
+          <Icon name="arrow-right" size={16} />
+        </button>
+      </div>
+    </li>
+  );
+}
+
 export function ServiceCatalogue({ onOpenModal }: ServiceCatalogueProps) {
-  const [filter, setFilter] = useState<'all' | ServiceCategory>('all');
+  const [filter, setFilter] = useState<Filter>('all');
   const [showAll, setShowAll] = useState(false);
 
-  const filteredServices =
-    filter === 'all' ? SERVICES : SERVICES.filter((s) => s.category === filter);
-  const visibleServices =
-    filter === 'all' && !showAll ? filteredServices.slice(0, 6) : filteredServices;
-  const remainingCount = filteredServices.length - 6;
+  const tabs: { key: Filter; label: string; short: string; count: number }[] = [
+    { key: 'all', label: 'All services', short: 'All services', count: SERVICES.length },
+    ...CATEGORIES.map((cat) => ({
+      ...cat,
+      count: SERVICES.filter((svc) => svc.category === cat.key).length,
+    })),
+  ];
+
+  const collapsed = filter === 'all' && !showAll;
+  const visibleCategories = CATEGORIES.filter((cat) =>
+    filter === 'all' ? !collapsed || cat.key === CATEGORIES[0].key : cat.key === filter
+  );
 
   return (
-    <section className="section-wrapper alt-bg" id="services">
-      <div className="container">
-        <div className="section-meta-header">
-          <span className="section-eyebrow">Comprehensive Catalogue</span>
-          <h2 className="section-headline">Stellarox AI &amp; ML Services</h2>
-          <p className="section-description">
-            Individual scoped services covering research development, technical experimentation, manuscript improvement and venue publication readiness.
-          </p>
+    <Section
+      id="services"
+      title="Service catalogue"
+      layout="stack"
+      note={`${SERVICES.length} individually scoped services covering research development, technical experimentation, manuscript improvement and publication readiness`}
+    >
+      <div className="tabs" role="group" aria-label="Filter services by category">
+        {tabs.map((tab) => (
+          <button
+            key={tab.key}
+            type="button"
+            className="tab"
+            aria-pressed={filter === tab.key}
+            onClick={() => {
+              setFilter(tab.key);
+              setShowAll(false);
+            }}
+          >
+            <span className="tab-long">{tab.label}</span>
+            <span className="tab-short">{tab.short}</span>
+            <span className="tab-count">{tab.count}</span>
+          </button>
+        ))}
+      </div>
+
+      <div className="card svc-card">
+        <div className="svc-cols" aria-hidden="true">
+          <span>Service</span>
+          <span>Deliverables</span>
+          <span>Fee, USD</span>
+          <span />
         </div>
 
-        <div className="services-nav-tabs">
-          {TABS.map((tab) => (
-            <button
-              key={tab.key}
-              type="button"
-              className={`s-tab-btn${filter === tab.key ? ' active' : ''}`}
-              onClick={() => {
-                setFilter(tab.key);
-                setShowAll(false);
-              }}
-            >
-              {tab.label}
-            </button>
+        {/* Keyed by filter, so a new category fades in instead of snapping. */}
+        <ul className="svc-list" key={filter}>
+          {visibleCategories.map((cat) => (
+            <Fragment key={cat.key}>
+              {filter === 'all' && <li className="svc-group">{cat.label}</li>}
+              {SERVICES.filter((svc) => svc.category === cat.key).map((svc) => (
+                <ServiceRow key={svc.title} svc={svc} onRequest={onOpenModal} />
+              ))}
+            </Fragment>
           ))}
-        </div>
+        </ul>
 
-        <div className="services-layout-grid">
-          {visibleServices.map((svc, idx) => (
-            <div
-              key={`${filter}-${svc.title}`}
-              className={`academic-service-card${svc.priorityCard ? ' priority-card' : ''}`}
-              data-category={svc.category}
-              style={{
-                animationDelay: `${Math.min(idx, 8) * 35}ms`,
-                ...(svc.cardBorderBlue ? { borderColor: 'var(--brand-blue)' } : {}),
-              }}
-            >
-              <div className="card-top-row">
-                <span className="card-tag">{svc.tag}</span>
-                <i className={`${svc.icon} card-icon-glyph`} />
-              </div>
-              <h3 className="card-title">{svc.title}</h3>
-              <p className="card-copy">{svc.description}</p>
-              <div className="card-deliverables">
-                {svc.deliverables.map((del) => (
-                  <div key={del} className="deliverable-line">
-                    <i className="fa-solid fa-check" /> {del}
-                  </div>
-                ))}
-              </div>
-              <div className="card-bottom-row">
-                <span className="card-price-tag">{svc.price}</span>
-                <button
-                  type="button"
-                  className="card-cta-anchor"
-                  onClick={() => onOpenModal(svc.serviceKey)}
-                >
-                  Request Quote &rarr;
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {filter === 'all' && filteredServices.length > 6 && (
-          <div style={{ textAlign: 'center', marginTop: '2rem' }}>
-            <button
-              type="button"
-              className="btn btn-outline"
-              onClick={() => setShowAll((prev) => !prev)}
-            >
-              <span>
-                {showAll ? 'Show Less' : `Show More (${remainingCount} More Services)`}
-              </span>
-              <i className={`fa-solid ${showAll ? 'fa-chevron-up' : 'fa-chevron-down'}`} />
-            </button>
-          </div>
+        {filter === 'all' && (
+          <button
+            type="button"
+            className="svc-more"
+            aria-expanded={showAll}
+            onClick={() => setShowAll((prev) => !prev)}
+          >
+            {showAll
+              ? `Show the first ${PREVIEW_COUNT} only`
+              : `Show all ${SERVICES.length} services`}
+            <Icon name="chevron-down" size={18} className={showAll ? 'is-flipped' : undefined} />
+          </button>
         )}
       </div>
-    </section>
+    </Section>
   );
 }

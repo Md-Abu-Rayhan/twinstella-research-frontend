@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState, type DragEvent, type FormEvent } from 'react';
+import { CONTACT, whatsappLink } from '@/data/contact';
+import { Icon } from '@/components/Icon';
 
 interface ProjectModalProps {
   isOpen: boolean;
@@ -11,15 +13,15 @@ interface ProjectModalProps {
 }
 
 const SERVICE_LABELS: Record<string, string> = {
-  manuscript: 'Package 3: AI/ML Manuscript Readiness ($399–$699)',
-  experiments: 'Package 2: ML Experiment Support ($499–$899)',
-  foundation: 'Package 1: AI Research Foundation ($199–$299)',
-  collaboration: 'Package 4: AI Research Collaboration ($1,000–$2,500+)',
-  'language-editing': 'Technical Academic Language Editing ($0.08/word)',
-  'model-impl': 'ML / Deep Learning Implementation ($250–$900)',
-  'venue-format': 'IEEE / Springer / Elsevier Formatting ($50–$120)',
-  'data-prep': 'Dataset Exploration & Preprocessing ($100–$350)',
-  'reviewer-response': 'Reviewer Response Consultation ($100–$250)',
+  manuscript: 'Package 3: AI/ML manuscript readiness ($399–$699)',
+  experiments: 'Package 2: ML experiment support ($499–$899)',
+  foundation: 'Package 1: AI research foundation ($199–$299)',
+  collaboration: 'Package 4: AI research collaboration ($1,000–$2,500+)',
+  'language-editing': 'Technical academic language editing ($0.08/word)',
+  'model-impl': 'ML or deep learning implementation ($250–$900)',
+  'venue-format': 'IEEE, Springer or Elsevier formatting ($50–$120)',
+  'data-prep': 'Dataset exploration and preprocessing ($100–$350)',
+  'reviewer-response': 'Reviewer response consultation ($100–$250)',
 };
 
 export function ProjectModal({
@@ -40,6 +42,7 @@ export function ProjectModal({
   const [isDragging, setIsDragging] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const nameInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     setService(initialService);
@@ -50,13 +53,15 @@ export function ProjectModal({
   }, [initialWords]);
 
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    if (!isOpen) return;
+    const opener = document.activeElement as HTMLElement | null;
+    document.body.style.overflow = 'hidden';
+    // Wait for the panel to become visible before moving focus into it.
+    const focusTimer = setTimeout(() => nameInputRef.current?.focus({ preventScroll: true }), 60);
     return () => {
+      clearTimeout(focusTimer);
       document.body.style.overflow = '';
+      opener?.focus?.({ preventScroll: true });
     };
   }, [isOpen]);
 
@@ -70,7 +75,7 @@ export function ProjectModal({
 
   const handleFile = (file: File | undefined) => {
     if (!file) return;
-    setFileName(`Attached: ${file.name} (${Math.round(file.size / 1024)} KB)`);
+    setFileName(`${file.name} (${Math.round(file.size / 1024)} KB)`);
   };
 
   const handleDrop = (e: DragEvent<HTMLDivElement>) => {
@@ -83,8 +88,8 @@ export function ProjectModal({
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const serviceLabel = SERVICE_LABELS[service] || 'Academic Service';
-    const waMsg = encodeURIComponent(
+    const serviceLabel = SERVICE_LABELS[service] || 'Academic service';
+    const url = whatsappLink(
       `*Stellarox Research - Project Assessment*\n\n` +
         `• *Client:* ${name || 'Researcher'}\n` +
         `• *Email:* ${email}\n` +
@@ -96,95 +101,93 @@ export function ProjectModal({
         `Requesting formal assessment and quotation.`
     );
 
+    // Opened inside the submit gesture: mobile browsers block a delayed window.open.
+    window.open(url, '_blank', 'noopener,noreferrer');
     onClose();
-    onShowToast(`Thank you, ${name || 'Researcher'}. Connecting to Stellarox Academic Advisor...`);
-
-    setTimeout(() => {
-      window.open(`https://wa.me/8801877601112?text=${waMsg}`, '_blank');
-    }, 1000);
+    onShowToast(
+      fileName
+        ? 'Send the message in WhatsApp, then attach your file in the same chat'
+        : 'Send the message in the WhatsApp chat that just opened'
+    );
   };
 
   return (
     <div
-      className={`modal-backdrop${isOpen ? ' open' : ''}`}
+      className={`modal${isOpen ? ' is-open' : ''}`}
       id="submit-modal"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-heading"
+      aria-hidden={!isOpen}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="modal-sheet">
-        <button
-          type="button"
-          className="modal-dismiss"
-          aria-label="Close dialog"
-          onClick={onClose}
-        >
-          &times;
-        </button>
-        <h2 className="modal-heading" id="modal-heading">
-          Submit Project for Assessment
-        </h2>
-        <p className="modal-sub">
-          Upload your manuscript draft, experimental notes, or dataset under our strict non-disclosure agreement.
-        </p>
+      <div className="modal-panel">
+        <div className="modal-head">
+          <div>
+            <h2 id="modal-heading">Submit a project for assessment</h2>
+            <p>
+              Share your manuscript draft, experimental notes or dataset under our strict
+              non-disclosure agreement.
+            </p>
+          </div>
+          <button type="button" className="modal-close" aria-label="Close" onClick={onClose}>
+            <Icon name="x" size={20} />
+          </button>
+        </div>
 
         <form id="modal-project-form" onSubmit={handleSubmit}>
-          <div className="form-inputs-grid">
-            <div>
-              <label htmlFor="modal-name" className="field-label">
-                Full Name *
-              </label>
+          <div className="form-grid">
+            <div className="field">
+              <label htmlFor="modal-name">Full name</label>
               <input
+                ref={nameInputRef}
                 type="text"
                 id="modal-name"
-                className="field-ctrl"
-                placeholder="e.g. Dr. Michael Hasan"
+                className="input"
+                autoComplete="name"
+                placeholder="Dr. Michael Hasan"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
               />
             </div>
 
-            <div>
-              <label htmlFor="modal-email" className="field-label">
-                Email Address *
-              </label>
+            <div className="field">
+              <label htmlFor="modal-email">Email address</label>
               <input
                 type="email"
                 id="modal-email"
-                className="field-ctrl"
-                placeholder="e.g. michael@university.edu"
+                className="input"
+                autoComplete="email"
+                placeholder="michael@university.edu"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
               />
             </div>
 
-            <div>
-              <label htmlFor="modal-phone" className="field-label">
-                Phone / WhatsApp *
-              </label>
+            <div className="field">
+              <label htmlFor="modal-phone">Phone or WhatsApp</label>
               <input
                 type="tel"
                 id="modal-phone"
-                className="field-ctrl"
-                placeholder="e.g. +880 1877-601112"
+                className="input"
+                autoComplete="tel"
+                inputMode="tel"
+                placeholder="+880 1877-601112"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 required
               />
             </div>
 
-            <div>
-              <label htmlFor="modal-service" className="field-label">
-                Service Required *
-              </label>
+            <div className="field">
+              <label htmlFor="modal-service">Service required</label>
               <select
                 id="modal-service"
-                className="field-ctrl"
+                className="input"
                 value={service}
                 onChange={(e) => setService(e.target.value)}
               >
@@ -196,45 +199,52 @@ export function ProjectModal({
               </select>
             </div>
 
-            <div>
-              <label htmlFor="modal-words" className="field-label">
-                Estimated Word Count / Scope
+            <div className="field">
+              <label htmlFor="modal-words">
+                Estimated word count <span className="optional">optional</span>
               </label>
               <input
                 type="number"
                 id="modal-words"
-                className="field-ctrl"
-                placeholder="e.g. 4500"
+                className="input"
+                inputMode="numeric"
+                min={0}
+                placeholder="4500"
                 value={words}
                 onChange={(e) => setWords(e.target.value)}
               />
             </div>
 
-            <div>
-              <label htmlFor="modal-deadline" className="field-label">
-                Target Venue or Deadline
+            <div className="field">
+              <label htmlFor="modal-deadline">
+                Target venue or deadline <span className="optional">optional</span>
               </label>
               <input
                 type="text"
                 id="modal-deadline"
-                className="field-ctrl"
-                placeholder="e.g. IEEE Access / NeurIPS / 7 Days"
+                className="input"
+                placeholder="IEEE Access, NeurIPS, 7 days"
                 value={deadline}
                 onChange={(e) => setDeadline(e.target.value)}
               />
             </div>
 
-            <div className="input-full">
-              <label className="field-label">
-                Attach Manuscript or Scope Brief (Optional)
+            <div className="field field-full">
+              <label htmlFor="modal-file-input">
+                Manuscript or scope brief <span className="optional">optional</span>
               </label>
               <div
-                className="doc-upload-box"
+                className={`dropzone${isDragging ? ' is-dragging' : ''}`}
                 id="modal-dropzone"
-                style={
-                  isDragging ? { borderColor: 'var(--brand-blue)' } : undefined
-                }
+                role="button"
+                tabIndex={0}
                 onClick={() => fileInputRef.current?.click()}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    fileInputRef.current?.click();
+                  }
+                }}
                 onDragOver={(e) => {
                   e.preventDefault();
                   setIsDragging(true);
@@ -242,64 +252,46 @@ export function ProjectModal({
                 onDragLeave={() => setIsDragging(false)}
                 onDrop={handleDrop}
               >
-                <i
-                  className="fa-solid fa-cloud-arrow-up"
-                  style={{
-                    fontSize: '1.5rem',
-                    color: 'var(--brand-blue)',
-                    marginBottom: '0.35rem',
-                  }}
-                />
-                <div className="upload-lead">Click or drag document here</div>
-                <div className="upload-formats">
-                  Supported: DOCX, DOC, PDF, LaTeX (.tex, .zip), CSV, Python (.py, .ipynb) - Max 50MB
-                </div>
-                {fileName && (
-                  <div
-                    id="modal-filename"
-                    style={{
-                      marginTop: '0.4rem',
-                      fontSize: '0.8125rem',
-                      color: 'var(--brand-blue)',
-                      fontWeight: 600,
-                    }}
-                  >
-                    {fileName}
-                  </div>
-                )}
+                <Icon name="upload" size={20} />
+                <p className="dropzone-lead">
+                  {fileName || 'Choose a document, or drag one here'}
+                </p>
+                <p className="dropzone-hint">
+                  {fileName
+                    ? 'Noted. Attach this file in the WhatsApp chat that opens next'
+                    : 'DOCX, PDF, LaTeX (.tex, .zip), CSV or Python (.py, .ipynb), up to 50 MB'}
+                </p>
                 <input
                   ref={fileInputRef}
                   type="file"
                   id="modal-file-input"
-                  style={{ display: 'none' }}
+                  className="sr-only"
+                  tabIndex={-1}
                   accept=".doc,.docx,.pdf,.tex,.zip,.csv,.sav,.xlsx,.py,.ipynb"
+                  onClick={(e) => e.stopPropagation()}
                   onChange={(e) => handleFile(e.target.files?.[0])}
                 />
               </div>
             </div>
 
-            <div className="input-full">
-              <label htmlFor="modal-notes" className="field-label">
-                Specific Guidelines or Reviewer Remarks
+            <div className="field field-full">
+              <label htmlFor="modal-notes">
+                Guidelines or reviewer remarks <span className="optional">optional</span>
               </label>
               <textarea
                 id="modal-notes"
-                className="field-ctrl field-textarea"
-                placeholder="Detail your research questions, model architectures, target journal guidelines, or reviewer remarks..."
+                className="input"
+                placeholder="Research questions, model architectures, target journal guidelines or reviewer remarks"
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
               />
             </div>
 
-            <div className="input-full">
-              <button
-                type="submit"
-                className="btn btn-primary"
-                style={{ width: '100%' }}
-              >
-                <i className="fa-solid fa-lock" style={{ fontSize: '0.8rem' }} />
-                <span>Send Securely under Non-Disclosure Agreement</span>
+            <div className="field field-full">
+              <button type="submit" className="btn btn-ink btn-block">
+                Continue on WhatsApp
               </button>
+              <p className="form-hint">Covered by our non-disclosure agreement</p>
             </div>
           </div>
         </form>
@@ -311,25 +303,21 @@ export function ProjectModal({
 export function FloatingWhatsapp() {
   return (
     <a
-      href="https://wa.me/8801877601112"
+      href={CONTACT.whatsapp}
       target="_blank"
       rel="noopener noreferrer"
-      className="float-whatsapp-anchor"
-      title="Direct WhatsApp Consultation"
-      aria-label="WhatsApp Advisor"
+      className="wa-float"
+      aria-label="Chat with an advisor on WhatsApp"
     >
-      <i className="fa-brands fa-whatsapp" />
+      <Icon name="chat" />
+      <span>WhatsApp</span>
     </a>
   );
 }
 
 export function ToastBar({ message, visible }: { message: string; visible: boolean }) {
   return (
-    <div
-      className={`toast-bar${visible ? ' visible' : ''}`}
-      role="status"
-      aria-live="polite"
-    >
+    <div className={`toast${visible ? ' is-visible' : ''}`} role="status" aria-live="polite">
       {message}
     </div>
   );

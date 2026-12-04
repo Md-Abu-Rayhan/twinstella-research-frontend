@@ -1,79 +1,93 @@
 'use client';
 
+import { useState } from 'react';
 import { PACKAGES } from '@/data/catalog';
-import { Reveal } from '@/components/Reveal';
+import { Icon } from '@/components/Icon';
+import { Section } from '@/components/Section';
 
 interface PricingPackagesProps {
   onOpenModal: (serviceKey?: string, words?: string) => void;
 }
 
 export function PricingPackages({ onOpenModal }: PricingPackagesProps) {
+  // Only matters on phones, where each package's details are folded by default.
+  const [openPkg, setOpenPkg] = useState<string | null>(null);
+
   return (
-    <section className="section-wrapper" id="pricing">
-      <div className="container">
-        <Reveal>
-          <div className="section-meta-header">
-            <span className="section-eyebrow">Structured Engagement Tiers</span>
-            <h2 className="section-headline">International Research Packages</h2>
-            <p className="section-description">
-              Transparent, milestone-based packages designed for international researchers, academics, and scientific teams. Every engagement begins with a written scope and feasibility check.
-            </p>
-          </div>
-        </Reveal>
+    <Section
+      id="pricing"
+      title="Research packages"
+      layout="stack"
+      tone="tint"
+      note="Milestone-based packages for international researchers, academics and scientific teams. Every engagement begins with a written scope and feasibility check."
+    >
+      <div className="pk-grid">
+        {PACKAGES.map((pkg) => {
+          const isOpen = openPkg === pkg.num;
+          const detailsId = `pk-details-${pkg.serviceKey}`;
+          const classes = [
+            'pk',
+            pkg.recommended ? 'pk-featured' : '',
+            isOpen ? 'is-open' : '',
+          ]
+            .filter(Boolean)
+            .join(' ');
 
-        <div className="pricing-tiers-grid">
-          {PACKAGES.map((pkg, idx) => (
-            <Reveal
-              key={pkg.num}
-              delay={idx * 65}
-              style={{ display: 'flex' }}
-            >
-              <div
-                className={`pricing-tier-card${pkg.recommended ? ' recommended' : ''}`}
-                style={{ width: '100%' }}
-              >
-              <div className="tier-package-head">
-                <div className="tier-package-num">{pkg.num}</div>
-                {pkg.badge && <span className="tier-recommend-badge">{pkg.badge}</span>}
-              </div>
-              <h3 className="tier-title">{pkg.title}</h3>
-              <div className="tier-target">{pkg.target}</div>
+          return (
+            <article key={pkg.num} className={classes}>
+              <header className="pk-head">
+                <p className="pk-num">{pkg.num}</p>
+                <h3 className="pk-title">{pkg.title}</h3>
+              </header>
 
-              <div className="tier-price-row">
-                <span className="tier-cost-label">Starting Fee</span>
-                <div className="tier-cost">
-                  {pkg.priceStart} <span className="tier-unit">{pkg.priceEnd}</span>
-                </div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>
-                  {pkg.bdtNote}
-                </div>
-              </div>
+              <p className="pk-for">{pkg.target}</p>
 
-              <div className="tier-inclusions-list">
-                {pkg.inclusions.map((item) => (
-                  <div key={item} className="inclusion-line">
-                    <i className="fa-solid fa-check" /> {item}
-                  </div>
-                ))}
-              </div>
-
-              <div className="tier-scope-box">
-                <strong>Scope Exclusions:</strong> {pkg.exclusions}
+              <div className="pk-fee">
+                <p>
+                  <span className="pk-price">{pkg.priceStart}</span>{' '}
+                  <span className="pk-range">{pkg.priceEnd}</span>
+                </p>
+                <p className="pk-bdt">{pkg.bdtNote}</p>
               </div>
 
               <button
                 type="button"
-                className={`btn ${pkg.recommended ? 'btn-primary' : 'btn-outline'} open-modal-trigger`}
-                style={{ width: '100%' }}
-                onClick={() => onOpenModal(pkg.serviceKey)}
+                className="text-link pk-toggle"
+                aria-expanded={isOpen}
+                aria-controls={detailsId}
+                onClick={() => setOpenPkg(isOpen ? null : pkg.num)}
               >
-                <span>{pkg.ctaLabel}</span>
+                {isOpen ? 'Hide details' : 'See what is included'}
+                <Icon name="chevron-down" size={16} />
               </button>
+
+              <ul className="pk-inc" id={detailsId}>
+                {pkg.inclusions.map((item) => (
+                  <li key={item}>
+                    <Icon name="check" size={16} />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <p className="pk-exc">
+                <b>Scope limits</b>
+                {pkg.exclusions}
+              </p>
+
+              <div className="pk-cta">
+                <button
+                  type="button"
+                  className={`btn btn-block ${pkg.recommended ? 'btn-ink' : 'btn-soft'}`}
+                  onClick={() => onOpenModal(pkg.serviceKey)}
+                >
+                  {pkg.ctaLabel}
+                </button>
               </div>
-            </Reveal>
-          ))}
-        </div>
+            </article>
+          );
+        })}
       </div>
-    </section>
+    </Section>
   );
 }

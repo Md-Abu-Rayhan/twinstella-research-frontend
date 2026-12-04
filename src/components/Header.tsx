@@ -1,123 +1,120 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
+import { Icon } from '@/components/Icon';
 
 interface HeaderProps {
   onOpenModal: (serviceKey?: string, words?: string) => void;
 }
 
-export function TopNoticeBar() {
-  return null;
-}
+const LINKS = [
+  { href: '#about', label: 'About' },
+  { href: '#pricing', label: 'Packages' },
+  { href: '#services', label: 'Services' },
+  { href: '#domains', label: 'Domains' },
+  { href: '#faq', label: 'FAQ' },
+  { href: '#contact', label: 'Contact' },
+];
 
 export function Header({ onOpenModal }: HeaderProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const navRef = useRef<HTMLElement | null>(null);
-  const toggleRef = useRef<HTMLButtonElement | null>(null);
+  const headerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    let rafId = 0;
-    const updateScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 12);
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0);
-      rafId = 0;
-    };
-    const handleScroll = () => {
-      if (!rafId) rafId = requestAnimationFrame(updateScroll);
-    };
-    updateScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      if (rafId) cancelAnimationFrame(rafId);
-    };
-  }, []);
+    if (!menuOpen) return;
 
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (
-        mobileOpen &&
-        navRef.current &&
-        !navRef.current.contains(e.target as Node) &&
-        toggleRef.current &&
-        !toggleRef.current.contains(e.target as Node)
-      ) {
-        setMobileOpen(false);
+    const handleClick = (e: MouseEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        setMenuOpen(false);
       }
     };
-    document.addEventListener('click', handleClickOutside);
-    return () => document.removeEventListener('click', handleClickOutside);
-  }, [mobileOpen]);
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    // The inline nav takes over at this width, so a stale open menu must not linger.
+    const desktop = window.matchMedia('(min-width: 960px)');
+    const handleResize = () => {
+      if (desktop.matches) setMenuOpen(false);
+    };
 
-  const closeMobile = () => setMobileOpen(false);
+    document.addEventListener('click', handleClick);
+    document.addEventListener('keydown', handleKey);
+    desktop.addEventListener('change', handleResize);
+    return () => {
+      document.removeEventListener('click', handleClick);
+      document.removeEventListener('keydown', handleKey);
+      desktop.removeEventListener('change', handleResize);
+    };
+  }, [menuOpen]);
+
+  // A soft shadow separates the bar from the page once it has scrolled.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const openProject = () => {
+    setMenuOpen(false);
+    onOpenModal('manuscript');
+  };
 
   return (
-    <header className={`site-header${scrolled ? ' scrolled' : ''}`}>
-      <div className="container">
-        <div className="header-container">
-          <a href="#" className="brand-anchor" title="Stellarox Research">
-            <img
-              src="/assets/images/stellarox_logo.png"
-              alt="Stellarox Research"
-              className="brand-logo-img"
-            />
-          </a>
+    <header className={`hdr${scrolled ? ' is-scrolled' : ''}`} ref={headerRef}>
+      <div className="wrap hdr-row">
+        <a href="#top" className="brand" aria-label="Stellarox Research and AI, back to top">
+          <Image
+            src="/assets/images/stellarox_logo.png"
+            alt="Stellarox Research and AI"
+            width={825}
+            height={226}
+            priority
+            className="brand-logo"
+          />
+        </a>
 
-          <nav
-            ref={navRef}
-            className={`nav-menu${mobileOpen ? ' mobile-open' : ''}`}
-            aria-label="Main Navigation"
+        <nav className="hdr-nav" aria-label="Main">
+          {LINKS.map((link) => (
+            <a key={link.href} href={link.href}>
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="hdr-actions">
+          <button type="button" className="btn btn-ink btn-sm hdr-cta" onClick={openProject}>
+            Submit a project
+          </button>
+          <button
+            type="button"
+            className="hdr-toggle"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            aria-controls="site-menu"
+            onClick={() => setMenuOpen((prev) => !prev)}
           >
-            <a href="#about" className="nav-item" onClick={closeMobile}>
-              About
-            </a>
-            <a href="#pricing" className="nav-item" onClick={closeMobile}>
-              Packages
-            </a>
-            <a href="#services" className="nav-item" onClick={closeMobile}>
-              Services
-            </a>
-            <a href="#domains" className="nav-item" onClick={closeMobile}>
-              Domains
-            </a>
-            <a href="#faq" className="nav-item" onClick={closeMobile}>
-              FAQ
-            </a>
-            <a href="#contact" className="nav-item" onClick={closeMobile}>
-              Contact
-            </a>
-          </nav>
-
-          <div className="header-actions">
-            <button
-              type="button"
-              className="btn btn-primary open-modal-trigger"
-              onClick={() => onOpenModal('manuscript')}
-            >
-              <span>Submit Project</span>
-            </button>
-            <button
-              ref={toggleRef}
-              type="button"
-              className="mobile-toggle"
-              aria-label="Open Navigation"
-              aria-expanded={mobileOpen}
-              onClick={() => setMobileOpen((prev) => !prev)}
-            >
-              <i className={`fa-solid ${mobileOpen ? 'fa-xmark' : 'fa-bars'}`} />
-            </button>
-          </div>
+            <Icon name={menuOpen ? 'x' : 'menu'} size={20} />
+          </button>
         </div>
       </div>
-      <div
-        className="header-scroll-progress"
-        style={{ transform: `scaleX(${scrollProgress})` }}
-        aria-hidden="true"
-      />
+
+      {menuOpen && (
+        <div className="hdr-menu" id="site-menu">
+          <nav className="wrap" aria-label="Menu">
+            {LINKS.map((link) => (
+              <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>
+                {link.label}
+              </a>
+            ))}
+            <button type="button" className="btn btn-ink btn-block" onClick={openProject}>
+              Submit a project
+            </button>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
