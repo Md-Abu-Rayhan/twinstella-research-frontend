@@ -8,8 +8,8 @@ interface SectionProps {
   aside?: ReactNode;
   /** split: heading in a margin column beside the body. stack: heading above a full-width body. */
   layout?: 'split' | 'stack';
-  /** Background band the section sits on. */
-  tone?: 'white' | 'tint' | 'navy' | 'blue';
+  /** Full-width contrasting tonal stratum the section sits on. */
+  tone?: 'ivory' | 'sheet' | 'linen' | 'carbon' | 'forest';
   children: ReactNode;
 }
 
@@ -19,7 +19,7 @@ export function Section({
   note,
   aside,
   layout = 'split',
-  tone = 'white',
+  tone = 'ivory',
   children,
 }: SectionProps) {
   return (

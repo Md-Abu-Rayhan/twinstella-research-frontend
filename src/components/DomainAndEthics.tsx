@@ -1,6 +1,5 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
 import { AI_DOMAINS, ETHICS_ITEMS, PACKAGES, SERVICES } from '@/data/catalog';
 import { Icon, type IconName } from '@/components/Icon';
 import { Section } from '@/components/Section';
@@ -32,72 +31,25 @@ export function ComplianceStrip() {
   );
 }
 
-const FIGURES = [
-  { value: String(PACKAGES.length), label: 'Engagement packages, from $199 to $2,500+' },
-  { value: String(SERVICES.length), label: 'Scoped AI/ML research and editorial services' },
-  { value: '5', label: 'Core disciplines across science and computing' },
-  { value: '100%', label: 'Of client work under NDA, aligned with COPE' },
+const LEDGER_SUMMARY = [
+  { label: 'Engagement tiers', detail: `${PACKAGES.length} milestone packages ($199–$2,500+ USD)` },
+  { label: 'Scoped catalogue', detail: `${SERVICES.length} AI/ML research and editorial services` },
+  { label: 'Research scope', detail: '5 scientific and computing disciplines' },
+  { label: 'Governance', detail: '100% under NDA, aligned with COPE' },
 ];
-
-const COUNT_MS = 1400;
-
-/** Counts up to the figure the first time it scrolls into view. */
-function CountUp({ value }: { value: string }) {
-  const match = value.match(/^(\d+)(.*)$/);
-  const target = match ? Number(match[1]) : 0;
-  const suffix = match ? match[2] : '';
-  const ref = useRef<HTMLSpanElement | null>(null);
-  // Rendered at the final value, so the page reads correctly before scripts run.
-  const [shown, setShown] = useState(target);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !('IntersectionObserver' in window)) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    let frame = 0;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        const start = performance.now();
-        const tick = (now: number) => {
-          const progress = Math.min(1, (now - start) / COUNT_MS);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          setShown(Math.round(target * eased));
-          if (progress < 1) frame = requestAnimationFrame(tick);
-        };
-        frame = requestAnimationFrame(tick);
-      },
-      { threshold: 0.6 }
-    );
-    observer.observe(el);
-
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-    };
-  }, [target]);
-
-  return (
-    <span ref={ref} className="figure-value">
-      {match ? `${shown}${suffix}` : value}
-    </span>
-  );
-}
 
 export function MetricsStrip() {
   return (
-    <section className="figures" aria-label="Stellarox at a glance">
+    <section className="ledger-strip" aria-label="Stellarox at a glance">
       <div className="wrap">
-        <ul className="figures-grid">
-          {FIGURES.map((item) => (
-            <li key={item.label}>
-              <CountUp value={item.value} />
-              <span className="figure-label">{item.label}</span>
-            </li>
+        <dl className="ledger-strip-grid">
+          {LEDGER_SUMMARY.map((item) => (
+            <div key={item.label} className="ledger-strip-cell">
+              <dt>{item.label}</dt>
+              <dd>{item.detail}</dd>
+            </div>
           ))}
-        </ul>
+        </dl>
       </div>
     </section>
   );
@@ -108,13 +60,16 @@ export function AiDomains() {
     <Section
       id="domains"
       title="Research domains"
-      tone="tint"
+      tone="ivory"
       note="Research and technical experimentation support across current areas of artificial intelligence and machine learning. Each domain is quoted per project scope."
     >
-      <ul className="gloss">
-        {AI_DOMAINS.map((domain) => (
-          <li key={domain.title} className="card">
-            <h3>{domain.title}</h3>
+      <ul className="domains-ledger">
+        {AI_DOMAINS.map((domain, idx) => (
+          <li key={domain.title}>
+            <h3>
+              <span className="ledger-idx">0{idx + 1}</span>
+              <span>{domain.title}</span>
+            </h3>
             <p>{domain.description}</p>
           </li>
         ))}
@@ -134,6 +89,7 @@ export function EthicsSection() {
     <Section
       id="ethics"
       title="Service boundaries and publication ethics"
+      tone="carbon"
       note="Stellarox operates strictly under international academic integrity standards. We support authors in presenting their own research. We do not engage in dishonest academic practices."
       aside={
         <div className="sec-aside">
@@ -207,7 +163,7 @@ export function TechnicalSuite({ onOpenModal }: TechnicalSuiteProps) {
     <Section
       id="statistics"
       title="AI and statistical modeling suite"
-      tone="tint"
+      tone="ivory"
       note="Results that hold up in review need defensible, reproducible technical workflows. Our specialists implement and evaluate models across standard frameworks and statistical packages."
       aside={
         <div className="sec-aside">
@@ -282,17 +238,16 @@ export function WorkflowSection() {
       id="how-it-works"
       title="How the process works"
       layout="stack"
-      tone="blue"
+      tone="linen"
       note="Four steps, from the first upload of a manuscript or experiment to support after submission"
     >
-      <ol className="steps">
+      <ol className="steps-ledger">
         {STEPS.map((step, idx) => (
           <li key={step.title}>
-            <span className="icon-tile">
-              <Icon name={step.icon} />
-            </span>
-            <span className="item-num">Step {idx + 1}</span>
-            <h3>{step.title}</h3>
+            <h3>
+              <span className="step-idx">0{idx + 1}</span>
+              <span>{step.title}</span>
+            </h3>
             <p>{step.text}</p>
           </li>
         ))}

@@ -74,22 +74,22 @@ export function AboutSection() {
         </p>
       </div>
 
-      <div className="vm">
-        <article className="vm-card vm-vision">
-          <span className="icon-tile">
-            <Icon name="eye" />
-          </span>
-          <h3>Our vision</h3>
+      <div className="vm-ledger">
+        <article className="vm-entry">
+          <h3>
+            <Icon name="eye" size={18} />
+            <span>Our vision</span>
+          </h3>
           <p>
             To contribute to a future where scientific knowledge and intelligent technology work
             together to improve lives, strengthen industries, and create meaningful progress.
           </p>
         </article>
-        <article className="vm-card vm-mission">
-          <span className="icon-tile">
-            <Icon name="target" />
-          </span>
-          <h3>Our mission</h3>
+        <article className="vm-entry">
+          <h3>
+            <Icon name="target" size={18} />
+            <span>Our mission</span>
+          </h3>
           <p>
             To make specialized research expertise and intelligent technological solutions more
             accessible through scientific integrity, collaborative thinking, and continuous
@@ -99,13 +99,13 @@ export function AboutSection() {
       </div>
 
       <h3 className="sub-title">What drives us</h3>
-      <ol className="principles">
+      <ol className="principles-ledger">
         {PRINCIPLES.map((item) => (
           <li key={item.title}>
-            <span className="icon-tile">
-              <Icon name={item.icon} />
-            </span>
-            <h4>{item.title}</h4>
+            <h4>
+              <Icon name={item.icon} size={17} />
+              <span>{item.title}</span>
+            </h4>
             <p>{item.text}</p>
           </li>
         ))}
@@ -160,16 +160,15 @@ export function WhyStellaroxSection() {
     <Section
       id="why-stellarox"
       title="Why Stellarox"
-      tone="navy"
+      tone="forest"
       note="A research partner built around expertise and integrity"
     >
-      <ul className="why-grid">
-        {WHY_POINTS.map((point) => (
+      <ul className="why-ledger">
+        {WHY_POINTS.map((point, idx) => (
           <li key={point.label}>
-            <span className="icon-tile">
-              <Icon name={point.icon} />
-            </span>
-            <span>{point.label}</span>
+            <span className="why-idx">0{idx + 1}</span>
+            <Icon name={point.icon} size={18} />
+            <span className="why-label">{point.label}</span>
           </li>
         ))}
       </ul>

@@ -16,7 +16,6 @@ import { AboutSection, WhyStellaroxSection } from '@/components/AboutSection';
 import { ServiceCatalogue } from '@/components/ServiceCatalogue';
 import { FaqSection, ContactSection, Footer } from '@/components/FaqAndContact';
 import { ProjectModal, FloatingWhatsapp, ToastBar } from '@/components/ProjectModal';
-import { useScrollReveal } from '@/components/useScrollReveal';
 
 export default function HomePage() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -25,7 +24,6 @@ export default function HomePage() {
   const [toastMsg, setToastMsg] = useState('');
   const [toastVisible, setToastVisible] = useState(false);
 
-  useScrollReveal();
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const handleOpenModal = useCallback((serviceKey = 'manuscript', words?: string) => {

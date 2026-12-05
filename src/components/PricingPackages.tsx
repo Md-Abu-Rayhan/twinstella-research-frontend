@@ -18,7 +18,7 @@ export function PricingPackages({ onOpenModal }: PricingPackagesProps) {
       id="pricing"
       title="Research packages"
       layout="stack"
-      tone="tint"
+      tone="ivory"
       note="Milestone-based packages for international researchers, academics and scientific teams. Every engagement begins with a written scope and feasibility check."
     >
       <div className="pk-grid">
@@ -36,8 +36,11 @@ export function PricingPackages({ onOpenModal }: PricingPackagesProps) {
           return (
             <article key={pkg.num} className={classes}>
               <header className="pk-head">
-                <p className="pk-num">{pkg.num}</p>
                 <h3 className="pk-title">{pkg.title}</h3>
+                <div className="pk-meta">
+                  <span>{pkg.num}</span>
+                  {pkg.recommended && <span className="pk-badge">Recommended</span>}
+                </div>
               </header>
 
               <p className="pk-for">{pkg.target}</p>

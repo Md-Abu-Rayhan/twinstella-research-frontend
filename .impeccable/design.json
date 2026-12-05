@@ -1,0 +1,446 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T19:59:16Z",
+  "title": "Design System: Stellarox Research",
+  "extensions": {
+    "colorMeta": {
+      "ivory": {
+        "role": "neutral",
+        "displayName": "Archival Ivory",
+        "canonical": "#f3efe6",
+        "tonalRamp": [
+          "oklch(20% 0.012 82)",
+          "oklch(32% 0.014 82)",
+          "oklch(45% 0.015 82)",
+          "oklch(58% 0.015 82)",
+          "oklch(72% 0.015 82)",
+          "oklch(84% 0.015 82)",
+          "oklch(92% 0.013 82)",
+          "oklch(95.5% 0.011 82)"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Index Sheet",
+        "canonical": "#fcfbf7",
+        "tonalRamp": [
+          "oklch(22% 0.008 88)",
+          "oklch(34% 0.008 88)",
+          "oklch(48% 0.008 88)",
+          "oklch(62% 0.008 88)",
+          "oklch(76% 0.008 88)",
+          "oklch(88% 0.007 88)",
+          "oklch(94% 0.006 88)",
+          "oklch(98.5% 0.005 88)"
+        ]
+      },
+      "linen": {
+        "role": "neutral",
+        "displayName": "Warm Linen",
+        "canonical": "#eae4d7",
+        "tonalRamp": [
+          "oklch(19% 0.015 80)",
+          "oklch(30% 0.016 80)",
+          "oklch(42% 0.017 80)",
+          "oklch(56% 0.018 80)",
+          "oklch(70% 0.018 80)",
+          "oklch(82% 0.018 80)",
+          "oklch(90% 0.017 80)",
+          "oklch(95% 0.012 80)"
+        ]
+      },
+      "linen-deep": {
+        "role": "neutral",
+        "displayName": "Deep Linen",
+        "canonical": "#e0d8c8",
+        "tonalRamp": [
+          "oklch(18% 0.018 80)",
+          "oklch(29% 0.019 80)",
+          "oklch(41% 0.020 80)",
+          "oklch(54% 0.021 80)",
+          "oklch(68% 0.021 80)",
+          "oklch(80% 0.021 80)",
+          "oklch(88% 0.020 80)",
+          "oklch(94% 0.013 80)"
+        ]
+      },
+      "carbon": {
+        "role": "neutral",
+        "displayName": "Carbon Espresso",
+        "canonical": "#171614",
+        "tonalRamp": [
+          "oklch(15% 0.005 75)",
+          "oklch(24% 0.005 75)",
+          "oklch(36% 0.005 75)",
+          "oklch(49% 0.005 75)",
+          "oklch(63% 0.005 75)",
+          "oklch(76% 0.004 75)",
+          "oklch(87% 0.003 75)",
+          "oklch(95% 0.002 75)"
+        ]
+      },
+      "carbon-elevated": {
+        "role": "neutral",
+        "displayName": "Carbon Elevated",
+        "canonical": "#22201d",
+        "tonalRamp": [
+          "oklch(18% 0.006 75)",
+          "oklch(26% 0.006 75)",
+          "oklch(38% 0.006 75)",
+          "oklch(51% 0.006 75)",
+          "oklch(64% 0.005 75)",
+          "oklch(77% 0.004 75)",
+          "oklch(88% 0.003 75)",
+          "oklch(95% 0.002 75)"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Ink Secondary",
+        "canonical": "#444039",
+        "tonalRamp": [
+          "oklch(17% 0.010 78)",
+          "oklch(27% 0.011 78)",
+          "oklch(37% 0.012 78)",
+          "oklch(50% 0.012 78)",
+          "oklch(64% 0.011 78)",
+          "oklch(77% 0.009 78)",
+          "oklch(88% 0.007 78)",
+          "oklch(95% 0.004 78)"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#635d54",
+        "tonalRamp": [
+          "oklch(18% 0.011 76)",
+          "oklch(28% 0.012 76)",
+          "oklch(39% 0.013 76)",
+          "oklch(48% 0.014 76)",
+          "oklch(62% 0.013 76)",
+          "oklch(75% 0.010 76)",
+          "oklch(87% 0.007 76)",
+          "oklch(95% 0.004 76)"
+        ]
+      },
+      "ink-on-dark-secondary": {
+        "role": "neutral",
+        "displayName": "Ink On Dark Secondary",
+        "canonical": "#d2cbbd",
+        "tonalRamp": [
+          "oklch(18% 0.013 82)",
+          "oklch(30% 0.015 82)",
+          "oklch(43% 0.016 82)",
+          "oklch(57% 0.016 82)",
+          "oklch(70% 0.017 82)",
+          "oklch(82% 0.017 82)",
+          "oklch(90% 0.013 82)",
+          "oklch(95% 0.008 82)"
+        ]
+      },
+      "ink-on-dark-muted": {
+        "role": "neutral",
+        "displayName": "Ink On Dark Muted",
+        "canonical": "#a79f90",
+        "tonalRamp": [
+          "oklch(18% 0.014 80)",
+          "oklch(30% 0.015 80)",
+          "oklch(44% 0.016 80)",
+          "oklch(58% 0.017 80)",
+          "oklch(70% 0.018 80)",
+          "oklch(81% 0.015 80)",
+          "oklch(90% 0.010 80)",
+          "oklch(95% 0.006 80)"
+        ]
+      },
+      "forest": {
+        "role": "primary",
+        "displayName": "Forest Verification",
+        "canonical": "#1c5d3f",
+        "tonalRamp": [
+          "oklch(18% 0.045 156)",
+          "oklch(28% 0.068 156)",
+          "oklch(38% 0.085 156)",
+          "oklch(44% 0.090 156)",
+          "oklch(56% 0.088 156)",
+          "oklch(70% 0.072 156)",
+          "oklch(84% 0.045 156)",
+          "oklch(94% 0.020 156)"
+        ]
+      },
+      "forest-deep": {
+        "role": "primary",
+        "displayName": "Forest Deep",
+        "canonical": "#14452f",
+        "tonalRamp": [
+          "oklch(16% 0.040 156)",
+          "oklch(25% 0.060 156)",
+          "oklch(35% 0.078 156)",
+          "oklch(45% 0.082 156)",
+          "oklch(58% 0.078 156)",
+          "oklch(72% 0.062 156)",
+          "oklch(85% 0.038 156)",
+          "oklch(94% 0.018 156)"
+        ]
+      },
+      "mint-on-dark": {
+        "role": "primary",
+        "displayName": "Mint On Dark",
+        "canonical": "#7ee0ab",
+        "tonalRamp": [
+          "oklch(20% 0.050 155)",
+          "oklch(33% 0.075 155)",
+          "oklch(48% 0.105 155)",
+          "oklch(62% 0.120 155)",
+          "oklch(75% 0.125 155)",
+          "oklch(83% 0.123 155)",
+          "oklch(91% 0.075 155)",
+          "oklch(96% 0.030 155)"
+        ]
+      },
+      "ink-on-forest-muted": {
+        "role": "neutral",
+        "displayName": "Ink On Forest Muted",
+        "canonical": "#d3e5da",
+        "tonalRamp": [
+          "oklch(19% 0.020 153)",
+          "oklch(31% 0.024 153)",
+          "oklch(45% 0.026 153)",
+          "oklch(60% 0.026 153)",
+          "oklch(73% 0.025 153)",
+          "oklch(84% 0.023 153)",
+          "oklch(90% 0.022 153)",
+          "oklch(96% 0.012 153)"
+        ]
+      },
+      "vermilion": {
+        "role": "secondary",
+        "displayName": "Vermilion Proof",
+        "canonical": "#b83321",
+        "tonalRamp": [
+          "oklch(19% 0.065 28)",
+          "oklch(30% 0.105 28)",
+          "oklch(42% 0.145 28)",
+          "oklch(50% 0.167 28)",
+          "oklch(60% 0.158 28)",
+          "oklch(72% 0.122 28)",
+          "oklch(85% 0.070 28)",
+          "oklch(95% 0.028 28)"
+        ]
+      },
+      "vermilion-on-dark": {
+        "role": "secondary",
+        "displayName": "Vermilion On Dark",
+        "canonical": "#ffb3a7",
+        "tonalRamp": [
+          "oklch(20% 0.055 24)",
+          "oklch(33% 0.088 24)",
+          "oklch(47% 0.115 24)",
+          "oklch(60% 0.125 24)",
+          "oklch(73% 0.112 24)",
+          "oklch(81% 0.095 24)",
+          "oklch(89% 0.062 24)",
+          "oklch(95% 0.026 24)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline (h1) only; authoritative editorial serif with tight tracking."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings (h2) in sticky split columns and stacked section headers."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Package card headings, subsection titles, modal headings, and serif prose leads."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Primary UI copy, ledger descriptions, form labels, and readable 68ch prose."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Monospace filing codes (DOC-SRX-2026), metadata headers, tabular fees, and epoch ticks."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet-shadow",
+        "value": "0 14px 32px rgba(23, 22, 20, 0.08), 0 2px 6px rgba(23, 22, 20, 0.05)",
+        "purpose": "Lifts the 7-tab proof dossier sheet and featured carbon package card above archival ivory."
+      },
+      {
+        "name": "header-scrolled",
+        "value": "0 6px 20px rgba(23, 22, 20, 0.06)",
+        "purpose": "Applied to the sticky header bar once page scroll exceeds 8px."
+      },
+      {
+        "name": "wa-float",
+        "value": "0 8px 24px rgba(23, 22, 20, 0.22)",
+        "purpose": "Elevates the persistent bottom-right WhatsApp consultation pill."
+      },
+      {
+        "name": "toast-shadow",
+        "value": "0 12px 28px rgba(0, 0, 0, 0.24)",
+        "purpose": "Elevates transient confirmation toasts above page content."
+      },
+      {
+        "name": "modal-shadow",
+        "value": "0 24px 60px rgba(0, 0, 0, 0.28)",
+        "purpose": "Isolates the project assessment modal panel above its dark scrim."
+      },
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 2px rgba(28, 93, 63, 0.09)",
+        "purpose": "Soft forest-emerald perimeter paired with a 1px forest border on focused inputs."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-archival",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Decelerated settle easing shared by interactive transitions, sheet entry, and chart wiping."
+      },
+      {
+        "name": "duration-fast",
+        "value": "160ms",
+        "purpose": "Interactive hover, focus, tab switch, floating action reveal, and button press feedback."
+      },
+      {
+        "name": "duration-sheet-settle",
+        "value": "240ms",
+        "purpose": "Subtle opacity and 3px upward settle when switching between the 7 dossier sheets."
+      },
+      {
+        "name": "duration-curve-wipe",
+        "value": "520ms",
+        "purpose": "Horizontal clip-path wipe (.chart-svg.is-drawing / wipeCurve) for the 40-epoch ablation validation curves on tab switch."
+      }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "480px" },
+      { "name": "stage-inline", "value": "560px" },
+      { "name": "sm", "value": "640px" },
+      { "name": "duo", "value": "680px" },
+      { "name": "md", "value": "720px" },
+      { "name": "table", "value": "900px" },
+      { "name": "nav", "value": "960px" },
+      { "name": "hero-split", "value": "980px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "steps-4col", "value": "1080px" },
+      { "name": "packages-4col", "value": "1120px" },
+      { "name": "xl", "value": "1440px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Primary action button in carbon-espresso ink that shifts to forest verification on hover.",
+      "html": "<button type=\"button\" class=\"ds-btn ds-btn-ink\">Request written scope</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 20px; border: 1px solid transparent; border-radius: var(--radius, 3px); font-family: var(--font-ui, 'Public Sans', sans-serif); font-size: 0.9375rem; font-weight: 600; line-height: 1.2; cursor: pointer; transition: background 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 160ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-ink { background: var(--carbon, #171614); color: var(--sheet, #fcfbf7); border-color: var(--carbon, #171614); } .ds-btn-ink:hover { background: var(--forest, #1c5d3f); border-color: var(--forest, #1c5d3f); } .ds-btn-ink:active { transform: translateY(1px); } .ds-btn-ink:focus-visible { outline: 2px solid var(--forest, #1c5d3f); outline-offset: 2px; }"
+    },
+    {
+      "name": "Soft Paper Button",
+      "kind": "button",
+      "refersTo": "button-soft",
+      "description": "Secondary index-sheet button with strong hairline border shifting to warm linen on hover.",
+      "html": "<button type=\"button\" class=\"ds-btn ds-btn-soft\">Browse 31 services</button>",
+      "css": ".ds-btn-soft { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 20px; border: 1px solid var(--rule-strong, rgba(23, 22, 20, 0.26)); border-radius: var(--radius, 3px); background: var(--sheet, #fcfbf7); color: var(--ink, #171614); font-family: var(--font-ui, 'Public Sans', sans-serif); font-size: 0.9375rem; font-weight: 600; line-height: 1.2; cursor: pointer; transition: background 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 160ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-soft:hover { background: var(--linen, #eae4d7); border-color: var(--ink, #171614); } .ds-btn-soft:active { transform: translateY(1px); } .ds-btn-soft:focus-visible { outline: 2px solid var(--forest, #1c5d3f); outline-offset: 2px; }"
+    },
+    {
+      "name": "Forest Action Button",
+      "kind": "button",
+      "refersTo": "button-forest",
+      "description": "High-trust consultation action button (WhatsApp / verification) in forest-emerald.",
+      "html": "<button type=\"button\" class=\"ds-btn ds-btn-forest\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"/></svg><span>Chat on WhatsApp</span></button>",
+      "css": ".ds-btn-forest { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 20px; border: 1px solid var(--forest, #1c5d3f); border-radius: var(--radius, 3px); background: var(--forest, #1c5d3f); color: var(--ink-on-forest, #fcfbf7); font-family: var(--font-ui, 'Public Sans', sans-serif); font-size: 0.9375rem; font-weight: 600; line-height: 1.2; cursor: pointer; transition: background 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-forest:hover { background: var(--forest-deep, #14452f); border-color: var(--forest-deep, #14452f); } .ds-btn-forest:focus-visible { outline: 2px solid var(--forest, #1c5d3f); outline-offset: 2px; }"
+    },
+    {
+      "name": "7-Tab Dossier Sheet",
+      "kind": "custom",
+      "refersTo": "card-dossier",
+      "description": "Signature archival proof sheet with numbered folder tabs, ruled ledger body, redline proof, and rotated COPE/NDA seal.",
+      "html": "<div class=\"ds-dossier-stack\"><div class=\"ds-dossier-tabs\"><button type=\"button\" class=\"ds-dossier-tab\" aria-selected=\"true\">1</button><button type=\"button\" class=\"ds-dossier-tab\" aria-selected=\"false\">2</button><button type=\"button\" class=\"ds-dossier-tab\" aria-selected=\"false\">3</button></div><div class=\"ds-dossier-sheet\"><div class=\"ds-dossier-head\"><span class=\"ds-dossier-head-title\">MANUSCRIPT REDLINE · IEEE PROOF</span><span class=\"ds-dossier-head-meta\">Tracked changes</span></div><div class=\"ds-dossier-body\"><p class=\"ds-redline\">The proposed architecture <del>got much better accuracy</del> <ins>achieves a 6.2-point macro-F1 gain (p &lt; 0.01)</ins> across five folds.</p></div><div class=\"ds-cope-seal\">COPE ALIGNED<br/>NDA PROTECTED<br/>ZERO AI TRAINING</div></div></div>",
+      "css": ".ds-dossier-stack { position: relative; padding-bottom: 14px; } .ds-dossier-tabs { display: flex; gap: 4px; padding-inline: 12px; margin-bottom: -1px; position: relative; z-index: 2; } .ds-dossier-tab { min-width: 44px; height: 40px; background: var(--linen, #eae4d7); border: 1px solid var(--rule-strong, rgba(23, 22, 20, 0.26)); border-radius: 6px 6px 0 0; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 0.8rem; font-weight: 600; color: var(--ink-2, #444039); cursor: pointer; transition: background 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 160ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-dossier-tab:hover { background: var(--sheet, #fcfbf7); color: var(--ink, #171614); } .ds-dossier-tab[aria-selected='true'] { background: var(--sheet, #fcfbf7); color: var(--ink, #171614); border-bottom-color: var(--sheet, #fcfbf7); transform: translateY(-2px); height: 42px; } .ds-dossier-sheet { position: relative; background: var(--sheet, #fcfbf7); border: 1px solid var(--rule-strong, rgba(23, 22, 20, 0.26)); border-radius: var(--radius, 3px); box-shadow: 0 14px 32px rgba(23, 22, 20, 0.08), 0 2px 6px rgba(23, 22, 20, 0.05); } .ds-dossier-head { display: flex; justify-content: space-between; gap: 12px; padding: 13px 18px; border-bottom: 1px solid var(--rule-strong, rgba(23, 22, 20, 0.26)); } .ds-dossier-head-title { font-family: var(--font-mono, monospace); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink, #171614); } .ds-dossier-head-meta { font-family: var(--font-mono, monospace); font-size: 0.72rem; font-weight: 600; color: var(--forest, #1c5d3f); } .ds-dossier-body { padding: 16px 18px 28px; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 27px, rgba(23, 22, 20, 0.05) 27px, rgba(23, 22, 20, 0.05) 28px); } .ds-redline { font-family: var(--font-display, 'Source Serif 4', Georgia, serif); font-size: 0.975rem; line-height: 1.6; padding: 10px 12px; background: var(--ivory, #f3efe6); border: 1px solid var(--rule, rgba(23, 22, 20, 0.14)); border-radius: 3px; color: var(--ink, #171614); } .ds-redline del { color: var(--vermilion, #b83321); background: rgba(184, 51, 33, 0.09); padding: 0 3px; } .ds-redline ins { color: var(--forest-deep, #14452f); background: rgba(28, 93, 63, 0.09); padding: 0 3px; text-decoration: none; font-weight: 600; } .ds-cope-seal { position: absolute; right: 14px; bottom: 14px; transform: rotate(-4deg); padding: 7px 11px; background: rgba(252, 251, 247, 0.96); border: 2px solid var(--forest, #1c5d3f); outline: 1px solid var(--forest, #1c5d3f); outline-offset: -5px; border-radius: 2px; font-family: var(--font-mono, monospace); font-size: 0.65rem; font-weight: 700; line-height: 1.35; letter-spacing: 0.05em; text-align: center; color: var(--forest, #1c5d3f); }"
+    },
+    {
+      "name": "Featured Package Card",
+      "kind": "card",
+      "refersTo": "card-package-featured",
+      "description": "High-contrast carbon-espresso card reserved for the recommended engagement tier.",
+      "html": "<article class=\"ds-pk-featured\"><header class=\"ds-pk-head\"><h3 class=\"ds-pk-title\">AI/ML Manuscript Readiness</h3><div class=\"ds-pk-meta\"><span>Package 03</span><span class=\"ds-pk-badge\">Recommended</span></div></header><div class=\"ds-pk-fee\"><span class=\"ds-pk-price\">$399</span> <span class=\"ds-pk-range\">to $699 USD</span></div><p class=\"ds-pk-exc\"><b>Scope limits</b> Does not cover full ML experimentation from scratch or guarantee acceptance.</p></article>",
+      "css": ".ds-pk-featured { display: flex; flex-direction: column; gap: 14px; padding: 22px; background: var(--carbon, #171614); color: var(--ink-on-dark, #f3efe6); border: 1px solid var(--carbon, #171614); border-radius: var(--radius, 3px); box-shadow: 0 14px 32px rgba(23, 22, 20, 0.08), 0 2px 6px rgba(23, 22, 20, 0.05); } .ds-pk-head { padding-bottom: 14px; border-bottom: 1px solid rgba(243, 239, 230, 0.28); } .ds-pk-title { font-family: var(--font-display, 'Source Serif 4', Georgia, serif); font-size: 1.25rem; font-weight: 700; line-height: 1.22; margin: 0 0 6px; } .ds-pk-meta { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono, monospace); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-on-dark-3, #a79f90); } .ds-pk-badge { padding: 2px 7px; background: var(--forest, #1c5d3f); color: var(--ink-on-forest, #fcfbf7); border-radius: 2px; font-size: 0.68rem; } .ds-pk-fee { padding: 12px; background: var(--carbon-2, #22201d); border: 1px solid rgba(243, 239, 230, 0.28); border-radius: 3px; } .ds-pk-price { font-family: var(--font-display, serif); font-size: 1.65rem; font-weight: 700; font-variant-numeric: tabular-nums; } .ds-pk-range { font-family: var(--font-mono, monospace); font-size: 0.82rem; color: var(--ink-on-dark-2, #d2cbbd); } .ds-pk-exc { padding: 10px 12px; background: rgba(184, 51, 33, 0.16); border: 1px solid rgba(242, 148, 134, 0.35); border-radius: 3px; font-size: 0.8125rem; color: var(--ink-on-dark-2, #d2cbbd); margin: 0; } .ds-pk-exc b { display: block; margin-bottom: 2px; font-family: var(--font-mono, monospace); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: #ffb3a7; }"
+    },
+    {
+      "name": "Text Input & Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Crisp index-sheet input with strong hairline border and soft forest-emerald focus halo.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-email\" class=\"ds-label\">Professional email</label><input id=\"ds-email\" type=\"email\" class=\"ds-input\" placeholder=\"scholar@university.edu\" /></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; } .ds-label { font-family: var(--font-ui, 'Public Sans', sans-serif); font-size: 0.875rem; font-weight: 600; color: var(--ink, #171614); } .ds-input { width: 100%; min-height: 44px; padding: 10px 12px; background: var(--sheet, #fcfbf7); border: 1px solid var(--rule-strong, rgba(23, 22, 20, 0.26)); border-radius: var(--radius, 3px); font-family: var(--font-ui, 'Public Sans', sans-serif); font-size: 0.9375rem; color: var(--ink, #171614); transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-input::placeholder { color: var(--ink-3, #635d54); } .ds-input:focus { outline: none; border-color: var(--forest, #1c5d3f); box-shadow: 0 0 0 2px var(--forest-soft, rgba(28, 93, 63, 0.09)); }"
+    },
+    {
+      "name": "Sticky Dossier Navigation",
+      "kind": "nav",
+      "refersTo": "header-bar",
+      "description": "Translucent archival ivory header with uppercase wordmark, monospace filing code, underlined links, and compact ink CTA.",
+      "html": "<header class=\"ds-hdr\"><div class=\"ds-hdr-brand\"><span class=\"ds-brand-name\">Stellarox Research</span><span class=\"ds-brand-code\">DOC-SRX-2026</span></div><nav class=\"ds-hdr-nav\"><a href=\"#pricing\">Packages</a><a href=\"#services\">31 Services</a><a href=\"#ethics\">Ethics</a></nav><button type=\"button\" class=\"ds-hdr-cta\">Submit a project</button></header>",
+      "css": ".ds-hdr { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 74px; padding-inline: 24px; background: rgba(243, 239, 230, 0.96); border-bottom: 1px solid var(--rule-strong, rgba(23, 22, 20, 0.26)); } .ds-hdr-brand { display: inline-flex; align-items: center; gap: 12px; } .ds-brand-name { font-family: var(--font-ui, 'Public Sans', sans-serif); font-size: 0.95rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink, #171614); } .ds-brand-code { padding-left: 12px; border-left: 1px solid var(--rule-strong, rgba(23, 22, 20, 0.26)); font-family: var(--font-mono, monospace); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em; color: var(--ink-2, #444039); } .ds-hdr-nav { display: flex; align-items: center; gap: 22px; } .ds-hdr-nav a { font-family: var(--font-ui, sans-serif); font-size: 0.9rem; font-weight: 500; color: var(--ink-2, #444039); text-decoration: none; padding: 6px 0; border-bottom: 1.5px solid transparent; transition: color 160ms, border-color 160ms; } .ds-hdr-nav a:hover, .ds-hdr-nav a:focus-visible { color: var(--ink, #171614); border-bottom-color: var(--forest, #1c5d3f); outline: none; } .ds-hdr-cta { min-height: 38px; padding: 8px 16px; border: 1px solid var(--carbon, #171614); border-radius: 3px; background: var(--carbon, #171614); color: var(--sheet, #fcfbf7); font-family: var(--font-ui, sans-serif); font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background 160ms, border-color 160ms; } .ds-hdr-cta:hover { background: var(--forest, #1c5d3f); border-color: var(--forest, #1c5d3f); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Archival Research Dossier",
+    "overview": "Stellarox Research frames peer-reviewed AI and machine learning research support as a verifiable laboratory and editorial dossier rather than a marketing brochure. Every visual decision evokes physical academic filing: uncoated archival ivory stock, crisp index sheets with subtle ruled ledger lines, hairline borders, numbered tabs, and authoritative serif typography anchored by tabular monospace filing codes.\n\nFull-width contrasting strata—ivory, sheet white, warm linen, deep carbon-espresso, and forest-emerald—organize dense technical services, engagement tiers, and publication ethics into scannable, high-contrast chapters. Color is strictly functional: forest-emerald denotes verification, compliance, and optimal benchmark outcomes, while editorial vermilion is reserved for scope boundaries, inline manuscript deletions, and margin cautions.",
+    "keyCharacteristics": [
+      "Uncoated archival paper hierarchy alternating across five full-width tonal strata (`ivory`, `sheet`, `linen`, `carbon`, `forest`).",
+      "Authoritative serif headlines paired with crisp grotesque UI prose and tabular monospace filing codes, metrics, and fee ranges.",
+      "Tactile paper layering conveyed through stacked-sheet pseudo-elements, 1px hairline rules, and physical folder tabs rather than heavy ambient drop shadows.",
+      "Restraint in accents: forest-emerald signals verification and optimal results; vermilion signals redline deletions and scope limits."
+    ],
+    "rules": [
+      {
+        "name": "The Five-Strata Alternation Rule",
+        "body": "Sections sit on full-width tonal bands (`ivory`, `sheet`, `linen`, `carbon`, `forest`) separated by 1px hairline borders (`rgba(23, 22, 20, 0.14)` on light, `rgba(243, 239, 230, 0.16)` on dark) rather than floating inside boxed page wrappers.",
+        "section": "colors"
+      },
+      {
+        "name": "The Proof-Ink Scarcity Rule",
+        "body": "Forest-emerald is restricted to verification states, interactive focus, and trust strata; vermilion is restricted to scope limits, margin cautions, and redline deletions—never for decorative badges or general brand fills.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Data Rule",
+        "body": "Every figure, price range, epoch tick, F1 percentage, and numbered ledger index (`01`–`08`) uses `JetBrains Mono` (or `Source Serif 4` for display fees) with `font-variant-numeric: tabular-nums` so columns align vertically.",
+        "section": "typography"
+      },
+      {
+        "name": "The Direct Headline Rule",
+        "body": "Hero and section headings open directly with `Source Serif 4` display type—never preceded by eyebrow kickers or category pills above `h1` or `h2`. Uppercase monospace labels belong strictly to filing codes beside the wordmark, aside metadata, and table headers.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper-Stack Depth Rule",
+        "body": "Physical layering in the hero dossier is built with `::before` (`5px, 6px` offset in `linen`) and `::after` (`10px, 12px` offset in `linen-deep`) pseudo-sheets rather than heavy blur shadows, preserving crisp printed edges.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do alternate full-width section strata (`ivory`, `sheet`, `linen`, `carbon`, `forest`) separated by 1px hairline rules so long research pages stay scannable without card overload.",
+      "Do apply `JetBrains Mono` with `font-variant-numeric: tabular-nums` to all pricing ranges, fold indices (`01`–`08`), epoch axes, and filing codes.",
+      "Do preserve `44px` minimum touch targets on primary buttons and form inputs, `2px` forest `:focus-visible` outlines, and `prefers-reduced-motion` instant fallbacks on chart and sheet animations.",
+      "Do reserve vermilion strictly for `<del>` redline proof deletions, scope-limit warnings, FAQ active plus-to-close toggles, and margin cautions."
+    ],
+    "donts": [
+      "Don't place eyebrow kickers or category badges above `h1` or `h2` display headings; open directly with `Source Serif 4` titles.",
+      "Don't replace crisp `3px` archival borders and `1px` hairline rules with rounded pill buttons (`999px` is reserved for the floating WhatsApp chip) or heavy ambient drop shadows.",
+      "Don't invent fabricated testimonials, institutional partner logos, or journal acceptance guarantees; keep illustrative benchmark curves explicitly labeled as illustrative.",
+      "Don't use unstyled raw color accents on dark carbon strata without switching to their accessible dark-surface equivalents (`mint-on-dark` `#7ee0ab` and `vermilion-on-dark` `#ffb3a7`)."
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
+import { SERVICES } from '@/data/catalog';
 import { Icon } from '@/components/Icon';
 
 interface HeaderProps {
@@ -9,10 +9,10 @@ interface HeaderProps {
 }
 
 const LINKS = [
-  { href: '#about', label: 'About' },
   { href: '#pricing', label: 'Packages' },
-  { href: '#services', label: 'Services' },
+  { href: '#services', label: `${SERVICES.length} Services` },
   { href: '#domains', label: 'Domains' },
+  { href: '#ethics', label: 'Ethics' },
   { href: '#faq', label: 'FAQ' },
   { href: '#contact', label: 'Contact' },
 ];
@@ -33,7 +33,6 @@ export function Header({ onOpenModal }: HeaderProps) {
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMenuOpen(false);
     };
-    // The inline nav takes over at this width, so a stale open menu must not linger.
     const desktop = window.matchMedia('(min-width: 960px)');
     const handleResize = () => {
       if (desktop.matches) setMenuOpen(false);
@@ -49,7 +48,6 @@ export function Header({ onOpenModal }: HeaderProps) {
     };
   }, [menuOpen]);
 
-  // A soft shadow separates the bar from the page once it has scrolled.
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
@@ -65,15 +63,9 @@ export function Header({ onOpenModal }: HeaderProps) {
   return (
     <header className={`hdr${scrolled ? ' is-scrolled' : ''}`} ref={headerRef}>
       <div className="wrap hdr-row">
-        <a href="#top" className="brand" aria-label="Stellarox Research and AI, back to top">
-          <Image
-            src="/assets/images/stellarox_logo.png"
-            alt="Stellarox Research and AI"
-            width={825}
-            height={226}
-            priority
-            className="brand-logo"
-          />
+        <a href="#top" className="brand" aria-label="Stellarox Research, back to top">
+          <span className="brand-name">Stellarox Research</span>
+          <span className="brand-code">DOC-SRX-2026</span>
         </a>
 
         <nav className="hdr-nav" aria-label="Main">

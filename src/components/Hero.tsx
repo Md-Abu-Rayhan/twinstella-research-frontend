@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { PACKAGES, SERVICES } from '@/data/catalog';
 import { Icon } from '@/components/Icon';
 
@@ -8,372 +8,481 @@ interface HeroProps {
   onOpenModal: (serviceKey?: string, words?: string) => void;
 }
 
-interface Action {
-  label: string;
-  href?: string;
-  modal?: string;
-}
-
-interface Slide {
+interface StageOption {
   id: string;
-  tab: string;
-  eyebrow: string;
-  title: string;
-  text: string;
-  primary: Action;
-  secondary: Action;
+  label: string;
+  tabIndex: number;
+  serviceKey: string;
+  note: string;
 }
 
-const SLIDES: Slide[] = [
+const STAGES: StageOption[] = [
   {
-    id: 'packages',
-    tab: 'Packages',
-    eyebrow: 'Research and ML advisory',
-    title: 'Rigorous AI and machine learning research support',
-    text: 'Milestone-based research formulation, reproducible experiments and manuscript readiness for academics and scientific teams.',
-    primary: { label: 'Explore packages', href: '#pricing' },
-    secondary: { label: 'Request a written scope', modal: 'manuscript' },
+    id: 'formulation',
+    label: 'Formulation',
+    tabIndex: 1,
+    serviceKey: 'foundation',
+    note: 'Topic scoping, systematic gap assessment, research questions & methodology plan.',
   },
   {
     id: 'experiments',
-    tab: 'ML experiments',
-    eyebrow: 'Technical experimentation · PyTorch and TensorFlow',
-    title: 'Reproducible ML and deep learning experiments',
-    text: 'Controlled dataset preprocessing, comparative baselines, ablation studies and statistical validation, delivered with documented code.',
-    primary: { label: `Browse ${SERVICES.length} services`, href: '#services' },
-    secondary: { label: 'Consult on your dataset', modal: 'experiments' },
+    label: 'ML Experiments',
+    tabIndex: 0,
+    serviceKey: 'experiments',
+    note: 'Reproducible PyTorch/TF baselines, ablations, 5-fold CV & statistical validation.',
   },
   {
-    id: 'publication',
-    tab: 'Manuscripts',
-    eyebrow: 'Publication readiness · IEEE, Springer and Elsevier',
-    title: 'Technical editing and reviewer rebuttal support',
-    text: 'We refine technical clarity, format figures and LaTeX tables to the target venue template, and structure point-by-point reviewer responses.',
-    primary: { label: 'Submit a manuscript', modal: 'manuscript' },
-    secondary: { label: 'View packages', href: '#pricing' },
+    id: 'manuscript',
+    label: 'Manuscript',
+    tabIndex: 2,
+    serviceKey: 'manuscript',
+    note: 'Technical editing, Track Changes redline, LaTeX/IEEE formatting & rebuttal matrix.',
   },
   {
-    id: 'ethics',
-    tab: 'Governance',
-    eyebrow: 'Research integrity · NDA and COPE aligned',
-    title: 'Confidentiality and academic governance',
-    text: 'Unpublished ideas, datasets and code remain your intellectual property under NDA, with no external AI training on client files.',
-    primary: { label: 'Read ethics and scope', href: '#ethics' },
-    secondary: { label: 'Submit safely', modal: 'manuscript' },
+    id: 'collaboration',
+    label: 'Collaboration',
+    tabIndex: 3,
+    serviceKey: 'collaboration',
+    note: 'Multi-stage milestone advisory with NDA, IP protection & documented handover.',
   },
 ];
 
-const SLIDE_MS = 6500;
+// Scale: 80% (bottom, y=100) to 100% (top, y=0) across 11 epochs (0..40).
+const Y_TICKS = ['100', '95', '90', '85', '80'];
+const GRID_Y = [0, 25, 50, 75, 100];
 
-function ArtCard({ title, meta, children }: { title: string; meta: string; children: ReactNode }) {
+const SERIES = [
+  {
+    id: 'best',
+    label: 'Dual-Stream',
+    value: '94.6% F1',
+    endY: 27,
+    d: 'M0,97 L10,73 L20,54 L30,43 L40,37 L50,33.5 L60,31 L70,29.5 L80,28.5 L90,27.5 L100,27',
+    className: 'chart-path chart-path-best',
+  },
+  {
+    id: 'mid',
+    label: 'Ablation',
+    value: '91.1%',
+    endY: 44.5,
+    d: 'M0,98 L10,84 L20,71 L30,62 L40,55.5 L50,51.5 L60,49 L70,47 L80,46 L90,45 L100,44.5',
+    className: 'chart-path chart-path-mid',
+  },
+  {
+    id: 'base',
+    label: 'ResNet-50',
+    value: '88.4%',
+    endY: 58,
+    d: 'M0,99 L10,90 L20,81 L30,74.5 L40,69.5 L50,65.5 L60,63 L70,61 L80,59.5 L90,58.5 L100,58',
+    className: 'chart-path chart-path-base',
+  },
+];
+
+function AblationChartTab({ animate }: { animate: boolean }) {
   return (
-    <div className="art">
-      <div className="art-head">
-        <span className="art-title">{title}</span>
-        <span className="art-meta">{meta}</span>
+    <>
+      <div
+        className="chart-wrap"
+        role="img"
+        aria-label="40-epoch validation macro-F1 curve from 80% to 100% under 5-fold CV (illustrative benchmark): Dual-Stream reaches 94.6%, Ablation 91.1%, and ResNet-50 baseline 88.4%."
+      >
+        <div className="chart-y-title" aria-hidden="true">
+          F1 (%)
+        </div>
+        <div className="chart-y-axis">
+          {Y_TICKS.map((tick) => (
+            <span key={tick}>{tick}</span>
+          ))}
+        </div>
+        <div className="chart-canvas">
+          <svg
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            className={animate ? 'chart-svg is-drawing' : 'chart-svg'}
+          >
+            {GRID_Y.map((y) => (
+              <line key={y} x1="0" x2="100" y1={y} y2={y} className="chart-grid-line" />
+            ))}
+            {SERIES.map((line) => (
+              <path key={line.id} d={line.d} className={line.className} />
+            ))}
+          </svg>
+          {SERIES.map((line) => (
+            <span
+              key={line.id}
+              className={`chart-endpoint chart-endpoint-${line.id}`}
+              style={{ top: `${line.endY}%` }}
+            />
+          ))}
+        </div>
+        <div className="chart-callouts">
+          {SERIES.map((line) => (
+            <div
+              key={line.id}
+              className={`chart-callout chart-callout-${line.id}`}
+              style={{ top: `${line.endY}%` }}
+            >
+              <span className="chart-callout-name">{line.label}</span>
+              <span className="chart-callout-val">{line.value}</span>
+            </div>
+          ))}
+        </div>
+        <div className="chart-x-axis">
+          <span>0</span>
+          <span>10</span>
+          <span>20</span>
+          <span>30</span>
+          <span>40 Epochs</span>
+        </div>
       </div>
-      {children}
-    </div>
+
+      <p className="chart-caption">
+        Seed 42 · 5-fold CV · p &lt; 0.01 vs ResNet-50 baseline
+      </p>
+    </>
   );
 }
 
-function PackagesArt() {
-  return (
-    <ArtCard title="Engagement packages" meta="USD · milestone based">
-      <ul className="art-rows">
+interface DossierTab {
+  num: number;
+  shortName: string;
+  headerTitle: string;
+  headerMeta: string;
+  render: (animate: boolean) => ReactNode;
+}
+
+const DOSSIER_TABS: DossierTab[] = [
+  {
+    num: 1,
+    shortName: 'Ablation & CV',
+    headerTitle: 'EXPERIMENT & INTEGRITY DOSSIER · SEED 42 · 5-FOLD CV',
+    headerMeta: 'Illustrative benchmark',
+    render: (animate) => <AblationChartTab animate={animate} />,
+  },
+  {
+    num: 2,
+    shortName: 'Milestone Tiers',
+    headerTitle: 'ENGAGEMENT PACKAGES · MILESTONE INDEX',
+    headerMeta: 'USD · BDT approx.',
+    render: () => (
+      <ul className="dossier-list">
         {PACKAGES.map((pkg) => (
           <li key={pkg.num}>
-            <span className="art-label">{pkg.title}</span>
-            <span className="art-value">
+            <div>
+              <strong>{pkg.title}</strong>
+              <div className="dossier-sub">{pkg.bdtNote}</div>
+            </div>
+            <span className="mono">
               {pkg.priceStart}–{pkg.priceEnd.replace(/^to /, '').replace(' USD', '')}
             </span>
           </li>
         ))}
       </ul>
-      <p className="art-foot">
-        Every project starts with a written feasibility review before billing
-      </p>
-    </ArtCard>
-  );
-}
-
-// Plot area is 0–100 on both axes: x is epoch 0–40, y is macro-F1 95 (top) to 80 (bottom).
-const GRID_LINES = [0, 33.33, 66.67, 100];
-const Y_TICKS = [
-  { label: '95', top: 0 },
-  { label: '90', top: 33.33 },
-  { label: '85', top: 66.67 },
-  { label: '80', top: 100 },
-];
-
-function ExperimentsArt() {
-  return (
-    <ArtCard title="Model convergence and ablation" meta="Seed 42 · 5-fold CV">
-      <div
-        className="art-body"
-        role="img"
-        aria-label="Validation macro-F1 over 40 epochs: the proposed dual-stream model reaches 94.6, the ablation 91.1 and the ResNet-50 baseline 88.4."
-      >
-        <div className="chart">
-          <div className="chart-y">
-            {Y_TICKS.map((tick) => (
-              <span key={tick.label} style={{ top: `${tick.top}%` }}>
-                {tick.label}
-              </span>
-            ))}
-          </div>
-          <div className="chart-plot">
-            <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-              {GRID_LINES.map((y) => (
-                <line key={y} x1="0" x2="100" y1={y} y2={y} className="chart-grid" />
-              ))}
-              <path d="M0,90 C22,72 52,49 100,44" className="chart-line is-base" />
-              <path d="M0,86.7 C18,60 48,31 100,26" className="chart-line is-ablation" />
-              <path d="M0,83.3 C14,42 40,7 100,2.67" className="chart-line is-best" />
-            </svg>
-            <span className="chart-dot" style={{ top: '2.67%' }} />
-          </div>
-          <div className="chart-x">
-            <span>0</span>
-            <span>10</span>
-            <span>20</span>
-            <span>30</span>
-            <span>40 epochs</span>
-          </div>
-        </div>
-      </div>
-      <ul className="art-rows">
-        <li className="is-key">
-          <span className="art-label">
-            <span className="dot" />
-            Proposed dual-stream
-          </span>
-          <span className="art-value">94.6% F1 · p &lt; 0.01</span>
-        </li>
-        <li>
-          <span className="art-label">
-            <span className="dot dot-mid" />
-            Ablation, no attention
-          </span>
-          <span className="art-value">91.1% F1</span>
-        </li>
-        <li>
-          <span className="art-label">
-            <span className="dot dot-low" />
-            Baseline, ResNet-50
-          </span>
-          <span className="art-value">88.4% F1</span>
-        </li>
-      </ul>
-    </ArtCard>
-  );
-}
-
-function PublicationArt() {
-  return (
-    <ArtCard title="Manuscript redline" meta="IEEE template · tracked changes">
-      <div className="art-body">
-        <p className="art-prose">
-          <b>Abstract.</b> The proposed architecture{' '}
+    ),
+  },
+  {
+    num: 3,
+    shortName: 'Manuscript Redline',
+    headerTitle: 'MANUSCRIPT REDLINE · IEEE TEMPLATE PROOF',
+    headerMeta: 'Tracked changes',
+    render: () => (
+      <>
+        <p className="redline-excerpt">
+          <strong>Abstract.</strong> The proposed architecture{' '}
           <del>got much better accuracy than others</del>{' '}
           <ins>
-            achieves a 6.2-point macro-F1 gain over the ResNet-50 baseline (<i>p</i> &lt; 0.01)
+            achieves a 6.2-point macro-F1 gain over the ResNet-50 baseline (p &lt; 0.01)
           </ins>{' '}
           across five cross-validation folds under identical compute budgets.
         </p>
-        <p className="art-note">
-          <b>Language editor</b>
-          State the metric, the margin and the test
-        </p>
-      </div>
-      <ul className="art-rows">
+        <ul className="dossier-list">
+          <li>
+            <strong>LaTeX &amp; BibTeX compliance</strong>
+            <span className="mono">Checked</span>
+          </li>
+          <li>
+            <strong>300+ DPI figures &amp; IEEE tables</strong>
+            <span className="mono">Venue ready</span>
+          </li>
+          <li>
+            <strong>Point-by-point rebuttal matrix</strong>
+            <span className="mono">1 revision round</span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    num: 4,
+    shortName: 'COPE & NDA',
+    headerTitle: 'CONFIDENTIALITY & GOVERNANCE LEDGER',
+    headerMeta: 'Signed NDA upfront',
+    render: () => (
+      <ul className="dossier-list">
         <li>
-          <span className="art-label">LaTeX and BibTeX compliance</span>
-          <span className="art-value">Checked</span>
+          <strong>Client intellectual property &amp; authorship</strong>
+          <span className="mono">100% retained</span>
         </li>
         <li>
-          <span className="art-label">Figures and tables</span>
-          <span className="art-value">Venue format</span>
+          <strong>External AI training on client files</strong>
+          <span className="mono">Prohibited</span>
         </li>
-        <li className="is-key">
-          <span className="art-label">Reviewer response matrix</span>
-          <span className="art-value">1 revision round</span>
+        <li>
+          <strong>Data fabrication or metric manipulation</strong>
+          <span className="mono">Zero tolerance</span>
+        </li>
+        <li>
+          <strong>Written scope, timeline &amp; milestones</strong>
+          <span className="mono">Before billing</span>
         </li>
       </ul>
-    </ArtCard>
-  );
-}
-
-const GOVERNANCE = [
-  { label: 'Client intellectual property', value: '100% retained' },
-  { label: 'External AI training on client files', value: 'Prohibited' },
-  { label: 'Data fabrication or falsification', value: 'Zero tolerance' },
-  { label: 'Scope, cost and milestones', value: 'Agreed in writing' },
+    ),
+  },
+  {
+    num: 5,
+    shortName: 'Target Venues',
+    headerTitle: 'PUBLISHER & INDEXER FORMATTING STANDARDS',
+    headerMeta: 'LaTeX & Word',
+    render: () => (
+      <>
+        <ul className="dossier-tags">
+          <li>IEEE Xplore</li>
+          <li>Springer LNCS / CCIS</li>
+          <li>Elsevier ScienceDirect</li>
+          <li>ACM Digital Library</li>
+          <li>Scopus</li>
+          <li>Web of Science</li>
+          <li>PubMed / MEDLINE</li>
+        </ul>
+        <ul className="dossier-list">
+          <li>
+            <strong>Double-blind anonymization &amp; page limits</strong>
+            <span className="mono">Audited</span>
+          </li>
+          <li>
+            <strong>Overleaf .tex &amp; Track Changes .docx</strong>
+            <span className="mono">Supported</span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    num: 6,
+    shortName: 'Modeling Suite',
+    headerTitle: 'FRAMEWORKS & STATISTICAL PACKAGES',
+    headerMeta: 'Seed-fixed code',
+    render: () => (
+      <>
+        <ul className="dossier-tags">
+          <li>PyTorch</li>
+          <li>TensorFlow / Keras</li>
+          <li>Hugging Face</li>
+          <li>Scikit-learn</li>
+          <li>Pandas / SciPy</li>
+          <li>R &amp; RStudio</li>
+          <li>IBM SPSS</li>
+          <li>Stata</li>
+          <li>MATLAB</li>
+          <li>CUDA GPU</li>
+        </ul>
+        <ul className="dossier-list">
+          <li>
+            <strong>SHAP / LIME interpretability &amp; t-test / ANOVA</strong>
+            <span className="mono">Documented</span>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    num: 7,
+    shortName: 'Payment & Desk',
+    headerTitle: 'INTERNATIONAL & BANGLADESH SETTLEMENT',
+    headerMeta: '24/7 Dhaka & global',
+    render: () => (
+      <ul className="dossier-list">
+        <li>
+          <strong>International USD billing</strong>
+          <span className="mono">Wise · Payoneer · Wire · Card</span>
+        </li>
+        <li>
+          <strong>Bangladesh BDT billing</strong>
+          <span className="mono">Bank · bKash · Nagad</span>
+        </li>
+        <li>
+          <strong>Initial feasibility assessment</strong>
+          <span className="mono">Written scope upfront</span>
+        </li>
+        <li>
+          <strong>Direct consultation desk</strong>
+          <span className="mono">WhatsApp &amp; Email</span>
+        </li>
+      </ul>
+    ),
+  },
 ];
 
-function EthicsArt() {
-  return (
-    <ArtCard title="Confidentiality and governance" meta="NDA before any file access">
-      <ul className="art-rows art-rows-check">
-        {GOVERNANCE.map((row) => (
-          <li key={row.label}>
-            <span className="art-label">
-              <Icon name="shield" size={18} />
-              {row.label}
-            </span>
-            <span className="art-value">{row.value}</span>
-          </li>
-        ))}
-      </ul>
-      <p className="art-foot">Aligned with COPE guidance on author support</p>
-    </ArtCard>
-  );
-}
-
-const ART: Record<string, ReactNode> = {
-  packages: <PackagesArt />,
-  experiments: <ExperimentsArt />,
-  publication: <PublicationArt />,
-  ethics: <EthicsArt />,
-};
-
 export function Hero({ onOpenModal }: HeroProps) {
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const touchStart = useRef<{ x: number; y: number } | null>(null);
-  const count = SLIDES.length;
+  const [activeTab, setActiveTab] = useState(0);
+  const [activeStage, setActiveStage] = useState<StageOption>(STAGES[1]);
+  const [drawNonce, setDrawNonce] = useState(0);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  const go = (step: number) => setActive((prev) => (prev + step + count) % count);
+  const selectTab = (index: number, focusTab = false) => {
+    setActiveTab(index);
+    setDrawNonce((n) => n + 1);
+    if (focusTab) {
+      tabRefs.current[index]?.focus();
+    }
+  };
 
-  // The timer restarts whenever the slide changes, so a manual move gets a full interval.
-  useEffect(() => {
-    if (paused) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const timer = window.setTimeout(() => setActive((prev) => (prev + 1) % count), SLIDE_MS);
-    return () => window.clearTimeout(timer);
-  }, [active, paused, count]);
+  const handleStageSelect = (stage: StageOption) => {
+    setActiveStage(stage);
+    selectTab(stage.tabIndex);
+  };
 
-  const renderAction = (action: Action, className: string) =>
-    action.href ? (
-      <a href={action.href} className={className}>
-        {action.label}
-      </a>
-    ) : (
-      <button type="button" className={className} onClick={() => onOpenModal(action.modal)}>
-        {action.label}
-      </button>
-    );
+  const handleTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>, idx: number) => {
+    const last = DOSSIER_TABS.length - 1;
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      selectTab(idx === last ? 0 : idx + 1, true);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      selectTab(idx === 0 ? last : idx - 1, true);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      selectTab(0, true);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      selectTab(last, true);
+    }
+  };
+
+  const currentTab = DOSSIER_TABS[activeTab];
 
   return (
-    <section
-      className="hero"
-      id="top"
-      aria-roledescription="carousel"
-      aria-label="What Stellarox Research does"
-      onPointerEnter={(e) => {
-        if (e.pointerType === 'mouse') setPaused(true);
-      }}
-      onPointerLeave={(e) => {
-        if (e.pointerType === 'mouse') setPaused(false);
-      }}
-      onFocus={() => setPaused(true)}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPaused(false);
-      }}
-      onTouchStart={(e) => {
-        const touch = e.touches[0];
-        touchStart.current = { x: touch.clientX, y: touch.clientY };
-      }}
-      onTouchEnd={(e) => {
-        const start = touchStart.current;
-        touchStart.current = null;
-        if (!start) return;
-        const touch = e.changedTouches[0];
-        const dx = touch.clientX - start.x;
-        const dy = touch.clientY - start.y;
-        // A sideways swipe, not a scroll.
-        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
-      }}
-    >
-      <div className="wrap">
-        <div className="hero-slides">
-          {SLIDES.map((slide, idx) => {
-            const isActive = idx === active;
-            const Heading = idx === 0 ? 'h1' : 'h2';
-            return (
-              <div
-                key={slide.id}
-                id={`hero-slide-${slide.id}`}
-                className={`hero-slide${isActive ? ' is-active' : ''}`}
-                role="tabpanel"
-                aria-roledescription="slide"
-                aria-label={`${idx + 1} of ${count}: ${slide.tab}`}
-                inert={!isActive}
-              >
-                <div className="hero-copy">
-                  <p className="hero-eyebrow">{slide.eyebrow}</p>
-                  <Heading className="hero-title">{slide.title}</Heading>
-                  <p className="hero-sub">{slide.text}</p>
-                  <div className="hero-actions">
-                    {renderAction(slide.primary, 'btn btn-ink')}
-                    {renderAction(slide.secondary, 'btn btn-ghost')}
-                  </div>
-                </div>
-                <div className="hero-visual">{ART[slide.id]}</div>
+    <section className="hero" id="top" aria-label="Stellarox Research overview and dossier">
+      <div className="wrap hero-main">
+        <div className="hero-grid">
+          <div className="hero-copy">
+            <h1 className="hero-title">Rigorous AI research &amp; manuscript support</h1>
+            <p className="hero-sub">
+              Reproducible PyTorch and TensorFlow experiments, rigorous statistical validation, and
+              IEEE, Springer, and Elsevier readiness.
+            </p>
+
+            <div className="stage-bar">
+              <span className="stage-label">Research Stage:</span>
+              <div className="stage-group" role="group" aria-label="Select research stage">
+                {STAGES.map((stage) => (
+                  <button
+                    key={stage.id}
+                    type="button"
+                    className="stage-btn"
+                    aria-pressed={activeStage.id === stage.id}
+                    onClick={() => handleStageSelect(stage)}
+                  >
+                    {stage.label}
+                  </button>
+                ))}
               </div>
-            );
-          })}
+            </div>
+
+            <div className="hero-actions">
+              <button
+                type="button"
+                className="btn btn-ink"
+                onClick={() => onOpenModal(activeStage.serviceKey)}
+              >
+                Request written scope
+              </button>
+              <a href="#services" className="btn btn-soft">
+                Browse {SERVICES.length} services
+              </a>
+            </div>
+
+            <p className="hero-stage-note">{activeStage.note}</p>
+          </div>
+
+          <div className="dossier-stack">
+            <div className="dossier-tabs" role="tablist" aria-label="Dossier reference sheets">
+              {DOSSIER_TABS.map((tab, idx) => {
+                const isSelected = activeTab === idx;
+                return (
+                  <button
+                    key={tab.num}
+                    ref={(el) => {
+                      tabRefs.current[idx] = el;
+                    }}
+                    type="button"
+                    role="tab"
+                    id={`dossier-tab-${tab.num}`}
+                    tabIndex={isSelected ? 0 : -1}
+                    aria-selected={isSelected}
+                    aria-controls="dossier-panel"
+                    aria-label={`Sheet ${tab.num}: ${tab.shortName}`}
+                    className="dossier-tab"
+                    onClick={() => selectTab(idx)}
+                    onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                  >
+                    {tab.num}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div
+              className="dossier-sheet"
+              id="dossier-panel"
+              role="tabpanel"
+              aria-labelledby={`dossier-tab-${currentTab.num}`}
+            >
+              <div className="dossier-head">
+                <span className="dossier-head-title">{currentTab.headerTitle}</span>
+                <span className="dossier-head-tabname">{currentTab.headerMeta}</span>
+              </div>
+
+              <div className="dossier-body" key={`${currentTab.num}-${drawNonce}`}>
+                {currentTab.render(drawNonce > 0)}
+              </div>
+
+              <div className="cope-seal" aria-label="COPE aligned, NDA protected, zero external AI training">
+                COPE ALIGNED
+                <br />
+                NDA PROTECTED
+                <br />
+                ZERO AI TRAINING
+              </div>
+            </div>
+
+            <p className="redline-margin">
+              <Icon name="shield" size={15} />
+              <span>No acceptance guarantees · Compute disclosed upfront</span>
+            </p>
+          </div>
         </div>
+      </div>
 
-        <div className="hero-bar">
-          <div className="hero-tabs" role="tablist" aria-label="Slides">
-            {SLIDES.map((slide, idx) => {
-              const isActive = idx === active;
-              return (
+      <div className="hero-fold" aria-label="Engagement packages summary">
+        <div className="wrap" style={{ paddingInline: 0 }}>
+          <ul className="hero-fold-grid">
+            {PACKAGES.map((pkg, idx) => (
+              <li key={pkg.num} className="hero-fold-item">
                 <button
-                  key={slide.id}
                   type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-controls={`hero-slide-${slide.id}`}
-                  className={`hero-tab${isActive ? ' is-active' : ''}`}
-                  onClick={() => setActive(idx)}
+                  className="hero-fold-btn"
+                  onClick={() => onOpenModal(pkg.serviceKey)}
                 >
-                  <span className="hero-tab-track" aria-hidden="true">
-                    {isActive && (
-                      <span
-                        key={`${active}-${paused}`}
-                        className={`hero-tab-fill${paused ? ' is-paused' : ''}`}
-                      />
-                    )}
+                  <span className="hero-fold-num">0{idx + 1}</span>
+                  <span className="hero-fold-title">{pkg.title}</span>
+                  <span className="hero-fold-price">
+                    {pkg.priceStart}–{pkg.priceEnd.replace(/^to /, '').replace(' USD', '')}
                   </span>
-                  <span className="hero-tab-num" aria-hidden="true">
-                    {idx + 1}
-                  </span>
-                  <span className="hero-tab-name">{slide.tab}</span>
                 </button>
-              );
-            })}
-          </div>
-
-          <div className="hero-arrows">
-            <button
-              type="button"
-              className="hero-arrow"
-              aria-label="Previous slide"
-              onClick={() => go(-1)}
-            >
-              <Icon name="chevron-left" />
-            </button>
-            <button
-              type="button"
-              className="hero-arrow"
-              aria-label="Next slide"
-              onClick={() => go(1)}
-            >
-              <Icon name="chevron-right" />
-            </button>
-          </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

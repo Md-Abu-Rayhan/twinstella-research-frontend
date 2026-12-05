@@ -78,6 +78,7 @@ export function ServiceCatalogue({ onOpenModal }: ServiceCatalogueProps) {
       id="services"
       title="Service catalogue"
       layout="stack"
+      tone="linen"
       note={`${SERVICES.length} individually scoped services covering research development, technical experimentation, manuscript improvement and publication readiness`}
     >
       <div className="tabs" role="group" aria-label="Filter services by category">
@@ -108,7 +109,7 @@ export function ServiceCatalogue({ onOpenModal }: ServiceCatalogueProps) {
         </div>
 
         {/* Keyed by filter, so a new category fades in instead of snapping. */}
-        <ul className="svc-list" key={filter}>
+        <ul className={`svc-list${collapsed ? ' svc-list-collapsed' : ''}`} key={filter}>
           {visibleCategories.map((cat) => (
             <Fragment key={cat.key}>
               {filter === 'all' && <li className="svc-group">{cat.label}</li>}

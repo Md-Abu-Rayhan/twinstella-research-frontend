@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import Image from 'next/image';
 import { FAQS } from '@/data/catalog';
 import { CONTACT, whatsappLink } from '@/data/contact';
 import { Icon } from '@/components/Icon';
@@ -84,7 +83,7 @@ export function ContactSection({ onShowToast }: ContactSectionProps) {
     <Section
       id="contact"
       title="Send a research inquiry"
-      tone="tint"
+      tone="sheet"
       note="Share your project details for a written scope assessment and consultation"
       aside={
         <div className="sec-aside">
@@ -133,7 +132,7 @@ export function ContactSection({ onShowToast }: ContactSectionProps) {
             href={CONTACT.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-wa contact-wa"
+            className="btn contact-wa"
           >
             <Icon name="chat" />
             Chat on WhatsApp
@@ -350,12 +349,15 @@ export function Footer() {
         <div className="ftr-grid">
           <div className="ftr-brand">
             <a href="#top" className="ftr-logo" aria-label="Stellarox Research and AI, back to top">
-              <Image
-                src="/assets/images/stellarox_logo.png"
-                alt="Stellarox Research and AI"
-                width={825}
-                height={226}
-              />
+              <span className="brand-name" style={{ color: 'var(--ink-on-dark)' }}>
+                Stellarox Research
+              </span>
+              <span
+                className="brand-code"
+                style={{ color: 'var(--ink-on-dark-3)', borderLeftColor: 'var(--rule-dark-strong)' }}
+              >
+                DOC-SRX-2026
+              </span>
             </a>
             <p>
               Specialized AI and machine learning research support for researchers, academics
