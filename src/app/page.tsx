@@ -2,7 +2,7 @@
 
 import { useCallback, useRef, useState } from 'react';
 import { TopNoticeBar, Header } from '@/components/Header';
-import { HeroCalculator } from '@/components/HeroCalculator';
+import { Hero } from '@/components/Hero';
 import {
   ComplianceStrip,
   MetricsStrip,
@@ -46,7 +46,7 @@ export default function HomePage() {
       <Header onOpenModal={handleOpenModal} />
 
       <main>
-        <HeroCalculator onOpenModal={handleOpenModal} />
+        <Hero onOpenModal={handleOpenModal} />
         <ComplianceStrip />
         <MetricsStrip />
         <AboutSection />
