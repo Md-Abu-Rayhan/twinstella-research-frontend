@@ -295,6 +295,15 @@ export function Hero({ onOpenModal }: HeroProps) {
         if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
       }}
     >
+      <button
+        type="button"
+        className="hero-side-arrow hero-side-arrow-prev"
+        aria-label="Previous slide"
+        onClick={() => go(-1)}
+      >
+        <Icon name="chevron-left" />
+      </button>
+
       <div className="wrap">
         <div className="hero-slides">
           {SLIDES.map((slide, idx) => {
@@ -325,8 +334,17 @@ export function Hero({ onOpenModal }: HeroProps) {
           })}
         </div>
 
-        <div className="hero-bar">
-          <div className="hero-tabs" role="tablist" aria-label="Slides">
+        <div className="hero-carousel-controls">
+          <button
+            type="button"
+            className="hero-arrow hero-mobile-arrow"
+            aria-label="Previous slide"
+            onClick={() => go(-1)}
+          >
+            <Icon name="chevron-left" />
+          </button>
+
+          <div className="hero-dots" role="tablist" aria-label="Slides">
             {SLIDES.map((slide, idx) => {
               const isActive = idx === active;
               return (
@@ -335,47 +353,34 @@ export function Hero({ onOpenModal }: HeroProps) {
                   type="button"
                   role="tab"
                   aria-selected={isActive}
+                  aria-label={`Slide ${idx + 1}`}
                   aria-controls={`hero-slide-${slide.id}`}
-                  className={`hero-tab${isActive ? ' is-active' : ''}`}
+                  className={`hero-dot${isActive ? ' is-active' : ''}`}
                   onClick={() => setActive(idx)}
-                >
-                  <span className="hero-tab-track" aria-hidden="true">
-                    {isActive && (
-                      <span
-                        key={`${active}-${paused}`}
-                        className={`hero-tab-fill${paused ? ' is-paused' : ''}`}
-                      />
-                    )}
-                  </span>
-                  <span className="hero-tab-num" aria-hidden="true">
-                    {idx + 1}
-                  </span>
-                  <span className="hero-tab-name">{slide.tab}</span>
-                </button>
+                />
               );
             })}
           </div>
 
-          <div className="hero-arrows">
-            <button
-              type="button"
-              className="hero-arrow"
-              aria-label="Previous slide"
-              onClick={() => go(-1)}
-            >
-              <Icon name="chevron-left" />
-            </button>
-            <button
-              type="button"
-              className="hero-arrow"
-              aria-label="Next slide"
-              onClick={() => go(1)}
-            >
-              <Icon name="chevron-right" />
-            </button>
-          </div>
+          <button
+            type="button"
+            className="hero-arrow hero-mobile-arrow"
+            aria-label="Next slide"
+            onClick={() => go(1)}
+          >
+            <Icon name="chevron-right" />
+          </button>
         </div>
       </div>
+
+      <button
+        type="button"
+        className="hero-side-arrow hero-side-arrow-next"
+        aria-label="Next slide"
+        onClick={() => go(1)}
+      >
+        <Icon name="chevron-right" />
+      </button>
     </section>
   );
 }

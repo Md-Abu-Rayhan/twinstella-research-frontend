@@ -489,8 +489,9 @@ a:focus-visible {
    Hero carousel
    ========================================================================== */
 .hero {
+  position: relative;
   overflow: hidden;
-  /* One navy, shifting a step darker toward the tabs */
+  /* One navy, shifting a step darker toward the bottom */
   background: linear-gradient(180deg, #0b2a5c 0%, #061734 100%) var(--navy);
   color: #c0d0e8;
   touch-action: pan-y;
@@ -613,12 +614,85 @@ a:focus-visible {
   margin-top: 28px;
 }
 
-.hero-bar {
+.hero-carousel-controls {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 16px;
-  margin-top: 32px;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 20px 0 28px;
+}
+
+.hero-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.hero-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.28);
+  cursor: pointer;
+  transition: width var(--fast) var(--ease), background-color var(--fast) var(--ease);
+}
+
+.hero-dot.is-active {
+  width: 26px;
+  background-color: var(--sky);
+}
+
+.hero-side-arrow {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .hero .wrap {
+    padding-inline: 72px;
+  }
+
+  .hero-mobile-arrow {
+    display: none;
+  }
+
+  .hero-carousel-controls {
+    padding: 0 0 28px;
+  }
+
+  .hero-side-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    display: inline-grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    background: rgba(7, 27, 61, 0.55);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    cursor: pointer;
+    transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease), transform var(--fast) var(--ease);
+  }
+
+  .hero-side-arrow:hover {
+    background-color: rgba(0, 112, 240, 0.35);
+    border-color: rgba(255, 255, 255, 0.6);
+  }
+
+  .hero-side-arrow-prev {
+    left: 20px;
+  }
+
+  .hero-side-arrow-next {
+    right: 20px;
+  }
 }
 
 .hero-tabs {
