@@ -650,13 +650,9 @@ a:focus-visible {
   display: none;
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
   .hero .wrap {
     padding-inline: 72px;
-  }
-
-  .hero-mobile-arrow {
-    display: none;
   }
 
   .hero-carousel-controls {

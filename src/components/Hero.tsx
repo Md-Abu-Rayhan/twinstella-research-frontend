@@ -335,15 +335,6 @@ export function Hero({ onOpenModal }: HeroProps) {
         </div>
 
         <div className="hero-carousel-controls">
-          <button
-            type="button"
-            className="hero-arrow hero-mobile-arrow"
-            aria-label="Previous slide"
-            onClick={() => go(-1)}
-          >
-            <Icon name="chevron-left" />
-          </button>
-
           <div className="hero-dots" role="tablist" aria-label="Slides">
             {SLIDES.map((slide, idx) => {
               const isActive = idx === active;
@@ -361,15 +352,6 @@ export function Hero({ onOpenModal }: HeroProps) {
               );
             })}
           </div>
-
-          <button
-            type="button"
-            className="hero-arrow hero-mobile-arrow"
-            aria-label="Next slide"
-            onClick={() => go(1)}
-          >
-            <Icon name="chevron-right" />
-          </button>
         </div>
       </div>
 
