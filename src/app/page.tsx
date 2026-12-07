@@ -5,14 +5,12 @@ import { TopNoticeBar, Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
 import {
   ComplianceStrip,
-  MetricsStrip,
   AiDomains,
   EthicsSection,
-  TechnicalSuite,
   WorkflowSection,
 } from '@/components/DomainAndEthics';
 import { PricingPackages } from '@/components/PricingPackages';
-import { AboutSection, WhyStellaroxSection } from '@/components/AboutSection';
+import { AboutSection } from '@/components/AboutSection';
 import { ServiceCatalogue } from '@/components/ServiceCatalogue';
 import { FaqSection, ContactSection, Footer } from '@/components/FaqAndContact';
 import { ProjectModal, FloatingWhatsapp, ToastBar } from '@/components/ProjectModal';
@@ -48,14 +46,11 @@ export default function HomePage() {
       <main>
         <Hero onOpenModal={handleOpenModal} />
         <ComplianceStrip />
-        <MetricsStrip />
         <AboutSection />
-        <WhyStellaroxSection />
         <PricingPackages onOpenModal={handleOpenModal} />
         <ServiceCatalogue onOpenModal={handleOpenModal} />
         <AiDomains />
         <EthicsSection />
-        <TechnicalSuite onOpenModal={handleOpenModal} />
         <WorkflowSection />
         <FaqSection />
         <ContactSection onShowToast={handleShowToast} />

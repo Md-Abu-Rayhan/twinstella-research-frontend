@@ -57,7 +57,7 @@ export function AiDomains() {
         </Reveal>
 
         <div className="domains-directory-grid">
-          {AI_DOMAINS.map((domain, idx) => (
+          {AI_DOMAINS.slice(0, 6).map((domain, idx) => (
             <div key={domain.title} className="domain-entry-row">
               <div className="domain-icon-circle">
                 <i className={`${domain.icon}`} />
