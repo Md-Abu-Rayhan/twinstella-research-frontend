@@ -4,7 +4,6 @@ export interface PackageTier {
   target: string;
   priceStart: string;
   priceEnd: string;
-  bdtNote: string;
   inclusions: string[];
   exclusions: string;
   serviceKey: string;
@@ -15,12 +14,11 @@ export interface PackageTier {
 
 export const PACKAGES: PackageTier[] = [
   {
-    num: 'Package 01',
-    title: 'AI Research Foundation',
+    num: 'Package 1',
+    title: 'AI research foundation',
     target: 'Early-stage AI/ML idea; needs a stronger research plan',
     priceStart: '$199',
-    priceEnd: '– $299 USD',
-    bdtNote: 'Approx. ৳26,900 BDT',
+    priceEnd: 'to $299 USD',
     inclusions: [
       'One research topic refinement session or written review',
       'Initial research gap assessment (agreed search scope)',
@@ -31,15 +29,14 @@ export const PACKAGES: PackageTier[] = [
     exclusions:
       'Does not include a full systematic review, full proposal writing, data collection or a guarantee that a topic is novel.',
     serviceKey: 'foundation',
-    ctaLabel: 'Request Package 1',
+    ctaLabel: 'Request package 1',
   },
   {
-    num: 'Package 02',
-    title: 'ML Experiment Support',
+    num: 'Package 2',
+    title: 'ML experiment support',
     target: 'Researchers planning, evaluating or interpreting ML experiments',
     priceStart: '$499',
-    priceEnd: '– $899 USD',
-    bdtNote: 'Approx. ৳67,400 BDT',
+    priceEnd: 'to $899 USD',
     inclusions: [
       'Dataset assessment within an agreed size and format',
       'Preprocessing recommendations or scoped workflow',
@@ -50,15 +47,14 @@ export const PACKAGES: PackageTier[] = [
     exclusions:
       'Coding/implementation, large-scale tuning, GPU costs and additional models are separately scoped unless explicitly listed in quote.',
     serviceKey: 'experiments',
-    ctaLabel: 'Request Package 2',
+    ctaLabel: 'Request package 2',
   },
   {
-    num: 'Package 03',
-    title: 'AI/ML Manuscript Readiness',
+    num: 'Package 3',
+    title: 'AI/ML manuscript readiness',
     target: 'Authors with completed research preparing for submission',
     priceStart: '$399',
-    priceEnd: '– $699 USD',
-    bdtNote: 'Approx. ৳53,900 BDT',
+    priceEnd: 'to $699 USD',
     inclusions: [
       "Technical & structural review of author's manuscript",
       'Academic language editing within agreed word limit',
@@ -69,15 +65,14 @@ export const PACKAGES: PackageTier[] = [
     exclusions:
       'Does not include new experiments, fabricated results, journal acceptance or submission on behalf of author.',
     serviceKey: 'manuscript',
-    ctaLabel: 'Request Package 3',
+    ctaLabel: 'Request package 3',
   },
   {
-    num: 'Package 04',
-    title: 'AI Research Collaboration',
+    num: 'Package 4',
+    title: 'AI research collaboration',
     target: 'Multi-stage technical engagement with research groups',
     priceStart: '$1,000',
-    priceEnd: '– $2,500+ USD',
-    bdtNote: 'Approx. ৳135,000 BDT',
+    priceEnd: 'to $2,500+ USD',
     inclusions: [
       'Research planning and methodology consultation',
       'Technical experiment consultation & agreed tasks',
@@ -88,9 +83,8 @@ export const PACKAGES: PackageTier[] = [
     exclusions:
       'Custom proposal required. Roles, intellectual property, data access, compute costs & authorship agreed in writing.',
     serviceKey: 'collaboration',
-    ctaLabel: 'Select Collaboration',
+    ctaLabel: 'Request a proposal',
     recommended: true,
-    badge: 'Most Popular for IEEE / Scopus',
   },
 ];
 
@@ -103,7 +97,6 @@ export interface ServiceItem {
   icon: string;
   iconColor?: string;
   cardBorderBlue?: boolean;
-  priorityCard?: boolean;
   title: string;
   description: string;
   deliverables: string[];
@@ -575,7 +568,6 @@ export const SERVICES: ServiceItem[] = [
     category: 'publication',
     tag: 'Submission Ready',
     tagHighlight: 'amber',
-    priorityCard: true,
     icon: 'fa-solid fa-circle-check',
     iconColor: 'var(--brand-green)',
     title: 'Final Submission Readiness',
@@ -648,41 +640,6 @@ export const AI_DOMAINS: AiDomain[] = [
   },
 ];
 
-export interface EthicsItem {
-  icon: string;
-  iconColor?: string;
-  title: string;
-  text: string;
-}
-
-export const ETHICS_ITEMS: EthicsItem[] = [
-  {
-    icon: 'fa-solid fa-user-shield',
-    title: '100% Client IP & Authorship',
-    text: 'The client/researcher retains full intellectual property and remains solely responsible for scientific claims. All code, datasets, and drafts are protected under strict NDA.',
-  },
-  {
-    icon: 'fa-solid fa-database',
-    title: 'Zero Data Fabrication',
-    text: 'We never fabricate synthetic datasets to falsify results, invent experiments, or manipulate statistical metrics. Empirical evaluations are grounded strictly in real findings.',
-  },
-  {
-    icon: 'fa-solid fa-stamp',
-    title: 'No Predatory Guarantees',
-    text: 'We do not guarantee journal acceptance or indexing, as final publication decisions rest exclusively with independent journal editors and peer review referees.',
-  },
-  {
-    icon: 'fa-solid fa-microchip',
-    title: 'Transparent Compute Costs',
-    text: 'Cloud GPU compute (A100/H100), proprietary dataset access, and software licenses are separately disclosed and scoped prior to technical experimentation.',
-  },
-  {
-    icon: 'fa-solid fa-file-contract',
-    title: 'Written Milestone Scopes',
-    text: 'Every quote clearly defines the research question, dataset boundaries, deliverables, timeline, revisions, and milestone triggers to protect both researcher and team.',
-  },
-];
-
 export interface FaqItem {
   question: string;
   answer: string;
@@ -690,14 +647,14 @@ export interface FaqItem {
 
 export const FAQS: FaqItem[] = [
   {
-    question: 'Is my unpublished research, model code, and dataset strictly confidential?',
+    question: 'Is my unpublished research, model code, and dataset kept confidential?',
     answer:
-      'Yes. All work is conducted under strict Non-Disclosure Agreements (NDAs). Your research ideas, algorithms, raw datasets, findings, and drafts remain 100% your intellectual property. We never publish, share, or train external AI models on your materials.',
+      'Yes. Your research ideas, algorithms, datasets, findings and drafts remain your intellectual property, and we handle them confidentially. The service agreement sets out who can access them and whether any AI tools may process them.',
   },
   {
     question: 'Does Stellarox guarantee journal acceptance or publication?',
     answer:
-      'No. In accordance with COPE (Committee on Publication Ethics) rules, acceptance decisions rest solely with independent journal editors and peer reviewers. We provide technical consultation, experiment evaluation, and manuscript polishing so that your research meets high peer-review standards.',
+      'No. Acceptance decisions rest solely with independent journal editors and peer reviewers. We provide technical consultation, experiment evaluation, and manuscript polishing so that your research meets high peer-review standards.',
   },
   {
     question: 'How are cloud compute and GPU costs handled for ML experiments?',

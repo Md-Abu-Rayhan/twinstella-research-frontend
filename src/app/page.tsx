@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useRef, useState } from 'react';
-import { TopNoticeBar, Header } from '@/components/Header';
+import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
 import {
   ComplianceStrip,
@@ -17,15 +17,14 @@ import { ProjectModal, FloatingWhatsapp, ToastBar } from '@/components/ProjectMo
 
 export default function HomePage() {
   const [modalOpen, setModalOpen] = useState(false);
-  const [modalService, setModalService] = useState('manuscript');
-  const [modalWords, setModalWords] = useState('3500');
+  // Empty means the general "Discuss Your Research" form, with no category preselected.
+  const [modalService, setModalService] = useState('');
   const [toastMsg, setToastMsg] = useState('');
   const [toastVisible, setToastVisible] = useState(false);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const handleOpenModal = useCallback((serviceKey = 'manuscript', words?: string) => {
+  const handleOpenModal = useCallback((serviceKey = '') => {
     setModalService(serviceKey);
-    if (words) setModalWords(words);
     setModalOpen(true);
   }, []);
 
@@ -40,18 +39,18 @@ export default function HomePage() {
 
   return (
     <>
-      <TopNoticeBar />
       <Header onOpenModal={handleOpenModal} />
 
       <main>
+        {/* Order follows the implementation brief's nine-section homepage. */}
         <Hero onOpenModal={handleOpenModal} />
         <ComplianceStrip />
-        <AboutSection />
-        <PricingPackages onOpenModal={handleOpenModal} />
         <ServiceCatalogue onOpenModal={handleOpenModal} />
+        <PricingPackages onOpenModal={handleOpenModal} />
         <AiDomains />
-        <EthicsSection />
         <WorkflowSection />
+        <EthicsSection />
+        <AboutSection />
         <FaqSection />
         <ContactSection onShowToast={handleShowToast} />
       </main>
@@ -61,7 +60,6 @@ export default function HomePage() {
       <ProjectModal
         isOpen={modalOpen}
         initialService={modalService}
-        initialWords={modalWords}
         onClose={() => setModalOpen(false)}
         onShowToast={handleShowToast}
       />

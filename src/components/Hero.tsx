@@ -28,11 +28,11 @@ const SLIDES: Slide[] = [
   {
     id: 'packages',
     tab: 'Packages',
-    eyebrow: 'Research and ML advisory',
-    title: 'Rigorous AI and machine learning research support',
-    text: 'Milestone-based research formulation, reproducible experiments and manuscript readiness for academics and scientific teams.',
-    primary: { label: 'Explore packages', href: '#pricing' },
-    secondary: { label: 'Request a written scope', modal: 'manuscript' },
+    eyebrow: 'Research. Intelligence. AI.',
+    title: 'Research-driven solutions. Intelligent technology.',
+    text: 'We help researchers and organizations solve complex problems through scientific expertise, advanced analytics and artificial intelligence.',
+    primary: { label: 'Discuss Your Research', modal: '' },
+    secondary: { label: 'Explore Services', href: '#services' },
   },
   {
     id: 'experiments',
@@ -55,11 +55,11 @@ const SLIDES: Slide[] = [
   {
     id: 'ethics',
     tab: 'Governance',
-    eyebrow: 'Research integrity · NDA and COPE aligned',
+    eyebrow: 'Research integrity · Confidentiality',
     title: 'Confidentiality and academic governance',
-    text: 'Unpublished ideas, datasets and code remain your intellectual property under NDA, with no external AI training on client files.',
+    text: 'Unpublished ideas, datasets and code remain your intellectual property. Confidentiality and any use of AI tools are agreed in writing before files are shared.',
     primary: { label: 'Read ethics and scope', href: '#ethics' },
-    secondary: { label: 'Submit safely', modal: 'manuscript' },
+    secondary: { label: 'Discuss Your Research', modal: '' },
   },
 ];
 
@@ -205,15 +205,15 @@ function PublicationArt() {
 }
 
 const GOVERNANCE = [
-  { label: 'Client intellectual property', value: '100% retained' },
-  { label: 'External AI training on client files', value: 'Prohibited' },
+  { label: 'Client intellectual property', value: 'Retained by you' },
+  { label: 'AI tool use on client files', value: 'Agreed in writing' },
   { label: 'Data fabrication or falsification', value: 'Zero tolerance' },
   { label: 'Scope, cost and milestones', value: 'Agreed in writing' },
 ];
 
 function EthicsArt() {
   return (
-    <ArtCard title="Confidentiality and governance" meta="NDA before any file access">
+    <ArtCard title="Confidentiality and governance" meta="Agreed before files are shared">
       <ul className="art-rows art-rows-check">
         {GOVERNANCE.map((row) => (
           <li key={row.label}>
@@ -225,7 +225,7 @@ function EthicsArt() {
           </li>
         ))}
       </ul>
-      <p className="art-foot">Aligned with COPE guidance on author support</p>
+      <p className="art-foot">Terms set out in your written service agreement</p>
     </ArtCard>
   );
 }

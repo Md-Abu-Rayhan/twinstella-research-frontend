@@ -1,29 +1,96 @@
 'use client';
 
-import { useState } from 'react';
-import { SERVICES, type ServiceCategory } from '@/data/catalog';
+import { useEffect, useState } from 'react';
+import { SERVICES, type ServiceCategory, type ServiceItem } from '@/data/catalog';
 
 interface ServiceCatalogueProps {
   onOpenModal: (serviceKey?: string, words?: string) => void;
 }
 
-const TABS: { key: 'all' | ServiceCategory; label: string; count: number }[] = [
-  { key: 'all', label: 'All Services', count: 31 },
-  { key: 'development', label: 'Research Development', count: 6 },
-  { key: 'experiments', label: 'ML Experiments & Code', count: 9 },
-  { key: 'manuscript', label: 'Manuscript Support', count: 8 },
-  { key: 'publication', label: 'Publication Support', count: 8 },
+const CATEGORIES: { key: ServiceCategory; label: string }[] = [
+  { key: 'development', label: 'Research Development' },
+  { key: 'experiments', label: 'ML Experiments & Code' },
+  { key: 'manuscript', label: 'Manuscript Support' },
+  { key: 'publication', label: 'Publication Support' },
 ];
 
-export function ServiceCatalogue({ onOpenModal }: ServiceCatalogueProps) {
-  const [filter, setFilter] = useState<'all' | ServiceCategory>('all');
-  const [showAll, setShowAll] = useState(false);
+// Below this width each category opens its own cards in place, like an accordion.
+const MOBILE_QUERY = '(max-width: 680px)';
 
-  const filteredServices =
-    filter === 'all' ? SERVICES : SERVICES.filter((s) => s.category === filter);
-  const visibleServices =
-    filter === 'all' && !showAll ? filteredServices.slice(0, 6) : filteredServices;
-  const remainingCount = filteredServices.length - 6;
+function byCategory(key: ServiceCategory) {
+  return SERVICES.filter((s) => s.category === key);
+}
+
+function ServiceCard({
+  svc,
+  index,
+  onOpenModal,
+}: {
+  svc: ServiceItem;
+  index: number;
+  onOpenModal: ServiceCatalogueProps['onOpenModal'];
+}) {
+  return (
+    <div
+      className="service-directory-card"
+      data-category={svc.category}
+    >
+      <div className="card-top-row">
+        <span className="card-tag">
+          {String(index + 1).padStart(2, '0')} · {svc.tag}
+        </span>
+        <i className={`${svc.icon} card-icon-glyph`} />
+      </div>
+      <h3 className="card-title">{svc.title}</h3>
+      <p className="card-copy">{svc.description}</p>
+      <div className="card-deliverables">
+        {svc.deliverables.map((del) => (
+          <div key={del} className="deliverable-line">
+            <i className="fa-solid fa-check" /> <span>{del}</span>
+          </div>
+        ))}
+      </div>
+      <div className="card-bottom-row">
+        <span className="card-price-tag">{svc.price}</span>
+        <button
+          type="button"
+          className="card-cta-anchor"
+          onClick={() => onOpenModal(svc.serviceKey)}
+        >
+          Request Quote &rarr;
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export function ServiceCatalogue({ onOpenModal }: ServiceCatalogueProps) {
+  const [isMobile, setIsMobile] = useState(false);
+  // Desktop: the category shown in the right-hand pane.
+  const [active, setActive] = useState<ServiceCategory>('development');
+  // Mobile: the one category whose cards are expanded, or none.
+  const [openMobile, setOpenMobile] = useState<ServiceCategory | null>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia(MOBILE_QUERY);
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  const handleCategory = (key: ServiceCategory, button: HTMLButtonElement) => {
+    if (!isMobile) {
+      setActive(key);
+      return;
+    }
+    const opening = openMobile !== key;
+    setOpenMobile(opening ? key : null);
+    // Closing the panel above can push this button off screen, so bring it back.
+    if (opening) {
+      requestAnimationFrame(() => button.scrollIntoView({ block: 'start', behavior: 'smooth' }));
+    }
+  };
 
   return (
     <section className="section-wrapper mint-surface" id="services">
@@ -36,23 +103,39 @@ export function ServiceCatalogue({ onOpenModal }: ServiceCatalogueProps) {
               Individual scoped services covering research development, technical experimentation, manuscript improvement and venue publication readiness.
             </p>
 
-            <div className="services-rail-tabs" role="tablist" aria-label="Service Categories">
-              {TABS.map((tab) => (
-                <button
-                  key={tab.key}
-                  type="button"
-                  role="tab"
-                  aria-selected={filter === tab.key}
-                  className={`rail-tab-btn${filter === tab.key ? ' active' : ''}`}
-                  onClick={() => {
-                    setFilter(tab.key);
-                    setShowAll(false);
-                  }}
-                >
-                  <span>{tab.label}</span>
-                  <span className="rail-tab-count">{tab.count}</span>
-                </button>
-              ))}
+            <div className="services-rail-tabs" aria-label="Service categories">
+              {CATEGORIES.map((cat) => {
+                const items = byCategory(cat.key);
+                const isOn = isMobile ? openMobile === cat.key : active === cat.key;
+                const panelId = `svc-panel-${cat.key}`;
+
+                return (
+                  <div key={cat.key} className="rail-tab-group">
+                    <button
+                      type="button"
+                      className={`rail-tab-btn${isOn ? ' active' : ''}`}
+                      aria-expanded={isMobile ? isOn : undefined}
+                      aria-pressed={isMobile ? undefined : isOn}
+                      aria-controls={isMobile ? panelId : undefined}
+                      onClick={(e) => handleCategory(cat.key, e.currentTarget)}
+                    >
+                      <span>{cat.label}</span>
+                      <span className="rail-tab-count">
+                        {items.length}
+                        <i className="fa-solid fa-chevron-down rail-tab-chevron" aria-hidden="true" />
+                      </span>
+                    </button>
+
+                    {isMobile && isOn && (
+                      <div className="svc-acc-panel" id={panelId}>
+                        {items.map((svc, idx) => (
+                          <ServiceCard key={svc.title} svc={svc} index={idx} onOpenModal={onOpenModal} />
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
 
             <div className="sidebar-scope-callout">
@@ -60,7 +143,7 @@ export function ServiceCatalogue({ onOpenModal }: ServiceCatalogueProps) {
               <button
                 type="button"
                 className="sidebar-quote-link"
-                onClick={() => onOpenModal('manuscript')}
+                onClick={() => onOpenModal('collaboration')}
               >
                 Request Custom Scope &rarr;
               </button>
@@ -69,55 +152,15 @@ export function ServiceCatalogue({ onOpenModal }: ServiceCatalogueProps) {
 
           <div className="services-directory-pane">
             <div className="services-directory-grid">
-              {visibleServices.map((svc, idx) => (
-                <div
-                  key={`${filter}-${svc.title}`}
-                  className={`service-directory-card${svc.priorityCard ? ' priority-card' : ''}`}
-                  data-category={svc.category}
-                >
-                  <div className="card-top-row">
-                    <span className="card-tag">
-                      {String(idx + 1).padStart(2, '0')} · {svc.tag}
-                    </span>
-                    <i className={`${svc.icon} card-icon-glyph`} />
-                  </div>
-                  <h3 className="card-title">{svc.title}</h3>
-                  <p className="card-copy">{svc.description}</p>
-                  <div className="card-deliverables">
-                    {svc.deliverables.map((del) => (
-                      <div key={del} className="deliverable-line">
-                        <i className="fa-solid fa-check" /> <span>{del}</span>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="card-bottom-row">
-                    <span className="card-price-tag">{svc.price}</span>
-                    <button
-                      type="button"
-                      className="card-cta-anchor"
-                      onClick={() => onOpenModal(svc.serviceKey)}
-                    >
-                      Request Quote &rarr;
-                    </button>
-                  </div>
-                </div>
+              {byCategory(active).map((svc, idx) => (
+                <ServiceCard
+                  key={`${active}-${svc.title}`}
+                  svc={svc}
+                  index={idx}
+                  onOpenModal={onOpenModal}
+                />
               ))}
             </div>
-
-            {filter === 'all' && filteredServices.length > 6 && (
-              <div className="services-more-row">
-                <button
-                  type="button"
-                  className="btn btn-outline"
-                  onClick={() => setShowAll((prev) => !prev)}
-                >
-                  <span>
-                    {showAll ? 'Show Less' : `Show More (${remainingCount} More Services)`}
-                  </span>
-                  <i className={`fa-solid ${showAll ? 'fa-chevron-up' : 'fa-chevron-down'}`} />
-                </button>
-              </div>
-            )}
           </div>
         </div>
       </div>

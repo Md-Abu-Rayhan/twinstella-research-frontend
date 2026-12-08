@@ -130,12 +130,6 @@ export function AboutSection() {
                 <p>
                   We bring together multidisciplinary research expertise, analytical thinking, and technological innovation to support researchers, academics, and organizations in transforming complex ideas into meaningful outcomes.
                 </p>
-                <p>
-                  Our work begins with research. Through scientific consulting, research methodology, statistical analysis, machine learning, and technical expertise, we help address challenges across healthcare, agriculture, finance, social sciences, and computer science.
-                </p>
-                <blockquote className="about-editorial-quote">
-                  <strong>But our vision extends beyond research support.</strong> We believe the future belongs to those who can connect scientific knowledge with intelligent technology. That belief drives our ambition to develop practical AI solutions, build useful software, and create technologies that make complex tasks simpler, more accessible, and more effective.
-                </blockquote>
               </div>
             </Reveal>
 
@@ -160,42 +154,6 @@ export function AboutSection() {
                 ))}
               </div>
             </div>
-
-            <div className="approach-outlook-cols">
-              <div className="approach-col">
-                <div className="approach-col-head">
-                  <i className="fa-solid fa-diagram-project" />
-                  <h3>Our Approach</h3>
-                </div>
-                <p>
-                  We bring together research knowledge, technical capabilities, and multidisciplinary perspectives to approach problems from different angles.
-                </p>
-                <p>
-                  Every project begins with understanding the challenge. We then identify suitable methods, develop a structured approach, and work toward practical, evidence-based outcomes.
-                </p>
-                <p>
-                  We believe collaboration, continuous learning, and responsible innovation are essential to meaningful progress.
-                </p>
-              </div>
-
-              <div className="approach-col">
-                <div className="approach-col-head">
-                  <i className="fa-solid fa-rocket" />
-                  <h3>Looking Ahead</h3>
-                </div>
-                <p>
-                  Stellarox is being built with a long-term vision: to grow from a research-focused organization into an innovative research and technology company.
-                </p>
-                <p>
-                  From supporting scientific discovery to developing intelligent systems and our own technology solutions, we are committed to exploring what becomes possible when research meets innovation.
-                </p>
-              </div>
-            </div>
-
-            <div className="about-forest-banner">
-              <strong>Stellarox — Research. Intelligence. AI.</strong>
-              <span>Building knowledge. Advancing intelligence. Creating possibilities.</span>
-            </div>
           </div>
         </div>
       </div>
@@ -217,7 +175,7 @@ export function WhyStellaroxSection() {
               Every project combines subject-matter rigor, documented technical workflows, and full confidentiality for researchers worldwide.
             </p>
             <a href="#contact" className="btn forest-mint-btn">
-              <span>Start Inquiry</span>
+              <span>Discuss Your Research</span>
               <i className="fa-solid fa-arrow-right" />
             </a>
           </div>

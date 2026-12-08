@@ -29,7 +29,7 @@
   /* Three Text Roles */
   --text-primary: #0b1a33;
   --text-secondary: #43516a;
-  --text-muted: #64728b;
+  --text-muted: #57657e;
 
   /* Inverse Text Roles (on Forest surface) */
   --text-light: #ffffff;
@@ -310,45 +310,8 @@ a:focus-visible {
 }
 
 /* ==========================================================================
-   Quiet Utility Strip & Navigation Chrome (64px)
+   Navigation Chrome (64px)
    ========================================================================== */
-
-.top-utility-bar {
-  background-color: var(--bg-forest);
-  color: var(--text-light-secondary);
-  border-bottom: 1px solid var(--border-forest);
-  height: 36px;
-  display: flex;
-  align-items: center;
-  font-family: var(--font-mono);
-  font-size: 12px;
-}
-
-.top-utility-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.utility-brand-note {
-  color: var(--text-light-muted);
-}
-
-.utility-contact-links {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--text-light);
-}
-
-.utility-contact-links a:hover {
-  color: var(--accent-mint);
-}
-
-.utility-sep {
-  color: var(--text-light-muted);
-}
 
 .site-header {
   position: sticky;
@@ -409,6 +372,10 @@ a:focus-visible {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.header-actions .btn {
+  white-space: nowrap;
 }
 
 .header-wa-btn {
@@ -1236,6 +1203,18 @@ a:focus-visible {
   font-family: var(--font-mono);
 }
 
+/* Once the names wrap, a "/" is left hanging at the end of each line, so
+   below tablet width the names are spaced apart without dividers. */
+@media (max-width: 960px) {
+  .pub-divider {
+    display: none;
+  }
+
+  .compliance-publishers-rail {
+    gap: 6px 20px;
+  }
+}
+
 /* ==========================================================================
    About Section (Editorial Sticky + Vision/Mission Switcher + Ledger)
    ========================================================================== */
@@ -1596,196 +1575,260 @@ a:focus-visible {
 }
 
 /* ==========================================================================
-   4-Column Pricing Packages (Grounded Surface Hover, Equalized Padding)
+   Research Packages (ported from main: folded details on phones)
    ========================================================================== */
 
-.pricing-tiers-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  align-items: stretch;
-}
-
-.pricing-tier-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-lg);
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  transition: border-color 0.16s var(--ease-ui);
-}
-
-.pricing-tier-card:hover {
-  border-color: var(--border-strong);
-}
-
-.pricing-tier-card.flagship {
-  background-color: var(--bg-forest);
-  color: var(--text-light);
-  border: 2px solid var(--accent-amber);
-}
-
-.tier-package-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.tier-package-num {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-  color: var(--accent-ink);
-}
-
-.pricing-tier-card.flagship .tier-package-num {
-  color: var(--accent-mint);
-}
-
-.tier-recommend-badge {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--bg-forest-deep);
-  background-color: #dbe9ff;
-  padding: 2px 8px;
-  border-radius: var(--radius-xs);
-}
-
-.tier-title {
-  font-size: 20px;
-  margin-bottom: 8px;
-}
-
-.pricing-tier-card.flagship .tier-title {
-  color: var(--text-light);
-}
-
-.tier-target {
-  font-size: 14px;
-  color: var(--text-muted);
-  margin-bottom: 16px;
-  min-height: 44px;
-}
-
-.pricing-tier-card.flagship .tier-target {
-  color: var(--text-light-secondary);
-}
-
-.tier-price-row {
-  padding-block: 16px;
-  border-top: 1px solid var(--border-hairline);
-  border-bottom: 1px solid var(--border-hairline);
-  margin-bottom: 16px;
-}
-
-.pricing-tier-card.flagship .tier-price-row {
-  border-color: var(--border-forest);
-}
-
-.tier-cost-label {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-muted);
-  margin-bottom: 4px;
-}
-
-.pricing-tier-card.flagship .tier-cost-label {
-  color: var(--text-light-muted);
-}
-
-.tier-cost {
-  font-family: var(--font-display);
-  font-size: 28px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-primary);
-  line-height: 1.15;
-}
-
-.pricing-tier-card.flagship .tier-cost {
-  color: var(--text-light);
-}
-
-.tier-unit {
-  font-size: 14px;
-  font-weight: 400;
-  color: var(--text-muted);
-}
-
-.pricing-tier-card.flagship .tier-unit {
-  color: var(--text-light-muted);
-}
-
-.tier-bdt-note {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-  color: var(--accent-ink);
-  margin-top: 4px;
-}
-
-.pricing-tier-card.flagship .tier-bdt-note {
-  color: var(--accent-mint);
-}
-
-.tier-inclusions-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 16px;
-  flex: 1;
-}
-
-.inclusion-line {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  font-size: 14px;
-  color: var(--text-secondary);
-  line-height: 1.48;
-}
-
-.pricing-tier-card.flagship .inclusion-line {
-  color: var(--text-light-secondary);
-}
-
-.inclusion-line i {
-  width: 16px;
-  color: var(--accent-ink);
-  font-size: 12px;
-  margin-top: 4px;
-  flex-shrink: 0;
-}
-
-.pricing-tier-card.flagship .inclusion-line i {
-  color: var(--accent-mint);
-}
-
-.tier-scope-box {
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--text-muted);
-  background-color: var(--bg-page);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-sm);
-  padding: 12px;
-  margin-bottom: 16px;
-}
-
-.pricing-tier-card.flagship .tier-scope-box {
-  background-color: var(--bg-forest-step);
-  border-color: var(--border-forest);
-  color: var(--text-light-secondary);
-}
-
-.pricing-tier-card .btn {
+.btn-block {
   width: 100%;
-  margin-top: auto;
+}
+
+.btn-soft {
+  background-color: var(--tint);
+  color: var(--blue-deep);
+}
+
+.btn-soft:hover {
+  background-color: var(--tint-2);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--blue-deep);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--fast) var(--ease);
+}
+
+.text-link:hover {
+  color: var(--ink);
+}
+
+.text-link svg {
+  transition: transform var(--fast) var(--ease);
+}
+
+.pk-grid {
+  display: grid;
+  gap: 16px;
+  text-align: left;
+}
+
+.pk {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 20px;
+  background-color: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(11, 26, 51, 0.04);
+  color: var(--ink-2);
+  transition:
+    transform 240ms var(--ease),
+    box-shadow 240ms var(--ease),
+    border-color 240ms var(--ease);
+}
+
+/* The custom collaboration tier is the navy card. */
+.pk-featured {
+  --ink: #fff;
+  --ink-2: rgba(255, 255, 255, 0.84);
+  --ink-3: rgba(255, 255, 255, 0.72);
+  --rule: rgba(255, 255, 255, 0.16);
+  --blue-deep: #fff;
+  background-color: var(--navy);
+  border-color: var(--navy);
+  color: var(--ink-2);
+}
+
+.pk-featured :focus-visible {
+  outline-color: #fff;
+}
+
+.pk p,
+.pk ul {
+  margin: 0;
+}
+
+.pk-num {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ink-3);
+}
+
+.pk-title {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 28px;
+  color: var(--ink);
+}
+
+.pk-for {
+  margin-top: 8px !important;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.pk-fee {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+
+.pk-price {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 40px;
+  letter-spacing: -0.03em;
+  font-variant-numeric: lining-nums;
+  color: var(--ink);
+}
+
+.pk-range {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+/* On phones the inclusions fold away, so four fees can be compared in a short scroll. */
+.pk-toggle {
+  align-self: flex-start;
+  margin-top: 12px;
+}
+
+.pk.is-open .pk-toggle svg {
+  transform: rotate(180deg);
+}
+
+.pk-inc,
+.pk-exc {
+  display: none;
+}
+
+.pk.is-open .pk-inc {
+  display: grid;
+  animation: rise-in 320ms var(--ease) both;
+}
+
+.pk.is-open .pk-exc {
+  display: block;
+  animation: rise-in 320ms var(--ease) 60ms both;
+}
+
+.pk-inc {
+  align-content: start;
+  gap: 12px;
+  flex-grow: 1;
+  margin-top: 20px !important;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+}
+
+.pk-inc li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink);
+}
+
+.pk-inc svg {
+  margin-top: 2px;
+  color: var(--blue);
+}
+
+.pk-featured .pk-inc svg {
+  color: var(--sky);
+}
+
+.pk-exc {
+  margin-top: 20px !important;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ink-3);
+}
+
+.pk-exc b {
+  display: block;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.pk-cta {
+  margin-top: 24px;
+}
+
+.pk-cta .btn {
+  height: 48px;
+  font-size: 15px;
+}
+
+@media (hover: hover) {
+  .pk:hover {
+    border-color: rgba(0, 112, 240, 0.4);
+    box-shadow: 0 12px 28px rgba(11, 26, 51, 0.1);
+    transform: translateY(-4px);
+  }
+  .pk-featured:hover {
+    border-color: var(--sky);
+    box-shadow: 0 12px 28px rgba(11, 26, 51, 0.24);
+  }
+}
+
+@media (min-width: 640px) {
+  .pk-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pk-toggle {
+    display: none;
+  }
+  .pk-inc {
+    display: grid;
+  }
+  .pk-exc {
+    display: block;
+  }
+
+  /* Shared rows, so fees and lists line up across packages like table cells.
+     Row spacing moves onto the cards, because a subgrid would inherit the gap. */
+  @supports (grid-template-rows: subgrid) {
+    .pk-grid {
+      row-gap: 0;
+      margin-bottom: -16px;
+    }
+    .pk {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 6;
+      row-gap: 0;
+      margin-bottom: 16px;
+    }
+    .pk-cta {
+      align-self: end;
+    }
+  }
+}
+
+@media (min-width: 1100px) {
+  .pk-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 /* ==========================================================================
@@ -1863,7 +1906,27 @@ a:focus-visible {
 }
 
 .rail-tab-btn.active .rail-tab-count {
-  color: var(--accent-mint);
+  color: #fff;
+}
+
+.rail-tab-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* The chevron and the in-place card panel only exist in the phone accordion. */
+.rail-tab-btn .rail-tab-chevron {
+  display: none;
+  font-size: 11px;
+  transition: transform 0.2s var(--ease-ui);
+}
+
+.svc-acc-panel {
+  display: grid;
+  gap: 12px;
+  margin: 8px 0 12px;
+  animation: rise-in 320ms var(--ease) both;
 }
 
 .sidebar-scope-callout {
@@ -1911,10 +1974,6 @@ a:focus-visible {
 
 .service-directory-card:hover {
   border-color: var(--border-strong);
-}
-
-.service-directory-card.priority-card {
-  border-left: 3px solid var(--accent-amber);
 }
 
 .card-top-row {
@@ -2095,12 +2154,14 @@ a:focus-visible {
   padding-block: 80px;
 }
 
-.ethics-top-banner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px;
-  align-items: center;
-  margin-bottom: 32px;
+/* Ethics: a ruled "We do / We don't" ledger, read like a journal's author
+   guidelines. No cards and no icon tiles; hairlines carry the structure. */
+/* Centred heading like the other sections; the two lists sit side by side
+   below it so neither column is left half empty. */
+.ethics-intro {
+  max-width: 640px;
+  margin: 0 auto 48px;
+  text-align: center;
 }
 
 .forest-ethics-title {
@@ -2113,90 +2174,62 @@ a:focus-visible {
   font-size: 16px;
   color: var(--text-light-secondary);
   line-height: 1.6;
+  text-wrap: balance;
 }
 
-.ethics-safeguards-bar {
-  background-color: var(--bg-forest-step);
-  border: 1px solid var(--border-forest);
-  border-radius: var(--radius-md);
-  padding: 24px;
-}
-
-.safeguard-badge-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 18px;
-  color: var(--accent-mint);
-  margin-bottom: 8px;
-}
-
-.safeguard-bar-desc {
-  font-size: 14px;
-  color: var(--text-light-secondary);
-  margin-bottom: 16px;
-}
-
-.safeguard-pills-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  font-size: 14px;
-  color: var(--text-light);
-}
-
-.safeguard-pills-row span {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.safeguard-pills-row i {
-  color: var(--accent-mint);
-  font-size: 12px;
-}
-
-.ethics-six-grid {
+.ethics-ledger {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  align-items: start;
 }
 
-.ethics-grid-card {
-  background-color: var(--bg-forest-deep);
-  border: 1px solid var(--border-forest);
-  border-radius: var(--radius-md);
-  padding: 24px;
+.ethics-group-head {
+  font-family: var(--font-display, inherit);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-light);
+  padding-bottom: 12px;
 }
 
-.ethics-card-top {
+.ethics-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ethics-row {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 12px;
+  padding-block: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ethics-mark {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-}
-
-.ethics-card-num {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
+  height: 24px;
   color: var(--accent-mint);
 }
 
-.ethics-card-top i {
+/* "We don't" rows get a plain dash instead of a check. */
+.is-dont .ethics-mark::before {
+  content: '';
+  width: 12px;
+  height: 2px;
+  background-color: var(--text-light-muted);
+}
+
+.ethics-row-title {
   font-size: 16px;
-  color: var(--text-light-muted);
-}
-
-.ethics-grid-card h3 {
-  font-size: 17px;
+  font-weight: 500;
+  line-height: 24px;
   color: var(--text-light);
-  margin-bottom: 8px;
+  margin-bottom: 4px;
 }
 
-.ethics-grid-card p {
+.ethics-row-text {
   font-size: 14px;
   color: var(--text-light-secondary);
   line-height: 1.6;
@@ -2394,38 +2427,79 @@ a:focus-visible {
    Workflow Timeline (Keycap Step Nodes)
    ========================================================================== */
 
+/* Process: a stepper rather than boxed cards. Numbered circles are joined by a
+   line; the two client-approval steps are filled blue. */
 .workflow-timeline {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .workflow-milestone {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-md);
-  padding: 24px;
+  position: relative;
+}
+
+/* Connector from this circle to the next one. */
+.workflow-milestone::before {
+  content: '';
+  position: absolute;
+  top: 18px;
+  left: 48px;
+  right: -12px;
+  height: 2px;
+  background-color: var(--border-strong);
+}
+
+.workflow-milestone:last-child::before {
+  display: none;
 }
 
 .milestone-node {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 36px;
   height: 36px;
-  border-radius: var(--radius-sm);
-  background-color: var(--bg-forest);
-  color: var(--text-light);
+  border-radius: 50%;
+  border: 2px solid var(--navy);
+  background-color: var(--bg-page);
+  color: var(--navy);
   font-family: var(--font-mono);
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   margin-bottom: 16px;
 }
 
+.workflow-milestone.is-approval .milestone-node {
+  background-color: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(0, 112, 240, 0.15);
+}
+
+/* Screen-reader-only text: names the approval steps that the filled circle
+   marks visually. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .workflow-milestone h3 {
   font-size: 17px;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .workflow-milestone p {
@@ -2559,116 +2633,127 @@ a:focus-visible {
    Unified Contact Desk Shell
    ========================================================================== */
 
-.contact-unified-shell {
+/* Contact: plain details on the left, the inquiry form on the right. The form
+   is the one card here; the details are a ruled list, not boxed tiles. */
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.contact-info .section-headline {
+  margin-bottom: 12px;
+}
+
+.contact-info-sub {
+  font-size: 16px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 40ch;
+  margin-bottom: 32px;
+}
+
+/* Contact details as one card of rows, matching the form card. Every row
+   that does something is a full-width link with an arrow. */
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-card);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  background-color: var(--bg-card);
 }
 
-.contact-banner-top {
-  background-color: var(--bg-forest);
-  color: var(--text-light);
-  padding: 32px;
+.contact-list li + li {
+  border-top: 1px solid var(--border-hairline);
 }
 
-.contact-banner-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-  margin-bottom: 24px;
-}
-
-.contact-banner-title {
-  font-size: clamp(24px, 2.8vw, 32px);
-  color: var(--text-light);
-  margin-bottom: 8px;
-}
-
-.contact-banner-sub {
-  color: var(--text-light-secondary);
-  max-width: 580px;
-  font-size: 15px;
-}
-
-.contact-channels-strip {
+.contact-row {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--border-forest);
-}
-
-.channel-cell {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  background-color: var(--bg-forest-step);
-  border: 1px solid var(--border-forest);
-  border-radius: var(--radius-sm);
-  padding: 16px;
-}
-
-.channel-cell i {
-  width: 16px;
-  color: var(--accent-mint);
-  margin-top: 2px;
-  font-size: 15px;
-}
-
-.channel-cell h4 {
-  font-size: 14px;
-  color: var(--text-light);
-  margin-bottom: 4px;
-}
-
-.channel-cell p,
-.channel-cell a {
-  font-size: 13px;
-  color: var(--text-light-secondary);
-  line-height: 1.45;
-}
-
-.channel-cell a:hover {
-  color: var(--accent-mint);
-}
-
-.contact-assurance-strip {
-  display: flex;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-  padding-top: 20px;
-  font-size: 14px;
-  color: var(--text-light);
+  gap: 12px;
+  padding: 14px 16px;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: background-color 0.16s var(--ease-ui);
 }
 
-.contact-assurance-strip span {
+a.contact-row:hover {
+  background-color: var(--bg-page);
+}
+
+a.contact-row:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: -2px;
+}
+
+.contact-row-icon {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background-color: var(--tint);
+  color: var(--accent-ink);
 }
 
-.contact-assurance-strip i {
-  color: var(--accent-mint);
-  font-size: 14px;
+.contact-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.contact-row-label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.contact-row-value {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.contact-row-arrow {
+  display: inline-flex;
+  color: var(--text-muted);
+  transition: color 0.16s var(--ease-ui), transform 0.16s var(--ease-ui);
+}
+
+a.contact-row:hover .contact-row-arrow {
+  color: var(--accent-ink);
+  transform: translateX(2px);
 }
 
 .contact-form-sheet {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
   padding: 32px;
 }
 
-.contact-form-title {
-  font-size: 22px;
-  margin-bottom: 8px;
+@media (max-width: 960px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .contact-info-sub {
+    max-width: none;
+    margin-bottom: 24px;
+  }
 }
 
-.contact-form-sub {
-  color: var(--text-muted);
-  font-size: 15px;
-  margin-bottom: 24px;
+@media (max-width: 680px) {
+  .contact-form-sheet {
+    padding: 20px;
+  }
 }
 
 .form-inputs-grid {
@@ -2708,10 +2793,39 @@ a:focus-visible {
   background-color: var(--bg-card);
 }
 
+/* Replace the browser's native arrow, which sits flush to the edge, with a
+   chevron that has the same inset as the text. */
+select.field-ctrl {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2343516a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px 16px;
+  cursor: pointer;
+}
+
 .field-textarea {
   min-height: 112px;
   padding-top: 12px;
   resize: vertical;
+}
+
+.field-hint {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* Spam trap: off-screen rather than display:none, which some bots skip. */
+.field-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 
 /* ==========================================================================
@@ -2721,64 +2835,46 @@ a:focus-visible {
 .site-footer {
   background-color: var(--bg-forest-deep);
   color: var(--text-light);
-  padding-top: 64px;
+  padding-top: 56px;
   padding-bottom: 32px;
   border-top: 1px solid var(--border-forest);
 }
 
-.footer-columns-grid {
+/* Brand on the left, two short link columns on the right. Plain text links,
+   no icon tiles; full contact details live in the Contact section. */
+.footer-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1fr;
-  gap: 32px;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
   padding-bottom: 40px;
   border-bottom: 1px solid var(--border-forest);
 }
 
 .footer-brand-title {
-  font-size: 20px;
+  font-family: var(--font-display, inherit);
+  font-size: 18px;
+  font-weight: 500;
   color: var(--text-light);
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .footer-brand-desc {
   font-size: 14px;
   color: var(--text-light-secondary);
   line-height: 1.6;
-  margin-bottom: 16px;
-  max-width: 340px;
-}
-
-.footer-social-row {
-  display: flex;
-  gap: 8px;
-}
-
-.footer-social-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-forest);
-  background-color: var(--bg-forest);
-  color: var(--text-light-secondary);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 15px;
-  transition: border-color 0.15s var(--ease-ui), color 0.15s var(--ease-ui);
-}
-
-.footer-social-btn:hover {
-  border-color: var(--accent-mint);
-  color: var(--accent-mint);
+  max-width: 36ch;
 }
 
 .footer-col-title {
-  font-size: 15px;
-  color: var(--text-light);
+  font-size: 13px;
+  color: var(--text-light-muted);
   margin-bottom: 12px;
 }
 
-.footer-links-col {
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -2786,14 +2882,18 @@ a:focus-visible {
   color: var(--text-light-secondary);
 }
 
-.footer-links-col a:hover {
-  color: var(--accent-mint);
+.footer-links a {
+  color: inherit;
+  overflow-wrap: anywhere;
 }
 
-.footer-office-note {
-  font-size: 13px;
-  color: var(--text-light-secondary);
-  line-height: 1.5;
+.footer-links a:hover {
+  color: var(--text-light);
+}
+
+.footer-address {
+  margin-top: 4px;
+  color: var(--text-light-muted);
 }
 
 .footer-sub-bar {
@@ -2801,10 +2901,21 @@ a:focus-visible {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 8px 24px;
   padding-top: 24px;
   font-size: 13px;
   color: var(--text-light-muted);
+}
+
+@media (max-width: 960px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
 }
 
 /* ==========================================================================
@@ -2967,10 +3078,6 @@ a:focus-visible {
    ========================================================================== */
 
 @media (max-width: 1120px) {
-  .pricing-tiers-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .services-sidebar-layout {
     grid-template-columns: 1fr;
   }
@@ -2979,21 +3086,51 @@ a:focus-visible {
     position: static;
   }
 
+  /* Four categories: a 2 x 2 grid rather than 3 + 1. */
   .services-rail-tabs {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .ethics-six-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .contact-channels-strip {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
+  /* Below desktop the stepper turns vertical: the line runs down the left
+     edge, so there are no card boxes eating into the text width. */
   .workflow-timeline {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
+    gap: 0;
+    max-width: 640px;
+    margin-inline: auto;
+  }
+
+  .workflow-milestone {
+    padding: 0 0 28px 52px;
+  }
+
+  .workflow-milestone:last-child {
+    padding-bottom: 0;
+  }
+
+  .workflow-milestone::before {
+    top: 44px;
+    bottom: 6px;
+    left: 17px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  .workflow-milestone .milestone-node {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin-bottom: 0;
+  }
+
+  /* Centre the title on its circle; the text runs below. */
+  .workflow-milestone h3 {
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+    margin-bottom: 4px;
   }
 }
 
@@ -3056,10 +3193,17 @@ a:focus-visible {
 
   .editorial-about-grid,
   .forest-why-layout,
-  .ethics-top-banner,
-  .workbench-split-studio,
-  .footer-columns-grid {
+  .ethics-ledger,
+  .workbench-split-studio {
     grid-template-columns: 1fr;
+  }
+
+  .ethics-ledger {
+    gap: 32px;
+  }
+
+  .ethics-intro {
+    margin-bottom: 32px;
   }
 
   .about-sticky-col {
@@ -3072,10 +3216,6 @@ a:focus-visible {
 }
 
 @media (max-width: 680px) {
-  .top-utility-bar {
-    display: none;
-  }
-
   .broadsheet-hero {
     padding-top: 48px;
     padding-bottom: 48px;
@@ -3102,12 +3242,65 @@ a:focus-visible {
     justify-content: flex-end;
   }
 
-  .pricing-tiers-grid,
+  /* Domains: icon shares a line with the number, so the text gets the full card width. */
+  .domain-entry-row {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 0;
+    padding: 20px;
+  }
+
+  .domain-entry-content {
+    display: contents;
+  }
+
+  .domain-entry-top {
+    grid-column: 2;
+    align-self: center;
+    margin-bottom: 0;
+  }
+
+  .domain-title,
+  .domain-desc {
+    grid-column: 1 / -1;
+  }
+
+  .domain-title {
+    margin-top: 14px;
+    margin-bottom: 6px;
+    font-size: 17px;
+  }
+
+  /* Services: categories become an accordion that opens cards in place. */
+  .services-rail-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .rail-tab-btn {
+    height: 52px;
+    padding: 0 16px;
+    font-size: 15px;
+    scroll-margin-top: 84px;
+  }
+
+  .rail-tab-btn .rail-tab-chevron {
+    display: inline-block;
+  }
+
+  .rail-tab-btn.active .rail-tab-chevron {
+    transform: rotate(180deg);
+  }
+
+  .services-directory-pane {
+    display: none;
+  }
+
   .services-directory-grid,
-  .ethics-six-grid,
   .workflow-timeline,
   .approach-outlook-cols,
-  .contact-channels-strip,
   .form-inputs-grid,
   .carousel-proof-bar {
     grid-template-columns: 1fr;
@@ -3138,5 +3331,60 @@ a:focus-visible {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Header CTA: the full label, swapped for a shorter one on narrow phones. */
+.header-actions .cta-label-short {
+  display: none;
+}
+
+/* Small phones: the floating WhatsApp button already covers this shortcut,
+   so dropping it keeps the header CTA on one line. Kept last so it wins. */
+/* Small laptops and landscape tablets: the full nav only just fits before it
+   collapses at 960px, so tighten spacing and keep each link on one line. The
+   floating WhatsApp button stays available. */
+.nav-link {
+  white-space: nowrap;
+}
+
+@media (min-width: 961px) and (max-width: 1120px) {
+  .header-container,
+  .nav-links-row {
+    gap: 16px;
+  }
+
+  .header-wa-btn {
+    display: none;
+  }
+}
+
+/* The full header (logo, WhatsApp, "Discuss Your Research", menu) needs about
+   455px, so large phones (414-430px) get the compact version too. */
+@media (max-width: 480px) {
+  .header-container {
+    gap: 12px;
+  }
+
+  .header-wa-btn {
+    display: none;
+  }
+
+  .brand-logo-img {
+    height: 28px;
+    width: auto;
+  }
+
+  .header-actions .btn {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
+  .header-actions .cta-label-full {
+    display: none;
+  }
+
+  .header-actions .cta-label-short {
+    display: inline;
   }
 }

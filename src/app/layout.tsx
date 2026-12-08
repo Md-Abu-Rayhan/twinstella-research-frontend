@@ -4,7 +4,7 @@ import '@/app/globals.css';
 export const metadata: Metadata = {
   title: 'Stellarox Research | AI, Machine Learning & Scientific Research Advisory',
   description:
-    'Rigorous research consultation, ML experimentation, technical editing, and venue formatting under strict NDA for researchers, academics, and scientific teams.',
+    'Research consultation, ML experimentation, technical editing and venue formatting for researchers, academics and scientific teams, with confidentiality agreed in writing.',
   keywords:
     'Stellarox Research, AI Research Support, Machine Learning Experiments, Academic Manuscript Editing, Computer Science Advisory, IEEE Formatting, Dhaka Bangladesh',
   icons: {
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Stellarox Research | AI, Machine Learning & Scientific Research Advisory',
     description:
-      'Milestone-based AI & Machine Learning research consultation, experimentation, and manuscript readiness under strict NDA.',
+      'Milestone-based AI & Machine Learning research consultation, experimentation and manuscript readiness.',
     type: 'website',
     url: 'https://www.stellarox.com/',
     images: [{ url: '/assets/images/stellarox_logo.png' }],

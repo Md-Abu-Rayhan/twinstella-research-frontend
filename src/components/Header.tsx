@@ -6,26 +6,15 @@ interface HeaderProps {
   onOpenModal: (serviceKey?: string, words?: string) => void;
 }
 
-export function TopNoticeBar() {
-  return (
-    <div className="top-utility-bar">
-      <div className="container">
-        <div className="top-utility-inner">
-          <span className="utility-brand-note">
-            Stellarox Research — Advisory, Experimentation &amp; Manuscript Governance
-          </span>
-          <span className="utility-contact-links">
-            <a href="https://wa.me/8801877601112" target="_blank" rel="noopener noreferrer">
-              +880 1877-601112
-            </a>
-            <span className="utility-sep" aria-hidden="true">/</span>
-            <a href="mailto:contact@stellarox.com">contact@stellarox.com</a>
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
+const NAV_LINKS = [
+  { href: '#top', label: 'Home' },
+  { href: '#services', label: 'Services' },
+  { href: '#pricing', label: 'Packages' },
+  { href: '#domains', label: 'Research Domains' },
+  { href: '#about', label: 'About' },
+  { href: '#faq', label: 'FAQ' },
+  { href: '#contact', label: 'Contact' },
+];
 
 export function Header({ onOpenModal }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
@@ -89,24 +78,11 @@ export function Header({ onOpenModal }: HeaderProps) {
             className={`nav-links-row${mobileOpen ? ' mobile-open' : ''}`}
             aria-label="Main Navigation"
           >
-            <a href="#about" className="nav-link" onClick={closeMobile}>
-              About
-            </a>
-            <a href="#pricing" className="nav-link" onClick={closeMobile}>
-              Packages
-            </a>
-            <a href="#services" className="nav-link" onClick={closeMobile}>
-              Services
-            </a>
-            <a href="#domains" className="nav-link" onClick={closeMobile}>
-              Domains
-            </a>
-            <a href="#ethics" className="nav-link" onClick={closeMobile}>
-              Ethics
-            </a>
-            <a href="#contact" className="nav-link" onClick={closeMobile}>
-              Contact
-            </a>
+            {NAV_LINKS.map((link) => (
+              <a key={link.href} href={link.href} className="nav-link" onClick={closeMobile}>
+                {link.label}
+              </a>
+            ))}
           </nav>
 
           <div className="header-actions">
@@ -123,9 +99,11 @@ export function Header({ onOpenModal }: HeaderProps) {
             <button
               type="button"
               className="btn btn-primary btn-sm open-modal-trigger"
-              onClick={() => onOpenModal('manuscript')}
+              aria-label="Discuss Your Research"
+              onClick={() => onOpenModal()}
             >
-              <span>Submit Project</span>
+              <span className="cta-label-full">Discuss Your Research</span>
+              <span className="cta-label-short">Discuss research</span>
             </button>
             <button
               ref={toggleRef}

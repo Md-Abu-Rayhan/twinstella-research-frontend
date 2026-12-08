@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { AI_DOMAINS, ETHICS_ITEMS } from '@/data/catalog';
+import { AI_DOMAINS } from '@/data/catalog';
+import { Icon } from '@/components/Icon';
 import { Reveal } from '@/components/Reveal';
 
 export function ComplianceStrip() {
@@ -78,54 +79,77 @@ export function AiDomains() {
   );
 }
 
+// Read like a journal's author guidelines: what we commit to, and the lines we
+// don't cross. Only restates policies already published on the site.
+const ETHICS_LEDGER: { heading: string; kind: 'do' | 'dont'; items: { title: string; text: string }[] }[] = [
+  {
+    heading: 'We do',
+    kind: 'do',
+    items: [
+      {
+        title: 'Leave the IP and authorship with you',
+        text: 'Your ideas, code, data and drafts stay yours, and you remain responsible for the scientific claims.',
+      },
+      {
+        title: 'Agree scope and costs in writing',
+        text: 'Each quote sets out the research question, deliverables, timeline, revisions and milestones. Compute, paid datasets and software licences are listed before work starts.',
+      },
+      {
+        title: 'Handle your files confidentially',
+        text: 'Who can access them, and whether any AI tools may process them, is agreed in writing before you share them.',
+      },
+    ],
+  },
+  {
+    heading: 'We don’t',
+    kind: 'dont',
+    items: [
+      {
+        title: 'Fabricate data or results',
+        text: 'No invented experiments, synthetic data presented as real or adjusted metrics. Results come from the work actually done.',
+      },
+      {
+        title: 'Guarantee acceptance or indexing',
+        text: 'Publication decisions belong to journal editors and peer reviewers.',
+      },
+    ],
+  },
+];
+
 export function EthicsSection() {
   return (
     <section className="forest-ethics-section" id="ethics">
       <div className="container">
-        <div className="ethics-top-banner">
-          <div>
-            <span className="forest-eyebrow">Integrity &amp; Standards</span>
-            <h2 className="forest-ethics-title">
-              Service Boundaries &amp; Publication Ethics
-            </h2>
+        <div className="ethics-layout">
+          <div className="ethics-intro">
+            <span className="forest-eyebrow">Our Standards</span>
+            <h2 className="forest-ethics-title">Service Boundaries &amp; Publication Ethics</h2>
             <p className="forest-ethics-sub">
-              Stellarox operates strictly under international academic integrity standards. We support authors in presenting their own research — we do not engage in dishonest academic practices.
+              We help researchers present their own work. These are the lines we hold on every
+              project.
             </p>
           </div>
 
-          <div className="ethics-safeguards-bar">
-            <div className="safeguard-badge-head">
-              <i className="fa-solid fa-shield-halved" />
-              <span>Institutional Safeguards</span>
-            </div>
-            <p className="safeguard-bar-desc">
-              Every manuscript, dataset, and codebase stays protected under written governance before onboarding.
-            </p>
-            <div className="safeguard-pills-row">
-              <span>
-                <i className="fa-solid fa-check" /> COPE-aligned advisory boundaries
-              </span>
-              <span>
-                <i className="fa-solid fa-check" /> Signed NDA prior to file access
-              </span>
-              <span>
-                <i className="fa-solid fa-check" /> Zero external AI training on client files
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div className="ethics-six-grid">
-          {ETHICS_ITEMS.map((item, idx) => (
-            <Reveal key={item.title} delay={idx * 40} className="ethics-grid-card">
-              <div className="ethics-card-top">
-                <span className="ethics-card-num">0{idx + 1}</span>
-                <i className={item.icon} />
+          <div className="ethics-ledger">
+            {ETHICS_LEDGER.map((group) => (
+              <div key={group.kind} className={`ethics-group is-${group.kind}`}>
+                <h3 className="ethics-group-head">{group.heading}</h3>
+                <ul className="ethics-rows">
+                  {group.items.map((item) => (
+                    <li key={item.title} className="ethics-row">
+                      <span className="ethics-mark" aria-hidden="true">
+                        {group.kind === 'do' ? <Icon name="check" size={16} /> : null}
+                      </span>
+                      <div>
+                        <p className="ethics-row-title">{item.title}</p>
+                        <p className="ethics-row-text">{item.text}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </Reveal>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -287,30 +311,44 @@ export function TechnicalSuite({ onOpenModal }: TechnicalSuiteProps) {
   );
 }
 
-export function WorkflowSection() {
-  const steps = [
-    {
-      num: '01',
-      title: 'Submit Draft / Brief',
-      desc: 'Upload your manuscript draft, experimental notes, or dataset under our strict non-disclosure agreement.',
-    },
-    {
-      num: '02',
-      title: 'Specialist Matching & Scope',
-      desc: 'Your work is assigned to an AI/ML subject-matter specialist who provides a written feasibility scope and quotation.',
-    },
-    {
-      num: '03',
-      title: 'Technical Execution & Review',
-      desc: 'Substantive technical editing, experimental verification, and venue guideline formatting executed across defined milestones.',
-    },
-    {
-      num: '04',
-      title: 'Delivery & Rebuttal Support',
-      desc: 'Receive tracked changes, clean files, reproducibility notes, and continued guidance during reviewer responses.',
-    },
-  ];
+// The customer journey from the implementation brief. `approval` marks the points
+// where nothing moves on without the client.
+const PROCESS_STEPS: {
+  num: string;
+  title: string;
+  desc: string;
+  approval?: boolean;
+}[] = [
+  {
+    num: '01',
+    title: 'Inquiry',
+    desc: 'Send a short inquiry: your topic, what you need and any deadline. No files are needed at this stage.',
+  },
+  {
+    num: '02',
+    title: 'Scope Review',
+    desc: 'We check the request is within scope, ask for any files we need, and send a written scope with deliverables, timeline and quote.',
+  },
+  {
+    num: '03',
+    title: 'Agreement',
+    desc: 'You review the scope, price and payment terms. Work starts only after you approve them.',
+    approval: true,
+  },
+  {
+    num: '04',
+    title: 'Work & Updates',
+    desc: 'We work through the agreed milestones and keep you updated. You answer questions and give feedback when needed.',
+  },
+  {
+    num: '05',
+    title: 'Delivery',
+    desc: 'We deliver the agreed outputs. You review them, and any revisions included in your scope are completed before the project closes.',
+    approval: true,
+  },
+];
 
+export function WorkflowSection() {
   return (
     <section className="section-wrapper ivory-bg" id="how-it-works">
       <div className="container">
@@ -319,20 +357,28 @@ export function WorkflowSection() {
             <span className="section-eyebrow">Engagement Process</span>
             <h2 className="section-headline">How the Process Works</h2>
             <p className="section-description">
-              A systematic, transparent four-step workflow from initial manuscript/experiment upload to post-submission review.
+              Five clear steps from your first message to final delivery. The filled steps need
+              your approval, so no work starts until you agree the scope.
             </p>
           </div>
         </Reveal>
 
-        <div className="workflow-timeline">
-          {steps.map((s) => (
-            <div key={s.num} className="workflow-milestone">
-              <div className="milestone-node">{s.num}</div>
-              <h3>{s.title}</h3>
-              <p>{s.desc}</p>
-            </div>
+        <ol className="workflow-timeline">
+          {PROCESS_STEPS.map((s) => (
+            <li key={s.num} className={`workflow-milestone${s.approval ? ' is-approval' : ''}`}>
+              <div className="milestone-node" aria-hidden="true">
+                {s.num}
+              </div>
+              <div className="milestone-body">
+                <h3>
+                  {s.title}
+                  {s.approval && <span className="visually-hidden"> (needs your approval)</span>}
+                </h3>
+                <p>{s.desc}</p>
+              </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
