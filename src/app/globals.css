@@ -204,14 +204,14 @@ a:focus-visible {
 }
 
 .btn-primary {
-  background-color: #007fff;
+  background: linear-gradient(135deg, #007fff 0%, #00bfff 100%);
   color: var(--text-light);
-  border-color: #007fff;
+  border-color: transparent;
 }
 
 .btn-primary:hover {
-  background-color: #0066d6;
-  border-color: #0066d6;
+  background: linear-gradient(135deg, #0066d6 0%, #00a3e0 100%);
+  border-color: transparent;
 }
 
 .btn-outline {
@@ -431,12 +431,12 @@ a:focus-visible {
 }
 
 .btn-ink {
-  background-color: #007fff;
+  background: linear-gradient(135deg, #007fff 0%, #00bfff 100%);
   color: #fff;
 }
 
 .btn-ink:hover {
-  background-color: #0066d6;
+  background: linear-gradient(135deg, #0066d6 0%, #00a3e0 100%);
   box-shadow: 0 6px 16px rgba(11, 26, 51, 0.2);
   transform: translateY(-1px);
 }
