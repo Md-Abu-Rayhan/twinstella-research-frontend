@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { PACKAGES, SERVICES } from '@/data/catalog';
@@ -28,11 +28,11 @@ const SLIDES: Slide[] = [
   {
     id: 'packages',
     tab: 'Packages',
-    eyebrow: 'Research and ML advisory',
-    title: 'Rigorous AI and machine learning research support',
-    text: 'Milestone-based research formulation, reproducible experiments and manuscript readiness for academics and scientific teams.',
-    primary: { label: 'Explore packages', href: '#pricing' },
-    secondary: { label: 'Request a written scope', modal: 'manuscript' },
+    eyebrow: 'Research. Intelligence. AI.',
+    title: 'Research-driven solutions. Intelligent technology.',
+    text: 'We help researchers and organizations solve complex problems through scientific expertise, advanced analytics and artificial intelligence.',
+    primary: { label: 'Discuss Your Research', modal: '' },
+    secondary: { label: 'Explore Services', href: '#services' },
   },
   {
     id: 'experiments',
@@ -55,11 +55,11 @@ const SLIDES: Slide[] = [
   {
     id: 'ethics',
     tab: 'Governance',
-    eyebrow: 'Research integrity · NDA and COPE aligned',
+    eyebrow: 'Research integrity · Confidentiality',
     title: 'Confidentiality and academic governance',
-    text: 'Unpublished ideas, datasets and code remain your intellectual property under NDA, with no external AI training on client files.',
+    text: 'Unpublished ideas, datasets and code remain your intellectual property. Confidentiality and any use of AI tools are agreed in writing before files are shared.',
     primary: { label: 'Read ethics and scope', href: '#ethics' },
-    secondary: { label: 'Submit safely', modal: 'manuscript' },
+    secondary: { label: 'Discuss Your Research', modal: '' },
   },
 ];
 
@@ -205,15 +205,15 @@ function PublicationArt() {
 }
 
 const GOVERNANCE = [
-  { label: 'Client intellectual property', value: '100% retained' },
-  { label: 'External AI training on client files', value: 'Prohibited' },
+  { label: 'Client intellectual property', value: 'Retained by you' },
+  { label: 'AI tool use on client files', value: 'Agreed in writing' },
   { label: 'Data fabrication or falsification', value: 'Zero tolerance' },
   { label: 'Scope, cost and milestones', value: 'Agreed in writing' },
 ];
 
 function EthicsArt() {
   return (
-    <ArtCard title="Confidentiality and governance" meta="NDA before any file access">
+    <ArtCard title="Confidentiality and governance" meta="Agreed before files are shared">
       <ul className="art-rows art-rows-check">
         {GOVERNANCE.map((row) => (
           <li key={row.label}>
@@ -225,7 +225,7 @@ function EthicsArt() {
           </li>
         ))}
       </ul>
-      <p className="art-foot">Aligned with COPE guidance on author support</p>
+      <p className="art-foot">Terms set out in your written service agreement</p>
     </ArtCard>
   );
 }
@@ -295,6 +295,15 @@ export function Hero({ onOpenModal }: HeroProps) {
         if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
       }}
     >
+      <button
+        type="button"
+        className="hero-side-arrow hero-side-arrow-prev"
+        aria-label="Previous slide"
+        onClick={() => go(-1)}
+      >
+        <Icon name="chevron-left" />
+      </button>
+
       <div className="wrap">
         <div className="hero-slides">
           {SLIDES.map((slide, idx) => {
@@ -325,8 +334,8 @@ export function Hero({ onOpenModal }: HeroProps) {
           })}
         </div>
 
-        <div className="hero-bar">
-          <div className="hero-tabs" role="tablist" aria-label="Slides">
+        <div className="hero-carousel-controls">
+          <div className="hero-dots" role="tablist" aria-label="Slides">
             {SLIDES.map((slide, idx) => {
               const isActive = idx === active;
               return (
@@ -335,47 +344,25 @@ export function Hero({ onOpenModal }: HeroProps) {
                   type="button"
                   role="tab"
                   aria-selected={isActive}
+                  aria-label={`Slide ${idx + 1}`}
                   aria-controls={`hero-slide-${slide.id}`}
-                  className={`hero-tab${isActive ? ' is-active' : ''}`}
+                  className={`hero-dot${isActive ? ' is-active' : ''}`}
                   onClick={() => setActive(idx)}
-                >
-                  <span className="hero-tab-track" aria-hidden="true">
-                    {isActive && (
-                      <span
-                        key={`${active}-${paused}`}
-                        className={`hero-tab-fill${paused ? ' is-paused' : ''}`}
-                      />
-                    )}
-                  </span>
-                  <span className="hero-tab-num" aria-hidden="true">
-                    {idx + 1}
-                  </span>
-                  <span className="hero-tab-name">{slide.tab}</span>
-                </button>
+                />
               );
             })}
           </div>
-
-          <div className="hero-arrows">
-            <button
-              type="button"
-              className="hero-arrow"
-              aria-label="Previous slide"
-              onClick={() => go(-1)}
-            >
-              <Icon name="chevron-left" />
-            </button>
-            <button
-              type="button"
-              className="hero-arrow"
-              aria-label="Next slide"
-              onClick={() => go(1)}
-            >
-              <Icon name="chevron-right" />
-            </button>
-          </div>
         </div>
       </div>
+
+      <button
+        type="button"
+        className="hero-side-arrow hero-side-arrow-next"
+        aria-label="Next slide"
+        onClick={() => go(1)}
+      >
+        <Icon name="chevron-right" />
+      </button>
     </section>
   );
 }

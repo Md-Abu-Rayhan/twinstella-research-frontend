@@ -1,302 +1,385 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { AI_DOMAINS, ETHICS_ITEMS, PACKAGES, SERVICES } from '@/data/catalog';
-import { Icon, type IconName } from '@/components/Icon';
-import { Section } from '@/components/Section';
-
-const STANDARDS = [
-  'IEEE Xplore',
-  'Springer Nature',
-  'Elsevier ScienceDirect',
-  'ACM Digital Library',
-  'Scopus',
-  'Web of Science',
-  'PubMed / MEDLINE',
-];
+import { useState } from 'react';
+import { AI_DOMAINS } from '@/data/catalog';
+import { Icon } from '@/components/Icon';
+import { Reveal } from '@/components/Reveal';
 
 export function ComplianceStrip() {
+  const publishers = [
+    ['IEEE', 'Xplore'],
+    ['Springer', 'Nature'],
+    ['Elsevier', 'ScienceDirect'],
+    ['ACM', 'Digital Library'],
+    ['Scopus', 'Index'],
+    ['Web of', 'Science'],
+    ['PubMed', '/ MEDLINE'],
+  ];
+
   return (
-    <section className="standards" aria-label="Publisher and indexer standards">
-      <div className="wrap standards-row">
-        <p className="standards-label">
-          Formatting follows the author standards of these publishers and indexers
-        </p>
-        <ul className="standards-list">
-          {STANDARDS.map((name) => (
-            <li key={name}>{name}</li>
-          ))}
-        </ul>
+    <section className="compliance-strip">
+      <div className="container">
+        <div className="compliance-rail">
+          <span className="compliance-badge">Formatted for Global Publishers</span>
+          <div className="compliance-publishers-rail">
+            {publishers.map(([lead, rest], i) => (
+              <div key={lead} className="pub-slash-group">
+                <span className="pub-item">
+                  <strong>{lead}</strong> {rest}
+                </span>
+                {i < publishers.length - 1 && (
+                  <span className="pub-divider" aria-hidden="true">/</span>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
-  );
-}
-
-const FIGURES = [
-  { value: String(PACKAGES.length), label: 'Engagement packages, from $199 to $2,500+' },
-  { value: String(SERVICES.length), label: 'Scoped AI/ML research and editorial services' },
-  { value: '5', label: 'Core disciplines across science and computing' },
-  { value: '100%', label: 'Of client work under NDA, aligned with COPE' },
-];
-
-const COUNT_MS = 1400;
-
-/** Counts up to the figure the first time it scrolls into view. */
-function CountUp({ value }: { value: string }) {
-  const match = value.match(/^(\d+)(.*)$/);
-  const target = match ? Number(match[1]) : 0;
-  const suffix = match ? match[2] : '';
-  const ref = useRef<HTMLSpanElement | null>(null);
-  // Rendered at the final value, so the page reads correctly before scripts run.
-  const [shown, setShown] = useState(target);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !('IntersectionObserver' in window)) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    let frame = 0;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        const start = performance.now();
-        const tick = (now: number) => {
-          const progress = Math.min(1, (now - start) / COUNT_MS);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          setShown(Math.round(target * eased));
-          if (progress < 1) frame = requestAnimationFrame(tick);
-        };
-        frame = requestAnimationFrame(tick);
-      },
-      { threshold: 0.6 }
-    );
-    observer.observe(el);
-
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-    };
-  }, [target]);
-
-  return (
-    <span ref={ref} className="figure-value">
-      {match ? `${shown}${suffix}` : value}
-    </span>
   );
 }
 
 export function MetricsStrip() {
+  return null;
+}
+
+export function AiDomains() {
   return (
-    <section className="figures" aria-label="Stellarox at a glance">
-      <div className="wrap">
-        <ul className="figures-grid">
-          {FIGURES.map((item) => (
-            <li key={item.label}>
-              <CountUp value={item.value} />
-              <span className="figure-label">{item.label}</span>
-            </li>
+    <section className="section-wrapper ivory-bg" id="domains">
+      <div className="container">
+        <Reveal>
+          <div className="section-meta-header is-centered">
+            <span className="section-eyebrow">Subject-Matter Expertise</span>
+            <h2 className="section-headline">Specialized AI Research Domains</h2>
+            <p className="section-description">
+              Tailored research and technical experimentation support across emerging domains in modern Artificial Intelligence and Machine Learning.
+            </p>
+          </div>
+        </Reveal>
+
+        <div className="domains-directory-grid">
+          {AI_DOMAINS.slice(0, 6).map((domain, idx) => (
+            <div key={domain.title} className="domain-entry-row">
+              <div className="domain-icon-circle">
+                <i className={`${domain.icon}`} />
+              </div>
+              <div className="domain-entry-content">
+                <div className="domain-entry-top">
+                  <span className="domain-entry-num">0{idx + 1}</span>
+                  <span className="domain-quote-pill">Custom Scoped Quote</span>
+                </div>
+                <h3 className="domain-title">{domain.title}</h3>
+                <p className="domain-desc">{domain.description}</p>
+              </div>
+            </div>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   );
 }
 
-export function AiDomains() {
-  return (
-    <Section
-      id="domains"
-      title="Research domains"
-      tone="tint"
-      note="Research and technical experimentation support across current areas of artificial intelligence and machine learning. Each domain is quoted per project scope."
-    >
-      <ul className="gloss">
-        {AI_DOMAINS.map((domain) => (
-          <li key={domain.title} className="card">
-            <h3>{domain.title}</h3>
-            <p>{domain.description}</p>
-          </li>
-        ))}
-      </ul>
-    </Section>
-  );
-}
-
-const SAFEGUARDS = [
-  'COPE-aligned advisory boundaries',
-  'Signed NDA prior to manuscript or dataset access',
-  'Zero external AI training on client materials',
+// Read like a journal's author guidelines: what we commit to, and the lines we
+// don't cross. Only restates policies already published on the site.
+const ETHICS_LEDGER: { heading: string; kind: 'do' | 'dont'; items: { title: string; text: string }[] }[] = [
+  {
+    heading: 'We do',
+    kind: 'do',
+    items: [
+      {
+        title: 'Leave the IP and authorship with you',
+        text: 'Your ideas, code, data and drafts stay yours, and you remain responsible for the scientific claims.',
+      },
+      {
+        title: 'Agree scope and costs in writing',
+        text: 'Each quote sets out the research question, deliverables, timeline, revisions and milestones. Compute, paid datasets and software licences are listed before work starts.',
+      },
+      {
+        title: 'Handle your files confidentially',
+        text: 'Who can access them, and whether any AI tools may process them, is agreed in writing before you share them.',
+      },
+    ],
+  },
+  {
+    heading: 'We don’t',
+    kind: 'dont',
+    items: [
+      {
+        title: 'Fabricate data or results',
+        text: 'No invented experiments, synthetic data presented as real or adjusted metrics. Results come from the work actually done.',
+      },
+      {
+        title: 'Guarantee acceptance or indexing',
+        text: 'Publication decisions belong to journal editors and peer reviewers.',
+      },
+    ],
+  },
 ];
 
 export function EthicsSection() {
   return (
-    <Section
-      id="ethics"
-      title="Service boundaries and publication ethics"
-      note="Stellarox operates strictly under international academic integrity standards. We support authors in presenting their own research. We do not engage in dishonest academic practices."
-      aside={
-        <div className="sec-aside">
-          <p className="meta-label">Institutional safeguards</p>
-          <ul className="check-list">
-            {SAFEGUARDS.map((item) => (
-              <li key={item}>
-                <Icon name="check" size={18} />
-                <span>{item}</span>
-              </li>
+    <section className="forest-ethics-section" id="ethics">
+      <div className="container">
+        <div className="ethics-layout">
+          <div className="ethics-intro">
+            <span className="forest-eyebrow">Our Standards</span>
+            <h2 className="forest-ethics-title">Service Boundaries &amp; Publication Ethics</h2>
+            <p className="forest-ethics-sub">
+              We help researchers present their own work. These are the lines we hold on every
+              project.
+            </p>
+          </div>
+
+          <div className="ethics-ledger">
+            {ETHICS_LEDGER.map((group) => (
+              <div key={group.kind} className={`ethics-group is-${group.kind}`}>
+                <h3 className="ethics-group-head">{group.heading}</h3>
+                <ul className="ethics-rows">
+                  {group.items.map((item) => (
+                    <li key={item.title} className="ethics-row">
+                      <span className="ethics-mark" aria-hidden="true">
+                        {group.kind === 'do' ? <Icon name="check" size={16} /> : null}
+                      </span>
+                      <div>
+                        <p className="ethics-row-title">{item.title}</p>
+                        <p className="ethics-row-text">{item.text}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
-      }
-    >
-      <ul className="clauses">
-        {ETHICS_ITEMS.map((item) => (
-          <li key={item.title}>
-            <span className="clause-mark">
-              <Icon name="check" size={14} />
-            </span>
-            <div>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </Section>
+      </div>
+    </section>
   );
 }
+
+const DELIVERABLE_STAGES = [
+  {
+    step: '01',
+    title: 'Dataset Exploration & Integrity',
+    summary:
+      'Missing value imputation, imbalance mitigation, leakage checks, and documented exploratory analysis.',
+    artifact: 'eda_report.ipynb · schema_checks.py · leakage_audit.md',
+    checklist: [
+      'Train/validation/test split audit before feature transforms',
+      'Automated missingness & outlier diagnostics report',
+      'Clean stratified dataset serialized with SHA checksums',
+    ],
+  },
+  {
+    step: '02',
+    title: 'Architecture Implementation & Tuning',
+    summary:
+      'Scoped neural-network/classical model implementation with systematic hyperparameter optimization.',
+    artifact: 'train_pipeline.py · config.yaml · deterministic_seeds.json',
+    checklist: [
+      'Deterministic PyTorch/TensorFlow seed initialization',
+      'YAML-driven hyperparameter sweeps with logged convergence',
+      'Modular training script free of hard-coded paths',
+    ],
+  },
+  {
+    step: '03',
+    title: 'Baseline Benchmarking & Statistics',
+    summary:
+      'Multi-metric comparative tables, ablation evaluations, statistical significance (p-values), and confusion matrices.',
+    artifact: 'ablation_table.csv · wilcoxon_stats.tex · roc_curves.pdf',
+    checklist: [
+      'Paired significance testing across k-fold validation runs',
+      'High-DPI vector figures ready for IEEE/Springer columns',
+      'Component-wise ablation tables in CSV and LaTeX formats',
+    ],
+  },
+  {
+    step: '04',
+    title: 'Reproducible Code & Method Writing',
+    summary:
+      'Clean Jupyter notebooks, virtual environment configurations, and publication-ready experimental methodology write-up.',
+    artifact: 'requirements.txt · methods_draft.tex · reproducibility_log.md',
+    checklist: [
+      'Pinned environment packages & compute hardware notes',
+      'Clear LaTeX methodology & hyperparameter appendix tables',
+      'Step-by-step execution README for peer reviewers',
+    ],
+  },
+];
 
 interface TechnicalSuiteProps {
   onOpenModal: (serviceKey?: string, words?: string) => void;
 }
 
-const TOOLS = [
-  'PyTorch',
-  'TensorFlow / Keras',
-  'Hugging Face',
-  'Scikit-learn',
-  'Python (Pandas / SciPy)',
-  'R and RStudio',
-  'IBM SPSS',
-  'Stata',
-  'MATLAB',
-  'CUDA GPU computing',
-];
-
-const DELIVERABLES = [
-  {
-    title: 'Dataset exploration and integrity',
-    text: 'Missing value imputation, imbalance mitigation, leakage checks, and documented exploratory analysis.',
-  },
-  {
-    title: 'Architecture implementation and tuning',
-    text: 'Scoped neural-network or classical model implementation with systematic hyperparameter optimization.',
-  },
-  {
-    title: 'Baseline benchmarking and statistics',
-    text: 'Multi-metric comparative tables, ablation evaluations, statistical significance (p-values), and confusion matrices.',
-  },
-  {
-    title: 'Reproducible code and method writing',
-    text: 'Clean Jupyter notebooks, virtual environment configurations, and a publication-ready experimental methodology write-up.',
-  },
-];
-
 export function TechnicalSuite({ onOpenModal }: TechnicalSuiteProps) {
-  return (
-    <Section
-      id="statistics"
-      title="AI and statistical modeling suite"
-      tone="tint"
-      note="Results that hold up in review need defensible, reproducible technical workflows. Our specialists implement and evaluate models across standard frameworks and statistical packages."
-      aside={
-        <div className="sec-aside">
-          <p className="meta-label">Frameworks and packages</p>
-          <ul className="tag-list">
-            {TOOLS.map((tool) => (
-              <li key={tool}>{tool}</li>
-            ))}
-          </ul>
-        </div>
-      }
-    >
-      <h3 className="sub-title sub-title-first">Experimental deliverables</h3>
-      <ul className="clauses">
-        {DELIVERABLES.map((item) => (
-          <li key={item.title}>
-            <span className="clause-mark">
-              <Icon name="check" size={14} />
-            </span>
-            <div>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
+  const [activeStage, setActiveStage] = useState(0);
 
-      <div className="closing">
-        <p>
-          We deliver reproducible scripts, seed fixation, requirements specifications, and APA or
-          IEEE formatted comparison tables ready to insert directly into your manuscript results
-          section.
-        </p>
-        <button
-          type="button"
-          className="btn btn-ink"
-          onClick={() => onOpenModal('experiments')}
-        >
-          Discuss your dataset and experiments
-        </button>
+  const chips = [
+    'PyTorch',
+    'TensorFlow / Keras',
+    'Hugging Face',
+    'Scikit-learn',
+    'Python (Pandas / SciPy)',
+    'R & RStudio',
+    'IBM SPSS',
+    'STATA',
+    'MATLAB',
+    'CUDA GPU Computing',
+  ];
+
+  const currentStage = DELIVERABLE_STAGES[activeStage];
+
+  return (
+    <section className="section-wrapper mint-surface" id="statistics">
+      <div className="container">
+        <div className="suite-header-block">
+          <div>
+            <span className="section-eyebrow">Technical Capabilities</span>
+            <h2 className="section-headline">AI &amp; Statistical Modeling Suite</h2>
+            <p className="section-description">
+              Unassailable research requires defensible, reproducible technical workflows. Our specialists implement and evaluate models across standard frameworks and statistical packages.
+            </p>
+          </div>
+
+          <div className="software-chips-row">
+            {chips.map((chip) => (
+              <span key={chip} className="software-chip">
+                {chip}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="workbench-split-studio">
+          <div className="workbench-stage-nav" role="tablist" aria-label="Deliverable Stages">
+            {DELIVERABLE_STAGES.map((st, idx) => (
+              <button
+                key={st.step}
+                type="button"
+                role="tab"
+                aria-selected={idx === activeStage}
+                className={`workbench-nav-item${idx === activeStage ? ' active' : ''}`}
+                onClick={() => setActiveStage(idx)}
+              >
+                <span className="workbench-item-step">{st.step}</span>
+                <div className="workbench-item-text">
+                  <strong>{st.title}</strong>
+                  <span>{st.summary}</span>
+                </div>
+              </button>
+            ))}
+          </div>
+
+          <div className="workbench-inspector-card">
+            <div className="inspector-header">
+              <span className="inspector-badge">Stage {currentStage.step} Verification</span>
+              <h3>{currentStage.title}</h3>
+            </div>
+
+            <p className="inspector-summary">{currentStage.summary}</p>
+
+            <ul className="inspector-checklist">
+              {currentStage.checklist.map((item) => (
+                <li key={item}>
+                  <i className="fa-solid fa-check" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="inspector-artifact-box">
+              <span className="inspector-art-label">Included Deliverables</span>
+              <code>{currentStage.artifact}</code>
+            </div>
+
+            <div className="inspector-footer">
+              <p>
+                Reproducible scripts, seed fixation, requirements specifications, and APA/IEEE formatted comparison tables included.
+              </p>
+              <button
+                type="button"
+                className="btn btn-primary open-modal-trigger"
+                onClick={() => onOpenModal('experiments')}
+              >
+                <span>Consult on Your Dataset &amp; Experiments</span>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }
 
-const STEPS: { title: string; text: string; icon: IconName }[] = [
+// The customer journey from the implementation brief. `approval` marks the points
+// where nothing moves on without the client.
+const PROCESS_STEPS: {
+  num: string;
+  title: string;
+  desc: string;
+  approval?: boolean;
+}[] = [
   {
-    title: 'Submit a draft or brief',
-    text: 'Upload your manuscript draft, experimental notes, or dataset under our strict non-disclosure agreement.',
-    icon: 'upload',
+    num: '01',
+    title: 'Inquiry',
+    desc: 'Send a short inquiry: your topic, what you need and any deadline. No files are needed at this stage.',
   },
   {
-    title: 'Specialist matching and scope',
-    text: 'Your work is assigned to an AI/ML subject-matter specialist who provides a written feasibility scope and quotation.',
-    icon: 'users',
+    num: '02',
+    title: 'Scope Review',
+    desc: 'We check the request is within scope, ask for any files we need, and send a written scope with deliverables, timeline and quote.',
   },
   {
-    title: 'Technical execution and review',
-    text: 'Substantive technical editing, experimental verification, and venue guideline formatting executed across defined milestones.',
-    icon: 'edit',
+    num: '03',
+    title: 'Agreement',
+    desc: 'You review the scope, price and payment terms. Work starts only after you approve them.',
+    approval: true,
   },
   {
-    title: 'Delivery and rebuttal support',
-    text: 'Receive tracked changes, clean files, reproducibility notes, and continued guidance during reviewer responses.',
-    icon: 'send',
+    num: '04',
+    title: 'Work & Updates',
+    desc: 'We work through the agreed milestones and keep you updated. You answer questions and give feedback when needed.',
+  },
+  {
+    num: '05',
+    title: 'Delivery',
+    desc: 'We deliver the agreed outputs. You review them, and any revisions included in your scope are completed before the project closes.',
+    approval: true,
   },
 ];
 
 export function WorkflowSection() {
   return (
-    <Section
-      id="how-it-works"
-      title="How the process works"
-      layout="stack"
-      tone="blue"
-      note="Four steps, from the first upload of a manuscript or experiment to support after submission"
-    >
-      <ol className="steps">
-        {STEPS.map((step, idx) => (
-          <li key={step.title}>
-            <span className="icon-tile">
-              <Icon name={step.icon} />
-            </span>
-            <span className="item-num">Step {idx + 1}</span>
-            <h3>{step.title}</h3>
-            <p>{step.text}</p>
-          </li>
-        ))}
-      </ol>
-    </Section>
+    <section className="section-wrapper ivory-bg" id="how-it-works">
+      <div className="container">
+        <Reveal>
+          <div className="section-meta-header is-centered">
+            <span className="section-eyebrow">Engagement Process</span>
+            <h2 className="section-headline">How the Process Works</h2>
+            <p className="section-description">
+              Five clear steps from your first message to final delivery. The filled steps need
+              your approval, so no work starts until you agree the scope.
+            </p>
+          </div>
+        </Reveal>
+
+        <ol className="workflow-timeline">
+          {PROCESS_STEPS.map((s) => (
+            <li key={s.num} className={`workflow-milestone${s.approval ? ' is-approval' : ''}`}>
+              <div className="milestone-node" aria-hidden="true">
+                {s.num}
+              </div>
+              <div className="milestone-body">
+                <h3>
+                  {s.title}
+                  {s.approval && <span className="visually-hidden"> (needs your approval)</span>}
+                </h3>
+                <p>{s.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
   );
 }

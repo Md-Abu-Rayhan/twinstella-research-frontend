@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { PACKAGES } from '@/data/catalog';
 import { Icon } from '@/components/Icon';
-import { Section } from '@/components/Section';
+import { Reveal } from '@/components/Reveal';
 
 interface PricingPackagesProps {
   onOpenModal: (serviceKey?: string, words?: string) => void;
@@ -14,80 +14,82 @@ export function PricingPackages({ onOpenModal }: PricingPackagesProps) {
   const [openPkg, setOpenPkg] = useState<string | null>(null);
 
   return (
-    <Section
-      id="pricing"
-      title="Research packages"
-      layout="stack"
-      tone="tint"
-      note="Milestone-based packages for international researchers, academics and scientific teams. Every engagement begins with a written scope and feasibility check."
-    >
-      <div className="pk-grid">
-        {PACKAGES.map((pkg) => {
-          const isOpen = openPkg === pkg.num;
-          const detailsId = `pk-details-${pkg.serviceKey}`;
-          const classes = [
-            'pk',
-            pkg.recommended ? 'pk-featured' : '',
-            isOpen ? 'is-open' : '',
-          ]
-            .filter(Boolean)
-            .join(' ');
+    <section className="section-wrapper ivory-bg" id="pricing">
+      <div className="container">
+        <Reveal>
+          <div className="section-meta-header is-centered">
+            <span className="section-eyebrow">Structured Engagement Tiers</span>
+            <h2 className="section-headline">International Research Packages</h2>
+            <p className="section-description">
+              Transparent, milestone-based packages designed for international researchers, academics, and scientific teams. Every engagement begins with a written scope and feasibility check.
+            </p>
+          </div>
+        </Reveal>
 
-          return (
-            <article key={pkg.num} className={classes}>
-              <header className="pk-head">
-                <p className="pk-num">{pkg.num}</p>
-                <h3 className="pk-title">{pkg.title}</h3>
-              </header>
+        <Reveal>
+          <div className="pk-grid">
+            {PACKAGES.map((pkg) => {
+              const isOpen = openPkg === pkg.num;
+              const detailsId = `pk-details-${pkg.serviceKey}`;
+              const classes = ['pk', pkg.recommended ? 'pk-featured' : '', isOpen ? 'is-open' : '']
+                .filter(Boolean)
+                .join(' ');
 
-              <p className="pk-for">{pkg.target}</p>
+              return (
+                <article key={pkg.num} className={classes}>
+                  <header className="pk-head">
+                    <p className="pk-num">{pkg.num}</p>
+                    <h3 className="pk-title">{pkg.title}</h3>
+                  </header>
 
-              <div className="pk-fee">
-                <p>
-                  <span className="pk-price">{pkg.priceStart}</span>{' '}
-                  <span className="pk-range">{pkg.priceEnd}</span>
-                </p>
-                <p className="pk-bdt">{pkg.bdtNote}</p>
-              </div>
+                  <p className="pk-for">{pkg.target}</p>
 
-              <button
-                type="button"
-                className="text-link pk-toggle"
-                aria-expanded={isOpen}
-                aria-controls={detailsId}
-                onClick={() => setOpenPkg(isOpen ? null : pkg.num)}
-              >
-                {isOpen ? 'Hide details' : 'See what is included'}
-                <Icon name="chevron-down" size={16} />
-              </button>
+                  <div className="pk-fee">
+                    <p>
+                      <span className="pk-price">{pkg.priceStart}</span>{' '}
+                      <span className="pk-range">{pkg.priceEnd}</span>
+                    </p>                  </div>
 
-              <ul className="pk-inc" id={detailsId}>
-                {pkg.inclusions.map((item) => (
-                  <li key={item}>
-                    <Icon name="check" size={16} />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+                  <button
+                    type="button"
+                    className="text-link pk-toggle"
+                    aria-expanded={isOpen}
+                    aria-controls={detailsId}
+                    onClick={() => setOpenPkg(isOpen ? null : pkg.num)}
+                  >
+                    {isOpen ? 'Hide details' : 'See what is included'}
+                    <Icon name="chevron-down" size={16} />
+                  </button>
 
-              <p className="pk-exc">
-                <b>Scope limits</b>
-                {pkg.exclusions}
-              </p>
+                  <ul className="pk-inc" id={detailsId}>
+                    {pkg.inclusions.map((item) => (
+                      <li key={item}>
+                        <Icon name="check" size={16} />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
 
-              <div className="pk-cta">
-                <button
-                  type="button"
-                  className={`btn btn-block ${pkg.recommended ? 'btn-ink' : 'btn-soft'}`}
-                  onClick={() => onOpenModal(pkg.serviceKey)}
-                >
-                  {pkg.ctaLabel}
-                </button>
-              </div>
-            </article>
-          );
-        })}
+                  <p className="pk-exc">
+                    <b>Scope limits</b>
+                    {pkg.exclusions}
+                  </p>
+
+                  <div className="pk-cta">
+                    <button
+                      type="button"
+                      className={`btn btn-block ${pkg.recommended ? 'btn-ink' : 'btn-soft'}`}
+                      onClick={() => onOpenModal(pkg.serviceKey)}
+                    >
+                      {pkg.ctaLabel}
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </Reveal>
       </div>
-    </Section>
+    </section>
   );
 }

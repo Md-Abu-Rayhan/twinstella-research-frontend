@@ -1,138 +1,205 @@
 'use client';
 
-import { Fragment, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { SERVICES, type ServiceCategory, type ServiceItem } from '@/data/catalog';
-import { Icon } from '@/components/Icon';
-import { Section } from '@/components/Section';
 
 interface ServiceCatalogueProps {
   onOpenModal: (serviceKey?: string, words?: string) => void;
 }
 
-type Filter = 'all' | ServiceCategory;
-
-// `short` is the label a phone shows, where two filters share a row.
-const CATEGORIES: { key: ServiceCategory; label: string; short: string }[] = [
-  { key: 'development', label: 'Research development', short: 'Development' },
-  { key: 'experiments', label: 'ML experiments and code', short: 'Experiments' },
-  { key: 'manuscript', label: 'Manuscript support', short: 'Manuscript' },
-  { key: 'publication', label: 'Publication support', short: 'Publication' },
+const CATEGORIES: { key: ServiceCategory; label: string }[] = [
+  { key: 'development', label: 'Research Development' },
+  { key: 'experiments', label: 'ML Experiments & Code' },
+  { key: 'manuscript', label: 'Manuscript Support' },
+  { key: 'publication', label: 'Publication Support' },
 ];
 
-// Collapsed, the full list stops after the first category.
-const PREVIEW_COUNT = SERVICES.filter((svc) => svc.category === CATEGORIES[0].key).length;
+// Below this width each category opens its own cards in place, like an accordion.
+const MOBILE_QUERY = '(max-width: 680px)';
+const INITIAL_VISIBLE = 4;
 
-function ServiceRow({
+function byCategory(key: ServiceCategory) {
+  return SERVICES.filter((s) => s.category === key);
+}
+
+function ServiceCard({
   svc,
-  onRequest,
+  index,
+  onOpenModal,
 }: {
   svc: ServiceItem;
-  onRequest: (serviceKey: string) => void;
+  index: number;
+  onOpenModal: ServiceCatalogueProps['onOpenModal'];
 }) {
   return (
-    <li className="svc-row">
-      <div className="svc-main">
-        <h3 className="svc-title">{svc.title}</h3>
-        <p className="svc-desc">{svc.description}</p>
+    <div
+      className="service-directory-card"
+      data-category={svc.category}
+    >
+      <div className="card-top-row">
+        <span className="card-tag">
+          {String(index + 1).padStart(2, '0')} · {svc.tag}
+        </span>
+        <i className={`${svc.icon} card-icon-glyph`} />
       </div>
-      <ul className="svc-del">
-        {svc.deliverables.map((item) => (
-          <li key={item}>{item}</li>
+      <h3 className="card-title">{svc.title}</h3>
+      <p className="card-copy">{svc.description}</p>
+      <div className="card-deliverables">
+        {svc.deliverables.map((del) => (
+          <div key={del} className="deliverable-line">
+            <i className="fa-solid fa-check" /> <span>{del}</span>
+          </div>
         ))}
-      </ul>
-      <p className="svc-fee">{svc.price}</p>
-      <div className="svc-act">
+      </div>
+      <div className="card-bottom-row">
+        <span className="card-price-tag">{svc.price}</span>
         <button
           type="button"
-          className="text-link"
-          aria-label={`Request a quote for ${svc.title}`}
-          onClick={() => onRequest(svc.serviceKey)}
+          className="card-cta-anchor"
+          onClick={() => onOpenModal(svc.serviceKey)}
         >
-          Request quote
-          <Icon name="arrow-right" size={16} />
+          Request Quote &rarr;
         </button>
       </div>
-    </li>
+    </div>
   );
 }
 
 export function ServiceCatalogue({ onOpenModal }: ServiceCatalogueProps) {
-  const [filter, setFilter] = useState<Filter>('all');
-  const [showAll, setShowAll] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  // Desktop: the category shown in the right-hand pane.
+  const [active, setActive] = useState<ServiceCategory>('development');
+  // Mobile: the one category whose cards are expanded, or none.
+  const [openMobile, setOpenMobile] = useState<ServiceCategory | null>(null);
+  // Tracks which categories have expanded beyond the initial 4 cards.
+  const [expanded, setExpanded] = useState<Partial<Record<ServiceCategory, boolean>>>({});
 
-  const tabs: { key: Filter; label: string; short: string; count: number }[] = [
-    { key: 'all', label: 'All services', short: 'All services', count: SERVICES.length },
-    ...CATEGORIES.map((cat) => ({
-      ...cat,
-      count: SERVICES.filter((svc) => svc.category === cat.key).length,
-    })),
-  ];
+  const toggleExpanded = (key: ServiceCategory) => {
+    setExpanded((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
 
-  const collapsed = filter === 'all' && !showAll;
-  const visibleCategories = CATEGORIES.filter((cat) =>
-    filter === 'all' ? !collapsed || cat.key === CATEGORIES[0].key : cat.key === filter
-  );
+  const renderSeeMoreButton = (key: ServiceCategory, total: number) => {
+    if (total <= INITIAL_VISIBLE) return null;
+    const isExpanded = Boolean(expanded[key]);
+    return (
+      <div className="services-see-more-wrap">
+        <button
+          type="button"
+          className="btn btn-outline services-see-more-btn"
+          onClick={() => toggleExpanded(key)}
+        >
+          {isExpanded ? 'Show Less' : `See More (${total - INITIAL_VISIBLE} more)`}
+          <i className={`fa-solid fa-chevron-${isExpanded ? 'up' : 'down'}`} aria-hidden="true" />
+        </button>
+      </div>
+    );
+  };
+
+  useEffect(() => {
+    const mq = window.matchMedia(MOBILE_QUERY);
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  const handleCategory = (key: ServiceCategory, button: HTMLButtonElement) => {
+    if (!isMobile) {
+      setActive(key);
+      return;
+    }
+    const opening = openMobile !== key;
+    setOpenMobile(opening ? key : null);
+    // Closing the panel above can push this button off screen, so bring it back.
+    if (opening) {
+      requestAnimationFrame(() => button.scrollIntoView({ block: 'start', behavior: 'smooth' }));
+    }
+  };
 
   return (
-    <Section
-      id="services"
-      title="Service catalogue"
-      layout="stack"
-      note={`${SERVICES.length} individually scoped services covering research development, technical experimentation, manuscript improvement and publication readiness`}
-    >
-      <div className="tabs" role="group" aria-label="Filter services by category">
-        {tabs.map((tab) => (
-          <button
-            key={tab.key}
-            type="button"
-            className="tab"
-            aria-pressed={filter === tab.key}
-            onClick={() => {
-              setFilter(tab.key);
-              setShowAll(false);
-            }}
-          >
-            <span className="tab-long">{tab.label}</span>
-            <span className="tab-short">{tab.short}</span>
-            <span className="tab-count">{tab.count}</span>
-          </button>
-        ))}
-      </div>
+    <section className="section-wrapper mint-surface" id="services">
+      <div className="container">
+        <div className="services-sidebar-layout">
+          <aside className="services-filter-sidebar">
+            <span className="section-eyebrow">Comprehensive Catalogue</span>
+            <h2 className="services-sidebar-title">Stellarox AI &amp; ML Services</h2>
+            <p className="services-sidebar-desc">
+              Individual scoped services covering research development, technical experimentation, manuscript improvement and venue publication readiness.
+            </p>
 
-      <div className="card svc-card">
-        <div className="svc-cols" aria-hidden="true">
-          <span>Service</span>
-          <span>Deliverables</span>
-          <span>Fee, USD</span>
-          <span />
+            <div className="services-rail-tabs" aria-label="Service categories">
+              {CATEGORIES.map((cat) => {
+                const items = byCategory(cat.key);
+                const isOn = isMobile ? openMobile === cat.key : active === cat.key;
+                const panelId = `svc-panel-${cat.key}`;
+
+                return (
+                  <div key={cat.key} className="rail-tab-group">
+                    <button
+                      type="button"
+                      className={`rail-tab-btn${isOn ? ' active' : ''}`}
+                      aria-expanded={isMobile ? isOn : undefined}
+                      aria-pressed={isMobile ? undefined : isOn}
+                      aria-controls={isMobile ? panelId : undefined}
+                      onClick={(e) => handleCategory(cat.key, e.currentTarget)}
+                    >
+                      <span>{cat.label}</span>
+                      <span className="rail-tab-count">
+                        {items.length}
+                        <i className="fa-solid fa-chevron-down rail-tab-chevron" aria-hidden="true" />
+                      </span>
+                    </button>
+
+                    {isMobile && isOn && (
+                      <div className="svc-acc-panel" id={panelId}>
+                        {(expanded[cat.key] ? items : items.slice(0, INITIAL_VISIBLE)).map((svc, idx) => (
+                          <ServiceCard key={svc.title} svc={svc} index={idx} onOpenModal={onOpenModal} />
+                        ))}
+                        {renderSeeMoreButton(cat.key, items.length)}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="sidebar-scope-callout">
+              <span>Need multi-milestone bundling?</span>
+              <button
+                type="button"
+                className="sidebar-quote-link"
+                onClick={() => onOpenModal('collaboration')}
+              >
+                Request Custom Scope &rarr;
+              </button>
+            </div>
+          </aside>
+
+          <div className="services-directory-pane">
+            {(() => {
+              const activeItems = byCategory(active);
+              const visibleItems = expanded[active]
+                ? activeItems
+                : activeItems.slice(0, INITIAL_VISIBLE);
+              return (
+                <>
+                  <div className="services-directory-grid">
+                    {visibleItems.map((svc, idx) => (
+                      <ServiceCard
+                        key={`${active}-${svc.title}`}
+                        svc={svc}
+                        index={idx}
+                        onOpenModal={onOpenModal}
+                      />
+                    ))}
+                  </div>
+                  {renderSeeMoreButton(active, activeItems.length)}
+                </>
+              );
+            })()}
+          </div>
         </div>
-
-        {/* Keyed by filter, so a new category fades in instead of snapping. */}
-        <ul className="svc-list" key={filter}>
-          {visibleCategories.map((cat) => (
-            <Fragment key={cat.key}>
-              {filter === 'all' && <li className="svc-group">{cat.label}</li>}
-              {SERVICES.filter((svc) => svc.category === cat.key).map((svc) => (
-                <ServiceRow key={svc.title} svc={svc} onRequest={onOpenModal} />
-              ))}
-            </Fragment>
-          ))}
-        </ul>
-
-        {filter === 'all' && (
-          <button
-            type="button"
-            className="svc-more"
-            aria-expanded={showAll}
-            onClick={() => setShowAll((prev) => !prev)}
-          >
-            {showAll
-              ? `Show the first ${PREVIEW_COUNT} only`
-              : `Show all ${SERVICES.length} services`}
-            <Icon name="chevron-down" size={18} className={showAll ? 'is-flipped' : undefined} />
-          </button>
-        )}
       </div>
-    </Section>
+    </section>
   );
 }

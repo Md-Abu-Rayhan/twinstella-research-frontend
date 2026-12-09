@@ -1,4 +1,4 @@
-import type { ReactNode, SVGProps } from 'react';
+﻿import type { ReactNode, SVGProps } from 'react';
 
 // Lucide paths, drawn at one stroke so every icon on the page matches.
 const PATHS = {

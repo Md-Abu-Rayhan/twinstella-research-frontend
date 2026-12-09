@@ -5,36 +5,28 @@ import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
 import {
   ComplianceStrip,
-  MetricsStrip,
   AiDomains,
   EthicsSection,
-  TechnicalSuite,
   WorkflowSection,
 } from '@/components/DomainAndEthics';
 import { PricingPackages } from '@/components/PricingPackages';
-import { AboutSection, WhyStellaroxSection } from '@/components/AboutSection';
+import { AboutSection } from '@/components/AboutSection';
 import { ServiceCatalogue } from '@/components/ServiceCatalogue';
 import { FaqSection, ContactSection, Footer } from '@/components/FaqAndContact';
 import { ProjectModal, FloatingWhatsapp, ToastBar } from '@/components/ProjectModal';
-import { useScrollReveal } from '@/components/useScrollReveal';
 
 export default function HomePage() {
   const [modalOpen, setModalOpen] = useState(false);
-  const [modalService, setModalService] = useState('manuscript');
-  const [modalWords, setModalWords] = useState('3500');
+  // Empty means the general "Discuss Your Research" form, with no category preselected.
+  const [modalService, setModalService] = useState('');
   const [toastMsg, setToastMsg] = useState('');
   const [toastVisible, setToastVisible] = useState(false);
-
-  useScrollReveal();
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const handleOpenModal = useCallback((serviceKey = 'manuscript', words?: string) => {
+  const handleOpenModal = useCallback((serviceKey = '') => {
     setModalService(serviceKey);
-    if (words) setModalWords(words);
     setModalOpen(true);
   }, []);
-
-  const handleCloseModal = useCallback(() => setModalOpen(false), []);
 
   const handleShowToast = useCallback((message: string) => {
     setToastMsg(message);
@@ -42,28 +34,23 @@ export default function HomePage() {
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
     toastTimerRef.current = setTimeout(() => {
       setToastVisible(false);
-    }, 5000);
+    }, 4000);
   }, []);
 
   return (
     <>
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
       <Header onOpenModal={handleOpenModal} />
 
-      <main id="main">
+      <main>
+        {/* Order follows the implementation brief's nine-section homepage. */}
         <Hero onOpenModal={handleOpenModal} />
         <ComplianceStrip />
-        <MetricsStrip />
-        <AboutSection />
-        <WhyStellaroxSection />
-        <PricingPackages onOpenModal={handleOpenModal} />
         <ServiceCatalogue onOpenModal={handleOpenModal} />
+        <PricingPackages onOpenModal={handleOpenModal} />
         <AiDomains />
-        <EthicsSection />
-        <TechnicalSuite onOpenModal={handleOpenModal} />
         <WorkflowSection />
+        <EthicsSection />
+        <AboutSection />
         <FaqSection />
         <ContactSection onShowToast={handleShowToast} />
       </main>
@@ -73,8 +60,7 @@ export default function HomePage() {
       <ProjectModal
         isOpen={modalOpen}
         initialService={modalService}
-        initialWords={modalWords}
-        onClose={handleCloseModal}
+        onClose={() => setModalOpen(false)}
         onShowToast={handleShowToast}
       />
 
