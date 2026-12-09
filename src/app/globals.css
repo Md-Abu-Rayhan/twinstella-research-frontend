@@ -37,11 +37,11 @@
   --text-light-muted: rgba(255, 255, 255, 0.64);
 
   /* Disciplined Accent */
-  --accent: #0070f0;
-  --accent-ink: #0a57c2;
-  --accent-hover: #0a57c2;
-  --accent-mint: #6cbcff;
-  --accent-amber: #0070f0;
+  --accent: #ff5a12;
+  --accent-ink: #d94608;
+  --accent-hover: #e04a08;
+  --accent-mint: #ff8a54;
+  --accent-amber: #ff5a12;
 
   /* WhatsApp Default Brand Color */
   --whatsapp: #25d366;
@@ -50,8 +50,8 @@
   /* Semantic Status (toned to palette) */
   --danger: #c62828;
   --danger-bg: #fef2f2;
-  --success: #0a57c2;
-  --success-bg: #eef5ff;
+  --success: #d94608;
+  --success-bg: #fff3ed;
 
   /* Nested Radii (4 / 8 / 12 / 16) */
   --radius-xs: 4px;
@@ -63,13 +63,13 @@
     --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Main Branch (stellarox.com) Brand Tokens */
-  --blue: #0070f0;
-  --blue-deep: #0a57c2;
-  --blue-band: #0a5fd0;
-  --sky: #6cbcff;
+  --blue: #ff5a12;
+  --blue-deep: #d94608;
+  --blue-band: #e04a08;
+  --sky: #ff8a54;
   --navy: #071b3d;
-  --tint: #eef5ff;
-  --tint-2: #dbe9ff;
+  --tint: #fff3ed;
+  --tint-2: #ffe2d4;
   --paper: #f4f8fd;
   --sheet: #ffffff;
   --raised: #e8f0fb;
@@ -233,8 +233,8 @@ a:focus-visible {
 }
 
 .forest-mint-btn:hover {
-  background-color: #eef5ff;
-  border-color: #eef5ff;
+  background-color: #fff3ed;
+  border-color: #fff3ed;
 }
 
 .btn-whatsapp {
@@ -436,7 +436,7 @@ a:focus-visible {
 }
 
 .btn-ink:hover {
-  background-color: #0a57c2;
+  background-color: #e04a08;
   box-shadow: 0 6px 16px rgba(11, 26, 51, 0.2);
   transform: translateY(-1px);
 }
@@ -645,7 +645,7 @@ a:focus-visible {
   }
 
   .hero-side-arrow:hover {
-    background-color: rgba(0, 112, 240, 0.35);
+    background-color: rgba(255, 90, 18, 0.35);
     border-color: rgba(255, 255, 255, 0.6);
   }
 
@@ -1781,7 +1781,7 @@ a:focus-visible {
 
 @media (hover: hover) {
   .pk:hover {
-    border-color: rgba(0, 112, 240, 0.4);
+    border-color: rgba(255, 90, 18, 0.4);
     box-shadow: 0 12px 28px rgba(11, 26, 51, 0.1);
     transform: translateY(-4px);
   }
@@ -2480,7 +2480,7 @@ a:focus-visible {
   background-color: var(--blue);
   border-color: var(--blue);
   color: #fff;
-  box-shadow: 0 0 0 4px rgba(0, 112, 240, 0.15);
+  box-shadow: 0 0 0 4px rgba(255, 90, 18, 0.15);
 }
 
 /* Screen-reader-only text: names the approval steps that the filled circle
