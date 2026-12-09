@@ -16,6 +16,7 @@ const CATEGORIES: { key: ServiceCategory; label: string }[] = [
 
 // Below this width each category opens its own cards in place, like an accordion.
 const MOBILE_QUERY = '(max-width: 680px)';
+const INITIAL_VISIBLE = 4;
 
 function byCategory(key: ServiceCategory) {
   return SERVICES.filter((s) => s.category === key);
@@ -70,6 +71,29 @@ export function ServiceCatalogue({ onOpenModal }: ServiceCatalogueProps) {
   const [active, setActive] = useState<ServiceCategory>('development');
   // Mobile: the one category whose cards are expanded, or none.
   const [openMobile, setOpenMobile] = useState<ServiceCategory | null>(null);
+  // Tracks which categories have expanded beyond the initial 4 cards.
+  const [expanded, setExpanded] = useState<Partial<Record<ServiceCategory, boolean>>>({});
+
+  const toggleExpanded = (key: ServiceCategory) => {
+    setExpanded((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const renderSeeMoreButton = (key: ServiceCategory, total: number) => {
+    if (total <= INITIAL_VISIBLE) return null;
+    const isExpanded = Boolean(expanded[key]);
+    return (
+      <div className="services-see-more-wrap">
+        <button
+          type="button"
+          className="btn btn-outline services-see-more-btn"
+          onClick={() => toggleExpanded(key)}
+        >
+          {isExpanded ? 'Show Less' : `See More (${total - INITIAL_VISIBLE} more)`}
+          <i className={`fa-solid fa-chevron-${isExpanded ? 'up' : 'down'}`} aria-hidden="true" />
+        </button>
+      </div>
+    );
+  };
 
   useEffect(() => {
     const mq = window.matchMedia(MOBILE_QUERY);
@@ -128,9 +152,10 @@ export function ServiceCatalogue({ onOpenModal }: ServiceCatalogueProps) {
 
                     {isMobile && isOn && (
                       <div className="svc-acc-panel" id={panelId}>
-                        {items.map((svc, idx) => (
+                        {(expanded[cat.key] ? items : items.slice(0, INITIAL_VISIBLE)).map((svc, idx) => (
                           <ServiceCard key={svc.title} svc={svc} index={idx} onOpenModal={onOpenModal} />
                         ))}
+                        {renderSeeMoreButton(cat.key, items.length)}
                       </div>
                     )}
                   </div>
@@ -151,16 +176,27 @@ export function ServiceCatalogue({ onOpenModal }: ServiceCatalogueProps) {
           </aside>
 
           <div className="services-directory-pane">
-            <div className="services-directory-grid">
-              {byCategory(active).map((svc, idx) => (
-                <ServiceCard
-                  key={`${active}-${svc.title}`}
-                  svc={svc}
-                  index={idx}
-                  onOpenModal={onOpenModal}
-                />
-              ))}
-            </div>
+            {(() => {
+              const activeItems = byCategory(active);
+              const visibleItems = expanded[active]
+                ? activeItems
+                : activeItems.slice(0, INITIAL_VISIBLE);
+              return (
+                <>
+                  <div className="services-directory-grid">
+                    {visibleItems.map((svc, idx) => (
+                      <ServiceCard
+                        key={`${active}-${svc.title}`}
+                        svc={svc}
+                        index={idx}
+                        onOpenModal={onOpenModal}
+                      />
+                    ))}
+                  </div>
+                  {renderSeeMoreButton(active, activeItems.length)}
+                </>
+              );
+            })()}
           </div>
         </div>
       </div>

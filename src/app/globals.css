@@ -204,13 +204,15 @@ a:focus-visible {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #007fff 0%, #00bfff 100%);
+  background: linear-gradient(90deg, #007fff 0%, #00bfff 100%);
+  background-origin: border-box;
   color: var(--text-light);
   border-color: transparent;
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg, #0066d6 0%, #00a3e0 100%);
+  background: linear-gradient(90deg, #0066d6 0%, #00a3e0 100%);
+  background-origin: border-box;
   border-color: transparent;
 }
 
@@ -431,12 +433,12 @@ a:focus-visible {
 }
 
 .btn-ink {
-  background: linear-gradient(135deg, #007fff 0%, #00bfff 100%);
+  background: linear-gradient(90deg, #007fff 0%, #00bfff 100%);
   color: #fff;
 }
 
 .btn-ink:hover {
-  background: linear-gradient(135deg, #0066d6 0%, #00a3e0 100%);
+  background: linear-gradient(90deg, #0066d6 0%, #00a3e0 100%);
   box-shadow: 0 6px 16px rgba(11, 26, 51, 0.2);
   transform: translateY(-1px);
 }
@@ -1290,7 +1292,7 @@ a:focus-visible {
 }
 
 .vm-tab-btn.active {
-  background-color: var(--accent);
+  background: linear-gradient(90deg, #007fff 0%, #00bfff 100%);
   color: var(--text-light);
 }
 
@@ -1893,8 +1895,9 @@ a:focus-visible {
 }
 
 .rail-tab-btn.active {
-  background-color: var(--accent);
-  border-color: var(--accent);
+  background: linear-gradient(90deg, #007fff 0%, #00bfff 100%);
+  background-origin: border-box;
+  border-color: transparent;
   color: var(--text-light);
 }
 
@@ -1960,6 +1963,20 @@ a:focus-visible {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
+}
+
+.services-see-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.svc-acc-panel .services-see-more-wrap {
+  margin-top: 4px;
+}
+
+.services-see-more-btn i {
+  font-size: 11px;
 }
 
 .service-directory-card {
