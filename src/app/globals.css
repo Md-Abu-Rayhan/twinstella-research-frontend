@@ -22,9 +22,9 @@
   --border-forest: rgba(255, 255, 255, 0.16);
   --border-forest-strong: rgba(255, 255, 255, 0.34);
 
-  /* Quiet Hairlines (6-16% ink opacity) */
-  --border-hairline: rgba(11, 26, 51, 0.09);
-  --border-strong: rgba(11, 26, 51, 0.18);
+  /* Card & Surface Hairlines */
+  --border-hairline: rgba(11, 26, 51, 0.16);
+  --border-strong: rgba(11, 26, 51, 0.28);
 
   /* Three Text Roles */
   --text-primary: #0b1a33;
@@ -76,7 +76,7 @@
   --ink: #0b1a33;
   --ink-2: #43516a;
   --ink-3: #64728b;
-  --rule: rgba(11, 26, 51, 0.1);
+  --rule: rgba(11, 26, 51, 0.16);
   --rule-2: rgba(11, 26, 51, 0.24);
   --del: #c62828;
   --del-soft: rgba(198, 40, 40, 0.08);
