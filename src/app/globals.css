@@ -544,7 +544,7 @@ a:focus-visible {
 .hero-eyebrow {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
@@ -554,7 +554,7 @@ a:focus-visible {
 .hero-eyebrow::before {
   content: '';
   flex-shrink: 0;
-  width: 24px;
+  width: 8px;
   height: 2px;
   background-color: var(--sky);
 }
