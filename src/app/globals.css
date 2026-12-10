@@ -1876,12 +1876,12 @@ a:focus-visible {
   width: 100%;
   height: 36px;
   padding: 0 12px;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-hairline);
+  background-color: #0a2653;
+  border: 1px solid #0a2653;
   border-radius: var(--radius-sm);
   font-size: 13px;
   font-weight: 500;
-  color: var(--text-secondary);
+  color: var(--text-light);
   cursor: pointer;
   text-align: left;
   transition: background-color 0.16s var(--ease-ui),
@@ -1890,8 +1890,8 @@ a:focus-visible {
 }
 
 .rail-tab-btn:hover {
-  border-color: var(--border-strong);
-  color: var(--text-primary);
+  background-color: #123670;
+  border-color: #123670;
 }
 
 .rail-tab-btn.active {
@@ -1905,7 +1905,7 @@ a:focus-visible {
   font-family: var(--font-mono);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
-  color: var(--text-muted);
+  color: var(--text-light-secondary);
 }
 
 .rail-tab-btn.active .rail-tab-count {
