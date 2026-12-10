@@ -20,6 +20,9 @@ export function Header({ onOpenModal }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
+  // Mobile only: the bar slides away on scroll down, leaving the menu button.
+  const [barHidden, setBarHidden] = useState(false);
+  const lastYRef = useRef(0);
   const navRef = useRef<HTMLElement | null>(null);
   const toggleRef = useRef<HTMLButtonElement | null>(null);
 
@@ -27,6 +30,11 @@ export function Header({ onOpenModal }: HeaderProps) {
     let rafId = 0;
     const updateScroll = () => {
       const y = window.scrollY;
+      const delta = y - lastYRef.current;
+      lastYRef.current = y;
+      if (y <= 80) setBarHidden(false);
+      else if (delta > 4) setBarHidden(true);
+      else if (delta < -4) setBarHidden(false);
       setScrolled(y > 20);
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
       setScrollProgress(maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0);
@@ -62,7 +70,9 @@ export function Header({ onOpenModal }: HeaderProps) {
   const closeMobile = () => setMobileOpen(false);
 
   return (
-    <header className={`site-header${scrolled ? ' scrolled' : ''}`}>
+    <header
+      className={`site-header${scrolled ? ' scrolled' : ''}${barHidden && !mobileOpen ? ' is-hidden' : ''}`}
+    >
       <div className="container">
         <div className="header-container">
           <a href="#" className="brand-anchor" title="Stellarox Research">
